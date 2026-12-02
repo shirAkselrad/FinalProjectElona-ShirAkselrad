@@ -17,22 +17,28 @@ function PaymentPage() {
   const [paymentError, setPaymentError] = useState("");
 
   //after successfull payment, updating: inventory, user points and order status
-  const recoveryPayment = async (paypalOrderId) => {
-    const response = await fetch("/api/payment/recoverOrder", {
-      method: "POST",
-      credentials: "include",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        paypal_order_id: paypalOrderId,
-      }),
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success)
-      throw new Error(result.message || "Payment recovery failed");
-    return result;
-  };
+ const recoveryPayment = async (paypalOrderId) => {
+   const response = await fetch("/api/payment/recoverOrder", {
+     method: "POST",
+     credentials: "include",
+     headers: {
+       "Content-Type": "application/json",
+     },
+     body: JSON.stringify({
+       paypal_order_id: paypalOrderId,
+     }),
+   });
+
+   const result = await response.json();
+
+   if (!response.ok || !result.success) {
+     const error = new Error(result.message || "Payment recovery failed");
+     error.code = result.code;
+     throw error;
+   }
+
+   return result;
+ };
 
   return (
     <div className={styles.container}>
@@ -54,10 +60,26 @@ function PaymentPage() {
                 label: "paypal",
                 height: 48,
               }}
+              onError={(error) => {
+                console.error("PayPal error:", error);
+
+                setPaymentError(
+                  "We couldn't confirm your payment. Please check your order status before trying again.",
+                );
+              }}
+              onCancel={() => {
+                navigate("/paymentFailure", {
+                  replace: true,
+                  state: {
+                    message: "Your payment was canceled.",
+                  },
+                });
+              }}
               onInit={() => {
                 console.log("PayPal Buttons initialized");
               }}
               createOrder={async () => {
+                setPaymentError("");
                 try {
                   const response = await fetch("/api/payment/createOrder", {
                     method: "POST",
@@ -77,7 +99,12 @@ function PaymentPage() {
                   return data.paypal_order_id;
                 } catch (error) {
                   console.error("PayPal create order error:", error);
-                  setPaymentError("Unable to start payment. Please try again.");
+                  navigate("/paymentFailure", {
+                    replace: true,
+                    state: {
+                      message: "Unable to start payment. Please try again.",
+                    },
+                  });
                   throw error;
                 }
               }}
@@ -113,10 +140,23 @@ function PaymentPage() {
                   } catch (recoveryError) {
                     console.error("Payment recovery error:", recoveryError);
 
+                    //checking if PayPal confirmed that the payment failed
+                    if (recoveryError.code === "PAYMENT_FAILED") {
+                      navigate("/paymentFailure", {
+                        replace: true,
+                        state: {
+                          message: "Your payment was declined or failed.",
+                        },
+                      });
+                      return;
+                    }
+
+                    //payment status is still unknown
                     setPaymentError(
                       "We couldn't confirm your payment. " +
                         "Please check your order status before trying again.",
                     );
+
                     return;
                   }
                 }

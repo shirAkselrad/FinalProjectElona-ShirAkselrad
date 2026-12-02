@@ -6,7 +6,6 @@ import CheckBoxField from "../../../../General/CheckBoxField/CheckBoxField.jsx";
 import GeneralSelection from "../../../../General/GeneralSelection/GeneralSelection.jsx";
 import TextAreaField from "../../../../General/TextAreaField/TextAreaField.jsx";
 import ColorsCheckBoxList from "../../../../General/Colors/ColorsCheckBoxList/ColorsCheckBoxList.jsx";
-import { ProductSize } from "../../../../../Enums/products.js";
 import { countries } from "../../../../../data/countries.js";
 import { colors } from "../../../../../data/colors.js";
 import { useEffect, useState } from "react";
@@ -89,7 +88,6 @@ function AddProductDetails({
     handleProductNameChange,
     handleProductPriceChange,
     handleProductQuantityChange,
-    handleProductSizeChange,
     handleRestockRequiredChange,
     checkInputDetailsValidation,
   } = useProductDetails(savedDetails, isEdit);
@@ -144,6 +142,15 @@ function AddProductDetails({
         return `${day}-${month}-${year}`;
       })()
     : "";
+
+  //converting display date 
+  function formatDateForDB(date)
+  {
+    if(!date)
+      return null; 
+    const [day,month,year]=date.split("-");
+    return `${year}-${month}-${day}`; 
+  }
 
   const salesCheckDate =
     isEdit && !salesSettingsChanged
@@ -291,15 +298,6 @@ function AddProductDetails({
               </h3>
 
               <div className={styles.sectionFields}>
-                <div>
-                  <InputLabel text="Size" />
-                  <GeneralSelection
-                    value={details.size}
-                    options={Object.values(ProductSize)}
-                    error={errors.size}
-                    onChange={(e) => handleProductSizeChange(e.target.value)}
-                  />
-                </div>
 
                 <div>
                   <InputLabel text="Product's colors" />
@@ -402,7 +400,7 @@ function AddProductDetails({
             onNext({
               ...details,
               min_sales: minSales,
-              sales_check_date: salesCheckDate,
+              sales_check_date: isEdit&&!salesSettingsChanged?originalProduct.sales_check_date:formatDateForDB(salesCheckDate),
             })
           }
         />

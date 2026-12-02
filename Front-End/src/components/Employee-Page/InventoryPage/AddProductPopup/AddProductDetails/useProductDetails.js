@@ -1,7 +1,7 @@
 import { useState } from "react";
 import * as InventoryInputValidation from "../../../../../utils/inventoryInputValidation.js";
 import * as inputValidation from "../../../../../utils/inputValidation.js";
-import { ProductSize } from "../../../../../Enums/products.js";
+
 
 //passing empty product (as long as the user didn't press back)
 function useProductDetails(initialDetails = null, isEdit = false) {
@@ -12,7 +12,6 @@ function useProductDetails(initialDetails = null, isEdit = false) {
     type: "None",
     colors: [],
     country_origin: "None",
-    size: ProductSize.NONE,
     description: "",
     price: "",
     cost_price: "",
@@ -35,7 +34,6 @@ function useProductDetails(initialDetails = null, isEdit = false) {
     type: "",
     colors: "",
     country_origin: "",
-    size: "",
     description: "",
     price: "",
     cost_price: "",
@@ -122,24 +120,6 @@ function useProductDetails(initialDetails = null, isEdit = false) {
       ...prev,
       type: value === "None" ? "Please select a product type." : "",
     }));
-  }
-  //This function check the validation of the product's size
-  function handleProductSizeChange(value) {
-    setDetails({
-      ...details,
-      size: value,
-    });
-    if (value === ProductSize.NONE) {
-      setErrors({
-        ...errors,
-        size: "Please select a size",
-      });
-    } else {
-      setErrors({
-        ...errors,
-        size: "",
-      });
-    }
   }
 
   //This function check the validation of the product's country origin
@@ -352,7 +332,6 @@ function useProductDetails(initialDetails = null, isEdit = false) {
       details.category !== "None" &&
       details.type !== "None" &&
       details.type !== "" &&
-      details.size !== ProductSize.NONE &&
       details.country_origin !== "None" &&
       details.colors.length > 0 &&
       details.price !== "" &&
@@ -387,7 +366,6 @@ function useProductDetails(initialDetails = null, isEdit = false) {
     handleProductNameChange,
     handleProductPriceChange,
     handleProductQuantityChange,
-    handleProductSizeChange,
     handleRestockRequiredChange,
     checkInputDetailsValidation,
   };

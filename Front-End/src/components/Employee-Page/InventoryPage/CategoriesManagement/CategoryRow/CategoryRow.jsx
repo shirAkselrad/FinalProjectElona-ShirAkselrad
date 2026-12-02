@@ -45,7 +45,7 @@ function CategoryRow({ category, isManager = false, onRefreshCategories }) {
 
         <div className={styles.actions}>
           {isManager ? (
-            <>
+            <div className={styles.managerActions}>
               <GeneralBtn
                 text={category.status}
                 type="button"
@@ -58,13 +58,14 @@ function CategoryRow({ category, isManager = false, onRefreshCategories }) {
               <GeneralBtn
                 text={<FiPlus />}
                 type="button"
+                disabled={category.types.length>=15}
                 className={styles.actionBtn}
                 onClick={() => {
                   setIsOpen(true);
                   setIsAddingType(true);
                 }}
               />
-            </>
+            </div>
           ) : (
             <span
               className={`${styles.statusBtn} ${

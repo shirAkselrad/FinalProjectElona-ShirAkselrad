@@ -1,7 +1,7 @@
 import { useState } from "react";
 import * as InventoryInputValidation from "../../../../utils/inventoryInputValidation.js";
 import * as inputValidation from "../../../../utils/inputValidation.js";
-import { ProductCategory, ProductSize } from "../../../../Enums/products.js";
+import { ProductCategory} from "../../../../Enums/products.js";
 
 function useProductForm(initialProduct = null) {
   const emptyProduct = {
@@ -10,7 +10,6 @@ function useProductForm(initialProduct = null) {
     category: ProductCategory.NONE,
     colors: [],
     country_origin: "None",
-    size: ProductSize.NONE,
     description: "",
     price: "",
     cost_price: "",
@@ -33,7 +32,6 @@ function useProductForm(initialProduct = null) {
     category: "",
     colors: "",
     country_origin: "",
-    size: "",
     description: "",
     price: "",
     cost_price: "",
@@ -109,23 +107,7 @@ function useProductForm(initialProduct = null) {
     }
   }
 
-  function handleProductSizeChange(value) {
-    setProduct({
-      ...product,
-      size: value,
-    });
-    if (value === ProductSize.NONE) {
-      setErrors({
-        ...errors,
-        size: "Please select a size",
-      });
-    } else {
-      setErrors({
-        ...errors,
-        size: "",
-      });
-    }
-  }
+
 
   function handleProductCountryChange(value) {
     setProduct({
@@ -397,7 +379,6 @@ function useProductForm(initialProduct = null) {
     handleProductNameChange,
     handleProductIdChange,
     handleProductCategoryChange,
-    handleProductSizeChange,
     handleProductCountryChange,
     handleProductPriceChange,
     handleProductCostPriceChange,

@@ -69,6 +69,7 @@ function CategoryTypes({
         {isManager && isAddingType && (
           <AddCategoryTypeRow
             categoryId={categoryId}
+            existingTypes={types}
             onCancel={onCancel}
             onSaved={onSaved}
           />

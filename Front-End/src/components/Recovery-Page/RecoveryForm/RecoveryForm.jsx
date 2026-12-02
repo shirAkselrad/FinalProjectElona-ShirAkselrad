@@ -87,21 +87,19 @@ function RecoveryForm() {
     setCode(value);
     setError("");
   }
+
   //submis the recovery code
   async function handleSubmit(e) {
     e.preventDefault();
-
     if (!isFormValid || isSubmitting || isLoading || isExpired || !expiresAt)
       return;
-
     setIsSubmitting(true);
-
     try {
       const data = await recoveryCode(code);
-
-      if (data.success) {
-        navigate("/ResetPasswordPage");
-      } else {
+      if (data.success) navigate("/ResetPasswordPage");
+      else {
+        setCode("");
+        setError("");
         setDisplayMessagePopup({
           show: true,
           message: data.message || "Incorrect recovery code",

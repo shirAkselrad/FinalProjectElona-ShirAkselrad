@@ -38,12 +38,11 @@ router.get("/inventory", (req, res) => {
     category like ? or
     type like ? or
     colors like ? or
-    size like ? or
     status like ? or
     price like ?
   )`);
 
-    params.push(...Array(8).fill(searchValue));
+    params.push(...Array(7).fill(searchValue));
   }
 
   if (conditions.length > 0) query += ` where ${conditions.join(" and ")}`;

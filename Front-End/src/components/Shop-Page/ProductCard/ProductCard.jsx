@@ -1,5 +1,4 @@
 import styles from "./productCard.module.css";
-import ProductSizes from "./ProductSizes/ProductSizes.jsx";
 import ProductImg from "../ProductImg/ProductImg.jsx";
 import DescriptionProduct from "../DescriptionProduct/DescriptionProduct.jsx";
 import ProductPrice from "../ProductPrice/ProductPrice.jsx";
@@ -41,7 +40,6 @@ function ProductCard({
       <div className={styles.content}>
         <DescriptionProduct category={product.category} name={product.name} />
         <ProductColors colors={product.colors} />
-        <ProductSizes selectedSize={product.size} compact />
         <div className={styles.bottom}>
           <ProductPrice price={product.price} discount={product.discount} />
           <Plus

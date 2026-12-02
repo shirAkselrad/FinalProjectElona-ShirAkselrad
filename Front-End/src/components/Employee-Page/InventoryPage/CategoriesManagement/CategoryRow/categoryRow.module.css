@@ -149,3 +149,8 @@
   opacity: 1 !important;
   cursor: default;
 }
+.managerActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}

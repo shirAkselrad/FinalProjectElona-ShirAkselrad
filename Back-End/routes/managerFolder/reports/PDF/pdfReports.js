@@ -3,6 +3,9 @@ const router = express.Router();
 const getReportData = require("./getReportData");
 const createReportHTML = require("./createReportHTML");
 const generatePDF = require("./generatePDF");
+const getUsersReportSummary = require("./usersPDF/getUsersReportSummary");
+const getInventoryReportSummary = require("./InventoryPDF/getInventoryReportSummary");
+const getOrdersReportSummary = require("./ordersPDF/getOrdersReportSummary");
 
 //report settings
 const reportSettings = {
@@ -18,6 +21,7 @@ const reportSettings = {
       { key: "role", label: "Role" },
       { key: "status", label: "Status" },
       { key: "points", label: "Points" },
+      { key: "creation_date", label: "Created At" },
     ],
   },
 
@@ -29,7 +33,6 @@ const reportSettings = {
       { key: "category", label: "Category" },
       { key: "type", label: "Type" },
       { key: "colors", label: "Colors" },
-      { key: "size", label: "Size" },
       { key: "price", label: "Price" },
       { key: "discount", label: "Discount" },
       { key: "quantity", label: "Quantity" },
@@ -67,10 +70,46 @@ function isValidDate(value) {
   );
 }
 
+//creating and sending the PDF report
+async function sendReport(
+  res,
+  type,
+  settings,
+  rows,
+  from,
+  to,
+  download,
+  summary = null,
+) {
+  const html = createReportHTML(
+    settings.title,
+    settings.columns,
+    rows,
+    from,
+    to,
+    summary,
+    type,
+  );
+
+  const pdf = await generatePDF(html);
+
+  const disposition = download === "true" ? "attachment" : "inline";
+
+  res.setHeader("Content-Type", "application/pdf");
+  res.setHeader("Cache-Control", "no-store");
+
+  res.setHeader(
+    "Content-Disposition",
+    `${disposition}; filename="${type}-report.pdf"`,
+  );
+
+  return res.send(pdf);
+}
+
 //generate report for preview or download
 router.get("/reports/:type", async (req, res) => {
   const { type } = req.params;
-  const { from, to, download } = req.query;
+  const { from, to, download, checkOnly } = req.query;
 
   //checking the requested report type
   if (!Object.hasOwn(reportSettings, type))
@@ -81,51 +120,87 @@ router.get("/reports/:type", async (req, res) => {
 
   const settings = reportSettings[type];
 
-  //checking if the report requires a date range
-  const requiresDates = type === "inventory" || type === "orders";
+  //checking the date range
+  if (!isValidDate(from) || !isValidDate(to) || from > to)
+    return res.status(400).json({
+      success: false,
+      message: "Invalid date range",
+    });
 
-  if (requiresDates) {
-    if (!isValidDate(from) || !isValidDate(to) || from > to)
-      return res.status(400).json({
-        success: false,
-        message: "Invalid date range",
-      });
+  //handling report errors
+  function handleError(error) {
+    console.error("PDF Report Error: ", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to generate report",
+    });
   }
 
   try {
     //getting the rows according to the report type
     const rows = await getReportData(type, from, to);
 
-    //creating the HTML
-    const html = createReportHTML(
-      settings.title,
-      settings.columns,
-      rows,
-      requiresDates ? from : null,
-      requiresDates ? to : null,
-    );
+    //checking report availability and generating the report
+    async function processReport(summary = null) {
+      const hasRecords = rows.length > 0;
+      const hasTopClients = summary?.topClients?.length > 0;
+      const hasProductSales = summary?.categories?.length > 0;
+      const hasOrders = summary?.totalOrders > 0;
 
-    //generating the PDF
-    const pdf = await generatePDF(html);
+      if (!hasRecords && !hasTopClients && !hasProductSales && !hasOrders)
+        return res.status(404).json({
+          success: false,
+          code: "NO_REPORT_DATA",
+          message: "No records found for the selected report.",
+        });
 
-    //determining whether to preview or download the report
-    const disposition = download === "true" ? "attachment" : "inline";
+      //checking report availability without generating PDF
+      if (checkOnly === "true")
+        return res.status(200).json({
+          success: true,
+        });
 
-    res.setHeader("Content-Type", "application/pdf");
-    res.setHeader("Cache-Control", "no-store");
-    res.setHeader(
-      "Content-Disposition",
-      `${disposition}; filename="${type}-report.pdf"`,
-    );
+      return await sendReport(
+        res,
+        type,
+        settings,
+        rows,
+        from,
+        to,
+        download,
+        summary,
+      );
+    }
 
-    return res.send(pdf);
+    //getting additional summary for the users report
+    if (type === "users")
+      return getUsersReportSummary(rows, from, to, (err, summary) => {
+        if (err) return handleError(err);
+
+        processReport(summary).catch(handleError);
+      });
+
+    //getting additional summary for the inventory report
+    if (type === "inventory")
+      return getInventoryReportSummary(from, to, (err, summary) => {
+        if (err) return handleError(err);
+
+        processReport(summary).catch(handleError);
+      });
+
+    //getting additional summary for the orders report
+    if (type === "orders")
+      return getOrdersReportSummary(from, to, (err, summary) => {
+        if (err) return handleError(err);
+
+        processReport(summary).catch(handleError);
+      });
+
+    //generating other report types without a summary
+    return await processReport();
   } catch (error) {
-    console.error("PDF Report Error:", error);
-
-    return res.status(500).json({
-      success: false,
-      message: "Failed to generate report",
-    });
+    return handleError(error);
   }
 });
 

@@ -96,7 +96,7 @@ function EditInventoryPopup({ onClose, product, onSave, isManager = false }) {
       console.log("Server response:", response.status, responseText);
 
       const data = JSON.parse(responseText);
-      0;
+      
 
       if (data.success) {
         await onSave({

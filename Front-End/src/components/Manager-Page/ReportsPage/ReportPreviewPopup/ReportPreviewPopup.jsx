@@ -3,6 +3,7 @@ import styles from "./reportPreviewPopup.module.css";
 import Remove from "../../../General/Remove/Remove";
 import GeneralBtn from "../../../General/GeneralBtn/GeneralBtn";
 
+
 function ReportPreviewPopup({ url, onClose }) {
   const [loading, setLoading] = useState(true);
 

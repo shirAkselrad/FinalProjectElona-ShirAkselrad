@@ -1,0 +1,58 @@
+.box {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 58px;
+  padding: 0;
+  box-sizing: border-box;
+
+  background-color: #fff;
+  border: 1px solid #e2cdd2;
+  border-radius: 5px;
+  outline: none;
+
+  color: #4b1426;
+  font-family: "Playfair Display", serif;
+  font-size: 25px;
+  text-align: center;
+
+  cursor: text;
+  caret-color: #4b1426;
+
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.filled {
+  border-color: #9d6578;
+  background-color: #fbf8f5;
+}
+
+.box:focus {
+  border-color: #4b1426;
+  background-color: #f6f0e9;
+  box-shadow: 0 0 0 1px #4b1426;
+}
+
+.box::selection {
+  background-color: #4b1426;
+  color: #fff;
+}
+
+.invalid {
+  border-color: #b64b60;
+}
+
+.invalid:focus {
+  border-color: #b64b60;
+  box-shadow: 0 0 0 1px #b64b60;
+}
+
+@media (max-width: 480px) {
+  .box {
+    height: 49px;
+    font-size: 21px;
+  }
+}

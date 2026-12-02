@@ -1,0 +1,80 @@
+.container {
+  width: 100%;
+  min-height: 75vh;
+  padding: 50px 20px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #4b1426;
+}
+
+.failureCard {
+  width: 100%;
+  max-width: 520px;
+  padding: 45px 35px;
+  box-sizing: border-box;
+
+  background-color: #f6f0e9;
+  border: 1px solid #d8b8b5;
+  box-shadow: 0 12px 35px rgba(25, 5, 13, 0.2);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.failureIcon {
+  width: 76px;
+  height: 76px;
+  margin-bottom: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #a94442;
+  border-radius: 50%;
+  background-color: #f4e3df;
+}
+
+.cross {
+  color: #a94442;
+  font-size: 48px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.failureCard h1 {
+  margin: 0 0 18px;
+  color: #4b1426;
+  font-family: "Playfair Display", serif;
+  font-size: 32px;
+  font-weight: 500;
+}
+
+.failureCard p {
+  margin: 0 0 12px;
+  color: #76503a;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.backButton {
+  width: 100%;
+  max-width: 280px;
+  margin-top: 24px;
+}
+
+@media (max-width: 600px) {
+  .failureCard {
+    padding: 30px 20px;
+  }
+
+  .failureCard h1 {
+    font-size: 26px;
+  }
+}

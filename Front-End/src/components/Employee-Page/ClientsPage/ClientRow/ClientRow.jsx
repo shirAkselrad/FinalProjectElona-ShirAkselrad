@@ -101,6 +101,11 @@ function ClientRow({ client, onEdit, onRemove, isManager = false }) {
       )}
 
       <td>{client.role === "Employee" ? "-" : client.points}</td>
+      <td>
+        {client.creation_date
+          ? new Date(client.creation_date).toLocaleDateString("en-GB")
+          : "-"}
+      </td>
 
       <td>
         <div className={styles.actions}>

@@ -1,6 +1,5 @@
 import styles from "./productDetails.module.css";
 import ProductColors from "../../ProductCard/ProductColors/ProductColors";
-import ProductSizes from "../../ProductCard/ProductSizes/ProductSizes";
 import ProductPrice from "../../ProductPrice/ProductPrice";
 
 function ProductDetails({ product }) {
@@ -34,7 +33,6 @@ function ProductDetails({ product }) {
 
       <div className={styles.options}>
         <ProductColors colors={product.colors} />
-        <ProductSizes selectedSize={product.size} />
       </div>
 
       <p className={styles.description}>{product.description}</p>

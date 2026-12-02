@@ -5,7 +5,6 @@ export function checkFormValidation(errors, editedProduct, productImgs) {
   const noEmptyInputs =
     editedProduct.name !== "" &&
     editedProduct.category !== "None" &&
-    editedProduct.size !== "None" &&
     editedProduct.country_origin !== "None" &&
     editedProduct.colors.length > 0 &&
     editedProduct.price !== "" &&

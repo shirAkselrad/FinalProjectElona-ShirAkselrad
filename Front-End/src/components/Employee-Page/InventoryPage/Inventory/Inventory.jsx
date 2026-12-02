@@ -358,6 +358,7 @@ function Inventory({ isManager = false }) {
 
       {isManager && showAddCategory && (
         <AddCategoryPopup
+        categories={categories}
           onClose={() => setShowAddCategory(false)}
           onRefreshCategories={handleCategoryAdded}
         />

@@ -1,4 +1,4 @@
-const dbSingleton = require("../../../../dbSingleton")
+const dbSingleton = require("../../../../dbSingleton");
 const db = dbSingleton.getConnection();
 
 function getReportData(type, from, to) {
@@ -9,25 +9,28 @@ function getReportData(type, from, to) {
     switch (type) {
       case "users":
         query = `
-          select
-            first_name, last_name, email, username,
-            phone_num, city, role, status, points
-          from users
-          order by last_name, first_name
-        `;
+    select
+      first_name, last_name, email, username,
+      phone_num, city, role, status, points, creation_date
+    from users
+    where creation_date >= ?
+      and creation_date < date_add(?, interval 1 day)
+    order by last_name, first_name
+  `;
+        params = [from, to];
         break;
 
       case "inventory":
         query = `
-          select
-            product_id, name, category, type,
-            colors, size, price, discount,
-            quantity, min_stock, status, creation_date
-          from inventory
-          where creation_date >= ?
-            and creation_date < date_add(?, interval 1 day)
-          order by creation_date desc
-        `;
+    select
+      product_id, name, category, type,
+      colors, price, discount,
+      quantity, min_stock, status, creation_date
+    from inventory
+    where creation_date >= ?
+      and creation_date < date_add(?, interval 1 day)
+    order by creation_date desc
+  `;
         params = [from, to];
         break;
 

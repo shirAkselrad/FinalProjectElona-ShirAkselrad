@@ -7,7 +7,12 @@ const db = dbSingleton.getConnection();
 //This path returns all the clients details from back-end to front-end
 router.get("/clients", (req, res) => {
   const { status, city, search } = req.query;
-  let query = `select first_name, last_name, city, street,house_num,email,phone_num, status,points from users where role=?`;
+let query = `
+  select first_name, last_name, city, street, house_num,
+         email, phone_num, status, points, creation_date
+  from users
+  where role=?
+`;
   const params = ["Client"];
   if (status && status !== "All Statuses") {
     query += " and status=?";

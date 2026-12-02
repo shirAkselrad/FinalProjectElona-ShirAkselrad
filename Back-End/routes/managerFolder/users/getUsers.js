@@ -6,7 +6,12 @@ const db = dbSingleton.getConnection();
 
 router.get("/users", (req, res) => {
   const { status, city, search } = req.query;
-  let query = `select first_name, last_name, city, street, house_num,email,phone_num,status,points, role from users where role in('Client', 'Employee')`;
+  let query = `
+  select first_name, last_name, city, street, house_num,
+         email, phone_num, status, points, role, creation_date
+  from users
+  where role in ('Client', 'Employee')
+`;
   const params = [];
   if (status && status !== "All Statuses") {
     query += ` and status=?`;

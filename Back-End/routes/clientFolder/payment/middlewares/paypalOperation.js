@@ -190,6 +190,19 @@ const recoverPayPalOrder = async (req, res, next) => {
       return next();
     }
 
+    //checking if paypal confirmed that the payment failed
+    const captureFailed= captures.length>0 && captures.every((capture)=> capture.status==="DECLINED"||capture.status==="FAILED");
+    if(captureFailed)
+    {
+      return res.status(422).json({
+        success:false,
+        code:"PAYMENT_FAILED",
+        message:"Your payment was declined or failed.",
+        paypal_status:details.status,
+        capture_completed:false
+      })
+    }
+
     return res.status(409).json({
       success: false,
       message: "Payment has not been captured",

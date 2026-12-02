@@ -6,7 +6,7 @@ const db = dbSingleton.getConnection();
 //checking if the category already exits
 const checkCategoryExists = (req, res, next) => {
   const { name } = req.body;
-  const query = "select category_id from categories where name=?";
+  const query = "select category_id from categories where lower(trim(name))=lower(trim(?))";
 
   db.query(query, [name], (err, results) => {
     if (err)

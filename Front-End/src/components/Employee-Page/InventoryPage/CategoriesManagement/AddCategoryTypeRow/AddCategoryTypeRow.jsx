@@ -4,7 +4,7 @@ import MessagePopup from "../../../../General/MessagePopup/MessagePopup";
 import styles from "./addCategoryTypeRow.module.css";
 import InputField from "../../../../General/InputField/InputField";
 import { validationCategoryType } from "./categoryTypeValidation";
-function AddCategoryTypeRow({ categoryId, onCancel, onSaved }) {
+function AddCategoryTypeRow({ categoryId,existingTypes=[] ,onCancel, onSaved }) {
   const [popup, setPopup] = useState({
     show: false,
     message: "",
@@ -20,9 +20,9 @@ function AddCategoryTypeRow({ categoryId, onCancel, onSaved }) {
 
 
   //saving input errors 
-  const errors = validationCategoryType(type);
+  const errors = validationCategoryType(type, existingTypes);
   //form will be valid and ready to be sent only if there are no errors in it 
-  const isFormValid = Object.keys(errors).length === 0;
+  const isFormValid = Object.keys(errors).length === 0&& existingTypes.length<15;
 
   //adding a new category type into an exising category 
   const handleSave = async () => {
@@ -76,7 +76,7 @@ function AddCategoryTypeRow({ categoryId, onCancel, onSaved }) {
       <InputField
         placeholder="Min Sales"
         type="number"
-        min={0}
+        min={1}
         step={1}
         value={type.min_sales}
         onChange={(e) => {
@@ -93,7 +93,7 @@ function AddCategoryTypeRow({ categoryId, onCancel, onSaved }) {
         onChange={(e) => {
           setType({ ...type, sales_check_days: e.target.value });
         }}
-        error={type.sales_check_days !== "" ? errors.min_sales : ""}
+        error={type.sales_check_days !== "" ? errors.sales_check_days : ""}
       />
       <div className={styles.actions}>
         <GeneralBtn

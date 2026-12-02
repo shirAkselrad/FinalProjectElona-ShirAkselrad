@@ -1,14 +1,21 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import styles from "./addCategoryPopup.module.css";
 import Remove from "../../../General/Remove/Remove";
 import GeneralBtn from "../../../General/GeneralBtn/GeneralBtn";
 import InputField from "../../../General/InputField/InputField";
 import CategoryTypesList from "../CategoryTypesList/CategoryTypesList";
 import MessagePopup from "../../../General/MessagePopup/MessagePopup";
-import { checkCategoryValidation } from "./categoryValidation";
+import {
+  checkCategoryValidation,
+  checkDuplicateCategory,
+} from "./categoryValidation";
 import { onlyFirstLetterCapital } from "../../../../utils/inputValidation";
 
-function AddCategoryPopup({ onClose, onRefreshCategories }) {
+function AddCategoryPopup({categories,onClose, onRefreshCategories }) {
+  
+
+ 
+  const [nameError, setNameError] = useState("");
   const [messagePopup, setMessagePopup] = useState({
     show: false,
     message: "",
@@ -25,8 +32,13 @@ function AddCategoryPopup({ onClose, onRefreshCategories }) {
   ]);
   const [nameTouched, setNamedTouched] = useState(false);
 
+  const categoryNames=categories.map((category)=> category.name); 
   //checking if all the inputs are valid and not empty
-  const isFormValid = checkCategoryValidation(name, types);
+  const isDuplicateCategory = checkDuplicateCategory(name, categoryNames);
+  const isFormValid =
+    checkCategoryValidation(name, types) &&
+    !isDuplicateCategory &&
+    nameError === "";
 
   async function handleSave() {
     //form is not valid
@@ -56,6 +68,10 @@ function AddCategoryPopup({ onClose, onRefreshCategories }) {
           message: data.message,
           type: "error",
         });
+        return;
+      }
+      if (response.status === 409) {
+        setNameError(data.message);
         return;
       }
       setMessagePopup({
@@ -95,12 +111,17 @@ function AddCategoryPopup({ onClose, onRefreshCategories }) {
             label="Category Name"
             placeholder="Enter category name"
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={(e) => {
+              setName(e.target.value);
+              setNameError("");
+            }}
             onBlur={() => setNamedTouched(true)}
             error={
               nameTouched && name.trim() === ""
                 ? "Category name is required"
-                : ""
+                : isDuplicateCategory
+                  ? "Category already exists"
+                  : nameError
             }
           />
 
