@@ -1,3 +1,7 @@
+//app.js
+//responsible for starting the server and setting up the session.
+//connects the API routes to the server.
+
 const path = require("path");
 require("dotenv").config();
 const express = require("express");
@@ -31,6 +35,7 @@ const editMyAccountRoutes = require("./routes/userFolder/user");
 const employeePageRoutes = require("./routes/employeeFolder/employee");
 const managerPageRoutes = require("./routes/managerFolder/manager");
 
+// Server settings
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "..", "Front-End")));
@@ -72,6 +77,7 @@ app.use("/api/editMyAccount", editMyAccountRoutes);
 app.use("/api/employee", employeePageRoutes);
 app.use("/api/manager", managerPageRoutes);
 
+//start the server
 app.listen(port, () => {
   console.log(`Server is running on port ${port}`);
 });

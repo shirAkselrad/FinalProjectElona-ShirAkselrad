@@ -3,7 +3,7 @@ import styles from "./generalPromotionsTable.module.css";
 
 function GeneralPromotionsTable({
   promotions,
-  onActivate,
+  onEdit,
   onDeactivate,
   readOnly = false,
   variant = "default",
@@ -39,7 +39,7 @@ function GeneralPromotionsTable({
               <GeneralPromotionsRow
                 key={promotion.promotion_id}
                 promotion={promotion}
-                onActivate={onActivate}
+                onEdit={onEdit}
                 onDeactivate={onDeactivate}
                 readOnly={readOnly}
               />

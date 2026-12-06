@@ -3,16 +3,12 @@ import styles from "./generalPromotionsRow.module.css";
 
 function GeneralPromotionsRow({
   promotion,
-  onActivate,
+  onEdit,
   onDeactivate,
   readOnly = false,
 }) {
   const isActive = promotion.status === "Active";
-
-  const now = new Date();
-  //only those promtions which their date didn't pass yet
-  const canActivate =
-    new Date(promotion.start_date) <= now && new Date(promotion.end_date) > now;
+  const isScheduled = promotion.status === "Scheduled";
 
   const formatDate = (date) =>
     new Date(date).toLocaleString("he-IL", {
@@ -23,6 +19,7 @@ function GeneralPromotionsRow({
       minute: "2-digit",
       hour12: false,
     });
+
   return (
     <tr className={styles.row}>
       <td>{promotion.name}</td>
@@ -34,27 +31,38 @@ function GeneralPromotionsRow({
       <td>
         <span
           className={`${styles.status} ${
-            isActive ? styles.active : styles.inactive
+            isActive
+              ? styles.active
+              : isScheduled
+                ? styles.scheduled
+                : styles.inactive
           }`}
         >
           {promotion.status}
         </span>
       </td>
+
       {!readOnly && (
         <td>
-          <GeneralBtn
-            className={styles.actionBtn}
-            text={isActive ? "DEACTIVATE" : "ACTIVATE"}
-            disabled={!isActive && !canActivate}
-            onClick={() =>
-              isActive
-                ? onDeactivate(promotion.promotion_id)
-                : onActivate(promotion.promotion_id)
-            }
-          />
+          {isScheduled && (
+            <GeneralBtn
+              className={styles.actionBtn}
+              text="EDIT"
+              onClick={() => onEdit(promotion)}
+            />
+          )}
+
+          {isActive && (
+            <GeneralBtn
+              className={styles.actionBtn}
+              text="END PROMOTION"
+              onClick={() => onDeactivate(promotion.promotion_id)}
+            />
+          )}
         </td>
       )}
     </tr>
   );
 }
+
 export default GeneralPromotionsRow;

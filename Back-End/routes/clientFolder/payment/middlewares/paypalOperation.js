@@ -88,33 +88,45 @@ const verifyPayment = async (req, res, next) => {
   }
 };
 
-const createPayPalOrder = async (req, res) => {
-  const order = req.order;
-  try {
-    const accessToken = await getPayPalAccessToken();
-    const response = await fetch(
-      `${process.env.PAYPAL_BASE_URL}/v2/checkout/orders`,
+//converting the order data to PayPal format
+const formatPayPalOrder = (order) => {
+  return JSON.stringify({
+    intent: "CAPTURE",
+    purchase_units: [
       {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-          "Content-Type": "application/json",
-          Prefer: "return=representation",
+        custom_id: String(order.order_id),
+        amount: {
+          currency_code: "ILS",
+          value: Number(order.final_price).toFixed(2),
         },
-        body: JSON.stringify({
-          intent: "CAPTURE",
-          purchase_units: [
-            {
-              custom_id: String(order.order_id),
-              amount: {
-                currency_code: "ILS",
-                value: Number(order.final_price).toFixed(2),
-              },
-            },
-          ],
-        }),
       },
-    );
+    ],
+  });
+};
+
+//sending a request to PayPal to create an order
+const sendPayPalOrderRequest = async (order) => {
+  const accessToken = await getPayPalAccessToken();
+
+  return fetch(
+    `${process.env.PAYPAL_BASE_URL}/v2/checkout/orders`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        "Content-Type": "application/json",
+        Prefer: "return=representation",
+      },
+      body: formatPayPalOrder(order),
+    },
+  );
+};
+
+
+//creating a new PayPal order
+const createPayPalOrder = async (req, res) => {
+  try {
+    const response = await sendPayPalOrderRequest(req.order);
     const data = await response.json();
     if (!response.ok) {
       console.error("PayPal create order error: ", data);
@@ -123,11 +135,7 @@ const createPayPalOrder = async (req, res) => {
         message: "Couldn't create PayPal order",
       });
     }
-
-    return res.status(201).json({
-      success: true,
-      paypal_order_id: data.id,
-    });
+    return res.status(201).json({ success: true, paypal_order_id: data.id });
   } catch (error) {
     console.error("PayPal error:", error);
     return res.status(500).json({
@@ -218,47 +226,54 @@ const recoverPayPalOrder = async (req, res, next) => {
   }
 };
 
+//adapting PayPal response data to the system format
+const formatPayPalResponse = (data) => {
+  const purchaseUnit = data.purchase_units?.[0];
+  const captures = purchaseUnit?.payments?.captures || [];
+
+  return {
+    success: true,
+    order_id: data.id,
+    status: data.status,
+    custom_id: purchaseUnit?.custom_id,
+    amount: purchaseUnit?.amount,
+    captures: captures.map((capture) => ({
+      id: capture.id,
+      status: capture.status,
+      amount: capture.amount,
+    })),
+  };
+};
+
+//getting order details from PayPal
+const getPayPalOrderDetails = async (paypalOrderId) => {
+  const accessToken = await getPayPalAccessToken();
+
+  return fetch(
+    `${process.env.PAYPAL_BASE_URL}/v2/checkout/orders/${encodeURIComponent(paypalOrderId)}`,
+    {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+      },
+    },
+  );
+};
+
+
+//checking PayPal order status
 const checkPayPalOrderStatus = async (req, res) => {
   try {
-    const { paypalOrderId } = req.params;
-    const accessToken = await getPayPalAccessToken();
-
-    const response = await fetch(
-      `${process.env.PAYPAL_BASE_URL}/v2/checkout/orders/${encodeURIComponent(paypalOrderId)}`,
-      {
-        method: "GET",
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      },
-    );
-
+    const response = await getPayPalOrderDetails(req.params.paypalOrderId);
     const data = await response.json();
-
-    if (!response.ok) {
+    if (!response.ok)
       return res.status(502).json({
         success: false,
         message: "Couldn't get PayPal order status",
       });
-    }
-
-    const captures = data.purchase_units?.[0]?.payments?.captures || [];
-
-    return res.status(200).json({
-      success: true,
-      order_id: data.id,
-      status: data.status,
-      custom_id: data.purchase_units?.[0]?.custom_id,
-      amount: data.purchase_units?.[0]?.amount,
-      captures: captures.map((capture) => ({
-        id: capture.id,
-        status: capture.status,
-        amount: capture.amount,
-      })),
-    });
+    return res.status(200).json(formatPayPalResponse(data));
   } catch (error) {
     console.error("PayPal status check error:", error);
-
     return res.status(500).json({
       success: false,
       message: "Couldn't check PayPal order",

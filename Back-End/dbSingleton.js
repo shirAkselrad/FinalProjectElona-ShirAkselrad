@@ -1,4 +1,6 @@
 //dbSingleton.js
+//Responsible for the connection between the BE and the database.
+//Uses Singleton and Connection Pool and handles connection errors.
 const mysql = require("mysql2");
 
 const pool = mysql.createPool({

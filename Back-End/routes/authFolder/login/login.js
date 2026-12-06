@@ -1,3 +1,6 @@
+//login.js
+//responsible for connecting the login and get user routes.
+
 const express = require("express");
 const router = express.Router();
 

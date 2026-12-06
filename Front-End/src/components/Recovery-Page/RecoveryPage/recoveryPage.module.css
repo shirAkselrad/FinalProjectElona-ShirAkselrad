@@ -1,27 +1,33 @@
-
 .recoveryPage {
-  min-height: 100vh;
+  width: 100%;
+  flex: 1;
+
   display: grid;
-  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
-  background-color: #fbf8f5;
+  grid-template-columns: 65% 35%;
 }
 
 .imageSide {
-  width: 100%;
+  min-height: 0;
   min-width: 0;
-  height: 100%;
+  overflow: hidden;
 }
 
 .formSide {
+  min-width: 0;
+  box-sizing: border-box;
+
   display: flex;
   align-items: center;
   justify-content: center;
 
-  min-width: 0;
-  padding: 60px 48px;
+  padding: 40px 60px;
+
+  background-color: #fbf8f5;
 }
 
-@media (max-width: 900px) {
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
   .recoveryPage {
     grid-template-columns: 1fr;
   }
@@ -31,13 +37,6 @@
   }
 
   .formSide {
-    min-height: 100vh;
-    padding: 50px 32px;
-  }
-}
-
-@media (max-width: 480px) {
-  .formSide {
-    padding: 32px 20px;
+    padding: 35px 20px;
   }
 }

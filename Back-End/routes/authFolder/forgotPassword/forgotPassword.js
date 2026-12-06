@@ -1,3 +1,7 @@
+//forgotPassword.js
+//responsible for checking the user email and sending a recovery code.
+//also handles the recovery code expiry time and resending a new code.
+
 const express = require("express");
 const router = express.Router();
 const { randomInt } = require("crypto");
@@ -7,93 +11,99 @@ const db = dbSingleton.getConnection();
 
 const { sendRecoveryCode } = require("./recoveryEmail");
 
-//This middleware checks if the email exists in the DB
-const checkEmail = (req, res, next) => {
-  const { email } = req.body || {};
-
-  //if email is not string/empty
-  if (typeof email !== "string" || !email.trim())
-    return res.status(400).json({
-      success: false,
-      message: "Invalid email",
-    });
-
-  const query = "select first_name, last_name from users where email=?";
-  db.query(query, [email], (err, results) => {
-    if (err) {
-      return res.status(500).json({
-        success: false,
-        message: "Server error",
-      });
-    }
-
-    if (results.length == 0) {
-      return res.status(404).json({
-        success: false,
-        message: "Email is not found",
-      });
-    }
-    req.user = results[0]; //saving first_name and last_name
-    req.recoveryEmail = email.trim(); //saving the email address for the recovery code
-    next();
+//send an error response
+const sendError = (res, status, message) => {
+  return res.status(status).json({
+    success: false,
+    message,
   });
 };
 
-//This middleware generates a secure six digits recovery code
+//check the email query results
+const checkEmailResults = (req, res, next, err, results, email) => {
+  if (err) return sendError(res, 500, "Server error");
+
+  if (results.length === 0) return sendError(res, 404, "Email is not found");
+
+  req.user = results[0];
+  req.recoveryEmail = email.trim();
+
+  next();
+};
+
+//check if the email exists in the DB
+const checkEmail = (req, res, next) => {
+  const { email } = req.body || {};
+
+  if (typeof email !== "string" || !email.trim())
+    return sendError(res, 400, "Invalid email");
+
+  const query = "select first_name, last_name from users where email=?";
+
+  db.query(query, [email], (err, results) => {
+    checkEmailResults(req, res, next, err, results, email);
+  });
+};
+
+//generate a six digits recovery code
 const recoveryCodeGenerate = (req, res, next) => {
-  //creating the recovery code (length=6, numbers between 0 to 9)
   req.recoveryCode = Array.from({ length: 6 }, () => randomInt(0, 10));
   next();
 };
 
-//this middleware sends the recovery code and saves it in the session
+//save the recovery details in the session
+const saveRecoveryDetails = (req) => {
+  req.session.recoveryCode = req.recoveryCode;
+  req.session.recoveryCodeExpires = Date.now() + 5 * 60 * 1000;
+  req.session.recoveryVerified = false;
+  req.session.email = req.recoveryEmail;
+
+  delete req.session.resetPasswordExpires;
+};
+
+//send a success response after sending the code
+const sendSuccessResponse = (req, res) => {
+  return res.status(200).json({
+    success: true,
+    message: "A recovery code was sent to your email",
+    expiresAt: req.session.recoveryCodeExpires,
+  });
+};
+
+//send the recovery code to the user email
 const sendCode = async (req, res) => {
   try {
     const fullName = req.user.first_name + " " + req.user.last_name;
 
-    //sending the recovery code to the user email with the full name and the recovery code
     await sendRecoveryCode(req.recoveryEmail, fullName, req.recoveryCode);
 
-    req.session.recoveryCode = req.recoveryCode; //saving the recovery code
-    req.session.recoveryCodeExpires = Date.now() + 5 * 60 * 1000; //saving the time the recovery code is still relevate
+    saveRecoveryDetails(req);
 
-    req.session.recoveryVerified = false; //saving rather the code has been already matched
-    req.session.email = req.recoveryEmail; //saving the user email
-    delete req.session.resetPasswordExpires; //deleting the line which gives an option to the user for resting the password
-
-    return res.status(200).json({
-      success: true,
-      message: "A recovery code was sent to your email",
-      expiresAt: req.session.recoveryCodeExpires,
-    });
+    return sendSuccessResponse(req, res);
   } catch (error) {
     console.error("Error sending recovery code:", error);
 
-    return res.status(500).json({
-      success: false,
-      message: "Failed to send a recovery code to your email",
-    });
+    return sendError(res, 500, "Failed to send a recovery code to your email");
   }
 };
 
-//check if a new code can be requested
+//send a response if the code has not expired
+const sendExpiryResponse = (req, res) => {
+  return res.status(429).json({
+    success: false,
+    message: "Please wait until the code expires",
+    expiresAt: req.session.recoveryCodeExpires,
+  });
+};
+
+//check if a new recovery code can be requested
 const checkResendPermission = (req, res, next) => {
-  //if there is no email or the recovery code hasn't exipred yet then the user cannot get a new recovery code
   if (!req.session.email || !req.session.recoveryCodeExpires)
-    return res.status(400).json({
-      success: false,
-      message: "There is no active recovery process",
-    });
+    return sendError(res, 400, "There is no active recovery process");
 
-  //if the expiry code time didn't end yet, the user cannot get a new recovery code
   if (Date.now() < req.session.recoveryCodeExpires)
-    return res.status(429).json({
-      success: false,
-      message: "Please wait until the code expires",
-      expiresAt: req.session.recoveryCodeExpires,
-    });
+    return sendExpiryResponse(req, res);
 
-  //saving all the parameters
   req.body = {
     ...req.body,
     email: req.session.email,
@@ -102,24 +112,28 @@ const checkResendPermission = (req, res, next) => {
   next();
 };
 
-//This path is for the forgot password part, checking if the email that was entered exists.
+//reset the previous recovery process
+const resetRecoveryProcess = (req, res, next) => {
+  req.session.recoveryVerified = false;
+
+  delete req.session.recoveryCode;
+  delete req.session.recoveryCodeExpires;
+  delete req.session.email;
+  delete req.session.resetPasswordExpires;
+
+  next();
+};
+
+//forgot password route
 router.post(
   "/",
   checkEmail,
   recoveryCodeGenerate,
-  (req, res, next) => {
-    //invalidates any previous recovery approval
-    req.session.recoveryVerified = false;//yet haven't verified
-    delete req.session.recoveryCode;
-    delete req.session.recoveryCodeExpires;
-    delete req.session.email;
-    delete req.session.resetPasswordExpires;
-    next();
-  },
+  resetRecoveryProcess,
   sendCode,
 );
 
-//resends the recovery code after five mins
+//resend the recovery code after five minutes
 router.post(
   "/resend",
   checkResendPermission,

@@ -3,232 +3,203 @@ const router = express.Router();
 const dbSingleton = require("../../../../dbSingleton");
 const db = dbSingleton.getConnection();
 
-//get products
+//getting products and their sales check periods
 const getProducts = (req, res, next) => {
   const query = `
-    select product_id, name, category, type, sales_check_date,min_sales
-    from inventory
+    select i.product_id, i.name, i.category, i.type,
+           i.sales_check_date, i.min_sales, ct.sales_check_days
+    from inventory i
+    left join categories c on i.category = c.name
+    left join category_types ct
+      on ct.category_id = c.category_id and ct.name = i.type
   `;
 
   db.query(query, (err, results) => {
     if (err) return next(err);
-
     res.locals.products = results;
     next();
   });
 };
 
-//get category targets
-const getTargets = (req, res, next) => {
-  const query = `
-    select category_id, name, sales_check_days
-    from category_types
-  `;
-
-  db.query(query, (err, results) => {
-    if (err) return next(err);
-
-    res.locals.targets = results;
-    next();
-  });
-};
-
-//get categories
-const getCategories = (req, res, next) => {
-  db.query("SELECT category_id, name FROM categories", (err, results) => {
-    if (err) return next(err);
-
-    res.locals.categories = results;
-    next();
-  });
-};
-
-//get active order items
+//getting active order items from paid orders
 const getOrderItems = (req, res, next) => {
   const query = `
-    SELECT order_id, product_id, quantity
-    FROM order_items
-    WHERE status = 'Active'
+    select oi.product_id, oi.quantity, o.created_at
+    from order_items oi
+    inner join orders o on oi.order_id = o.order_id
+    where oi.status = 'Active'
+      and oi.order_id in (
+        select order_id from orders
+        where status in ('PAID', 'SHIPPED', 'COMPLETED')
+      )
   `;
 
   db.query(query, (err, results) => {
     if (err) return next(err);
-
     res.locals.orderItems = results;
     next();
   });
 };
 
-//get paid orders
-const getOrders = (req, res, next) => {
-  const query = `
-    SELECT order_id, created_at
-    FROM orders
-    WHERE status IN ('PAID', 'SHIPPED', 'COMPLETED')
-  `;
+//checking if the product has valid sales targets
+const validateSalesTarget = (product) => {
+  const target = Number(product.min_sales);
+  const days = Number(product.sales_check_days);
 
-  db.query(query, (err, results) => {
-    if (err) return next(err);
-
-    res.locals.orders = results;
-    next();
-  });
+  return (
+    product.sales_check_date &&
+    Number.isFinite(target) &&
+    target > 0 &&
+    Number.isFinite(days) &&
+    days > 0
+  );
 };
 
-//calculate sales performance for each product
-const calculateProductPerformance = (product, data) => {
-  const { categories, targets, orderItems, orders } = data;
-
-  //finding the product's category
-  const category = categories.find((item) => item.name === product.category);
-
-  //finding the product's sales check period
-  const targetData = targets.find(
-    (item) =>
-      item.category_id === category?.category_id && item.name === product.type,
-  );
-
-  if (!targetData || !product.sales_check_date) return null;
-
-  const target = Number(product.min_sales);
-  const days = Number(targetData.sales_check_days);
-
-  if (
-    !Number.isFinite(target) ||
-    target <= 0 ||
-    !Number.isFinite(days) ||
-    days <= 0
-  )
-    return null;
-
-  //calculating sales monitoring period
+//calculating the sales monitoring period
+const calculateSalesPeriod = (product) => {
   const checkDate = new Date(product.sales_check_date);
-
   if (isNaN(checkDate.getTime())) return null;
 
   checkDate.setHours(0, 0, 0, 0);
 
   const startDate = new Date(checkDate);
-  startDate.setDate(startDate.getDate() - days);
+  startDate.setDate(startDate.getDate() - Number(product.sales_check_days));
 
-  //counting sold units during the monitoring period
+  return { startDate, checkDate };
+};
+
+//counting sold units during the monitoring period
+const calculateSoldUnits = (product, orderItems, period) => {
   let sold = 0;
 
   orderItems.forEach((item) => {
     if (String(item.product_id) !== String(product.product_id)) return;
 
-    const order = orders.find(
-      (order) => String(order.order_id) === String(item.order_id),
-    );
+    const orderDate = new Date(item.created_at);
 
-    if (!order) return;
-
-    const orderDate = new Date(order.created_at);
-
-    if (orderDate >= startDate && orderDate < checkDate)
+    if (orderDate >= period.startDate && orderDate < period.checkDate)
       sold += Number(item.quantity);
   });
+
+  return sold;
+};
+
+//calculating sales performance for each product
+const calculateProductPerformance = (product, orderItems) => {
+  if (!validateSalesTarget(product)) return null;
+
+  const period = calculateSalesPeriod(product);
+  if (!period) return null;
+
+  const sold = calculateSoldUnits(product, orderItems, period);
 
   return {
     product_id: product.product_id,
     name: product.name,
     category: product.category,
     type: product.type,
-    min_sales: target,
-    sales_check_days: days,
+    min_sales: Number(product.min_sales),
+    sales_check_days: Number(product.sales_check_days),
     units_sold: sold,
   };
 };
 
-//calculate and filter performance
-const sendPerformance = (req, res) => {
-  const { products, categories, targets, orderItems, orders } = res.locals;
-  const { category, type, minDays, maxDays, minQuantity, maxQuantity } =
-    req.query;
-
-  const data = { categories, targets, orderItems, orders };
-
-  //calculate performance
-  const performance = products
-    .map((product) => calculateProductPerformance(product, data))
+//calculating sales performance for all products
+const calculateAllProductsPerformance = (products, orderItems) => {
+  return products
+    .map((product) => calculateProductPerformance(product, orderItems))
     .filter((product) => product !== null);
+};
 
-  //filter results
-  const filtered = performance.filter((product) => {
-    if (
-      category &&
-      category !== "All Categories" &&
-      product.category !== category
-    )
-      return false;
+//checking category and type filters
+const checkCategoryFilters = (product, filters) => {
+  const { category, type } = filters;
 
-    if (type && type !== "All Types" && product.type !== type) return false;
+  if (
+    category &&
+    category !== "All Categories" &&
+    product.category !== category
+  )
+    return false;
 
-    if (
-      minDays !== "" &&
-      minDays !== undefined &&
-      product.sales_check_days < Number(minDays)
-    )
-      return false;
+  if (type && type !== "All Types" && product.type !== type) return false;
 
-    if (
-      maxDays !== "" &&
-      maxDays !== undefined &&
-      product.sales_check_days > Number(maxDays)
-    )
-      return false;
+  return true;
+};
 
-    if (
-      minQuantity !== "" &&
-      minQuantity !== undefined &&
-      product.units_sold < Number(minQuantity)
-    )
-      return false;
+//checking if a value is within the requested range
+const checkRange = (value, min, max) => {
+  if (min !== "" && min !== undefined && value < Number(min)) return false;
 
-    if (
-      maxQuantity !== "" &&
-      maxQuantity !== undefined &&
-      product.units_sold > Number(maxQuantity)
-    )
-      return false;
+  if (max !== "" && max !== undefined && value > Number(max)) return false;
 
-    return true;
+  return true;
+};
+
+//filtering sales performance results
+const filterPerformance = (performance, filters) => {
+  const { minDays, maxDays, minQuantity, maxQuantity } = filters;
+
+  return performance.filter(
+    (product) =>
+      checkCategoryFilters(product, filters) &&
+      checkRange(product.sales_check_days, minDays, maxDays) &&
+      checkRange(product.units_sold, minQuantity, maxQuantity),
+  );
+};
+
+//getting all available categories
+const getCategoryOptions = (products) => {
+  const categories = [];
+
+  products.forEach((product) => {
+    if (product.category && !categories.includes(product.category))
+      categories.push(product.category);
   });
 
-  //filter options
-  const categoryOptions = [...new Set(products.map((p) => p.category))].filter(
-    Boolean,
-  );
+  return categories;
+};
 
-  const typeOptions = [];
-  if (category && category !== "All Categories")
-    products.forEach((p) => {
-      if (p.category === category && p.type && !typeOptions.includes(p.type))
-        typeOptions.push(p.type);
-    });
+//getting available types according to the selected category
+const getTypeOptions = (products, category) => {
+  const types = [];
+
+  if (!category || category === "All Categories") return types;
+
+  products.forEach((product) => {
+    if (
+      product.category === category &&
+      product.type &&
+      !types.includes(product.type)
+    )
+      types.push(product.type);
+  });
+
+  return types;
+};
+
+//getting the maximum available value
+const getMaxValue = (performance, field) => {
+  return performance.reduce((max, product) => Math.max(max, product[field]), 0);
+};
+
+//calculating, filtering and sending sales performance
+const sendPerformance = (req, res) => {
+  const { products, orderItems } = res.locals;
+  const performance = calculateAllProductsPerformance(products, orderItems);
+  const filtered = filterPerformance(performance, req.query);
 
   return res.status(200).json({
     success: true,
     performance: filtered,
-    categories: categoryOptions,
-    types: typeOptions,
-    maxAvailableDays: Math.max(
-      0,
-      ...performance.map((p) => p.sales_check_days),
-    ),
-    maxAvailableQuantity: Math.max(0, ...performance.map((p) => p.units_sold)),
+    categories: getCategoryOptions(products),
+    types: getTypeOptions(products, req.query.category),
+    maxAvailableDays: getMaxValue(performance, "sales_check_days"),
+    maxAvailableQuantity: getMaxValue(performance, "units_sold"),
   });
 };
 
 //sales performance route
-router.get(
-  "/salesPerformance",
-  getProducts,
-  getCategories,
-  getTargets,
-  getOrderItems,
-  getOrders,
-  sendPerformance,
-);
+router.get("/salesPerformance", getProducts, getOrderItems, sendPerformance);
 
 module.exports = router;

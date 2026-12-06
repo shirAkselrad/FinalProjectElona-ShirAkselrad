@@ -6,7 +6,7 @@ const db = dbSingleton.getConnection();
 //this middleware deactivates a choosen promotion
 const deactivatePromotion = (req, res, next) => {
   const { promotion_id } = req.body;
-  const query = `update promotions_settings set status="Not Active" where promotion_id=?`;
+  const query = `update promotions_settings set end_date=now() where promotion_id=? and start_date<=now() and end_date>now()`;
   db.query(query, [promotion_id], (err, results) => {
     if (err)
       return res.status(500).json({

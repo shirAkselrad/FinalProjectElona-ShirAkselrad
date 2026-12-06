@@ -1,4 +1,7 @@
-//This file responsible for the mail sending
+//mailer.js
+//responsible for creating a single transporter using Nodemailer.
+//the transporter is used by different parts of the system to send emails.
+
 const nodemailer = require("nodemailer");
 
 //transport contain all the details for sending the mail

@@ -29,14 +29,19 @@
   background-color: #edf3eb;
 }
 
+.scheduled {
+  color: #987239;
+  background-color: #f8f0e2;
+}
+
 .inactive {
-  color: #a15c55;
-  background-color: #f8edeb;
+  color: #777777;
+  background-color: #f0eeec;
 }
 
 .actionBtn {
-  width: 110px;
+  width: 140px;
   height: 36px;
   font-size: 10px;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
 }

@@ -14,6 +14,7 @@ const uploadPath = path.join(
   "assets",
   "productsFiles",
 );
+
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
     cb(null, uploadPath);
@@ -25,7 +26,24 @@ const storage = multer.diskStorage({
 
 const upload = multer({ storage: storage });
 
-//preparing the images rather if they already existed in the be or if they just been uploaded by the user
+//adapting existing and new images to the same data format
+const formatEditedImages = (images, files) => {
+  let fileIndex = 0;
+  const editedImages = images.map((image) => {
+    if (image.path) return image;
+    const file = files[fileIndex++];
+    if (!file) throw new Error("Missing image file");
+    return {
+      file_name: image.file_name,
+      file_number: image.file_number,
+      path: `/src/assets/productsFiles/${file.filename}`,
+    };
+  });
+  if (fileIndex !== files.length) throw new Error("Invalid image file");
+  return editedImages;
+};
+
+//preparing the edited product and its images
 const prepareEditedProduct = (req, res, next) => {
   try {
     const product = JSON.parse(req.body.product);
@@ -35,20 +53,8 @@ const prepareEditedProduct = (req, res, next) => {
         success: false,
         message: "Product must have at least one image",
       });
-    let fileIndex = 0;
-    const editedImages = images.map((image) => {
-      if (image.path) return image;
-      const file = req.files[fileIndex++];
-      if (!file) throw new Error("Missing image file");
-      return {
-        file_name: image.file_name,
-        file_number: image.file_number,
-        path: `/src/assets/productsFiles/${file.filename}`,
-      };
-    });
-    if (fileIndex !== req.files.length) throw new Error("Invalid image file");
+    req.editedImages = formatEditedImages(images, req.files);
     req.body.product = product;
-    req.editedImages = editedImages;
     next();
   } catch (error) {
     return res.status(400).json({
@@ -58,16 +64,33 @@ const prepareEditedProduct = (req, res, next) => {
   }
 };
 
-
-//deleting product images which was before the update, and instering the updated ones 
-const replaceProductImages = (req, res, next) => {
-  const { product_id } = req.params;
-  const values = req.editedImages.map((image) => [
+//adapting images data to the SQL insert format
+const formatImagesForDB = (images, product_id) => {
+  return images.map((image) => [
     image.file_name,
     product_id,
     image.file_number,
     image.path,
   ]);
+};
+
+//inserting the updated product images
+const insertEditedImages = (req, res, next) => {
+  const { product_id } = req.params;
+  const values = formatImagesForDB(req.editedImages, product_id);
+  req.dbConnection.query(
+    "insert into files (file_name, product_id, file_number, path) values ?",
+    [values],
+    (err) => {
+      if (err) return editError(req, res, 500, "Couldn't save product images");
+      next();
+    },
+  );
+};
+
+//deleting previous product images and inserting the updated ones
+const replaceProductImages = (req, res, next) => {
+  const { product_id } = req.params;
   req.dbConnection.query(
     "delete from files where product_id=?",
     [product_id],
@@ -79,15 +102,7 @@ const replaceProductImages = (req, res, next) => {
           500,
           "Couldn't delete previous product images",
         );
-      req.dbConnection.query(
-        "insert into files (file_name, product_id, file_number, path) values ?",
-        [values],
-        (err) => {
-          if (err)
-            return editError(req, res, 500, "Couldn't save product images");
-          next();
-        },
-      );
+      insertEditedImages(req, res, next);
     },
   );
 };

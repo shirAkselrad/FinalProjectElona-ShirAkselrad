@@ -19,33 +19,38 @@ export function checkFormValidation(errors, editedProduct, productImgs) {
   return noErrors && noEmptyInputs && hasImages;
 }
 
-async function calculateFileHash(file) {
-  const buffer = await file.arrayBuffer(); //converting file to a binary data
-  const hashBuffer = await crypto.subtle.digest("SHA-256", buffer); //getting the sha-256 (bit) algorithem and calculating the hash of the binary data
 
-  return Array.from(new Uint8Array(hashBuffer))
-    .map((byte) => byte.toString(16).padStart(2, "0"))
-    .join(""); // converting the hash to hex string formate
-}
 function useEditProductImgs(setProductImgs, frontImg, setFrontImg) {
   const [popup, setPopup] = useState({
     show: false,
     message: "",
     type: "",
   });
-  //This function gets an existing products images and add new product's images to the images array (while checking legal extensions)
-  async function handleAddFiles(files) {
-    const filesToAdd = Array.from(files);
+
+  //filtering files according to the allowed extensions
+  const filterAllowedFiles = (files) => {
     const allowedExtensions = [".jpg", ".jpeg", ".png", ".webp"];
 
-    //checking if the uploaded files are legal by checking the extensions
-    const allowedFiles = filesToAdd.filter((file) =>
+    return Array.from(files).filter((file) =>
       allowedExtensions.some((ext) => file.name.toLowerCase().endsWith(ext)),
     );
+  };
 
-    //calculating for each of the images that have been uploaded by the user the hash value, later for checking duplacting images
+  //calculating the hash value of the file
+  async function calculateFileHash(file) {
+    const buffer = await file.arrayBuffer();
+    const hashBuffer = await crypto.subtle.digest("SHA-256", buffer);
+
+    return Array.from(new Uint8Array(hashBuffer))
+      .map((byte) => byte.toString(16).padStart(2, "0"))
+      .join("");
+  }
+
+  //calculating hash values for all the uploaded files
+  async function calculateFilesHashes(files) {
     const filesWithHash = [];
-    for (const file of allowedFiles) {
+
+    for (const file of files) {
       const fileHash = await calculateFileHash(file);
       filesWithHash.push({
         file: file,
@@ -53,45 +58,68 @@ function useEditProductImgs(setProductImgs, frontImg, setFrontImg) {
       });
     }
 
-    setProductImgs((prev) => {
-      //checking duplicate images by comparing the hash value of the images
-      const newFiles = filesWithHash.filter((newFile) => {
-        return !prev.some((existingImg) => {
-          return existingImg.file_hash === newFile.file_hash;
-        });
+    return filesWithHash;
+  }
+
+  //filtering duplicate images according to their hash values
+  const filterDuplicateImages = (existingImages, newImages) => {
+    const existingHashes = existingImages.map((img) => img.file_hash);
+
+    return newImages.filter((img) => {
+      if (existingHashes.includes(img.file_hash)) {
+        return false;
+      }
+
+      existingHashes.push(img.file_hash);
+      return true;
+    });
+  };
+
+  //creating the structure for the new images
+  const createImagesWithId = (images) => {
+    return images.map((image) => ({
+      id: crypto.randomUUID(),
+      file: image.file,
+      file_hash: image.file_hash,
+      frontImg: 0,
+    }));
+  };
+
+
+  function updateImagesSettings(prev, newImages, duplicateFlag) {
+    if (duplicateFlag) {
+      setPopup({
+        show: true,
+        message: "Some images were already added and were skipped",
+        type: "info",
       });
+    }
+    if (prev.length === 0 && newImages.length > 0) {
+      newImages[0].frontImg = 1;
+      setFrontImg(newImages[0].id);
+      setPopup({
+        show: true,
+        message: `${newImages[0].file.name} will be the front image of the product by default`,
+        type: "info",
+      });
+    }
+  }
 
-      //creating the structure for saving the images
-      const newFilesWithId = newFiles.map((newFile) => ({
-        id: crypto.randomUUID(), //only for map at front-end
-        file: newFile.file,
-        file_hash: newFile.file_hash,
-        frontImg: 0,
-      }));
+  async function handleAddFiles(files) {
+    const allowedFiles = filterAllowedFiles(files);
+    const filesWithHash = await calculateFilesHashes(allowedFiles);
 
-      //the flag which open the info popup that tells the user rather some images are the same
+    setProductImgs((prev) => {
+      const newFiles = filterDuplicateImages(prev, filesWithHash);
+      const newFilesWithId = createImagesWithId(newFiles);
       const duplicateFlag = newFiles.length < filesWithHash.length;
-      if (duplicateFlag) {
-        setPopup({
-          show: true,
-          message: "Some images were already added and were skipped",
-          type: "info",
-        });
-      }
 
-      //If there are no existing images, the first uploaded image will be the frontImg by default
-      if (prev.length === 0 && newFilesWithId.length > 0) {
-        newFilesWithId[0].frontImg = 1;
-        setFrontImg(newFilesWithId[0].id);
-        setPopup({
-          show: true,
-          message: `${newFilesWithId[0].file.name} will be the front image of the product by default`,
-          type: "info",
-        });
-      }
+      updateImagesSettings(prev, newFilesWithId, duplicateFlag);
+
       return [...prev, ...newFilesWithId];
     });
   }
+
 
   //This function update the selected frontImg by the user in the productsImgs array. also, keeps the id of the frontImg in a state variable
   function handleFrontImgChange(selectedId) {

@@ -1,3 +1,9 @@
+//getUsersReportSummary.js
+/**
+ * This file provides an overview of all the users in the system,with a specific focus on customers.
+ * In addition to general information about users and customers,the file provides information about *the cities where customers live and the percentage of customers from each city.
+ * It also returns the top 10 customers according to the numbe of orders they placed and their total *purchase amount, based on the date range selected by the manager before generating the report.
+ */
 const dbSingleton = require("../../../../../dbSingleton");
 const db = dbSingleton.getConnection();
 
@@ -28,13 +34,11 @@ function calculateClientsSummary(rows) {
   ).length;
   const inactiveClients = totalClients - activeClients;
   const cities = {};
-
   //counting clients by city
   clients.forEach((client) => {
     const city = client.city?.trim() || "Unknown";
     cities[city] = (cities[city] || 0) + 1;
   });
-
   //creating and sorting the cities array
   const clientsByCity = Object.entries(cities)
     .map(([city, count]) => ({
@@ -43,29 +47,19 @@ function calculateClientsSummary(rows) {
       percentage: ((count / totalClients) * 100).toFixed(1),
     }))
     .sort((a, b) => b.count - a.count);
-  return {
-    totalClients,
-    activeClients,
-    inactiveClients,
-    clientsByCity,
-  };
+  return { totalClients, activeClients, inactiveClients, clientsByCity };
 }
 
-//getting the top  10 purchasing clients
 //getting the top 10 purchasing clients
 function getTopClients(from, to, callback) {
   const query = `
-    select
-      u.first_name,
-      u.last_name,
-      u.email,
+    selectu.first_name,u.last_name,u.email,
       count(o.order_id) as total_orders,
       sum(o.final_price) as total_spent
     from users u
     inner join orders o on u.email = o.client_email
     where u.role = 'Client'
-      and o.status in ('PAID', 'SHIPPED', 'COMPLETED')
-      and o.created_at >= ?
+      and o.status in ('PAID', 'SHIPPED', 'COMPLETED') and o.created_at >= ?
       and o.created_at < date_add(?, interval 1 day)
     group by u.email, u.first_name, u.last_name
     order by total_orders desc, total_spent desc, u.email

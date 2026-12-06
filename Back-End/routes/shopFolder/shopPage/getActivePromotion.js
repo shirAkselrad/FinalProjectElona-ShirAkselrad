@@ -5,7 +5,7 @@ const db = dbSingleton.getConnection();
 
 //this middleware returns the details of the active promotion
 const getActivePromotion = (req, res) => {
-  const query = `select name, discount_percentage, min_order_price, end_date from promotions_settings where status="Active" and start_date<=now() and end_date>now() limit 1`;
+  const query = `select name, discount_percentage, min_order_price, end_date from promotions_settings where start_date<=now() and end_date>now() limit 1`;
   db.query(query, (err, results) => {
     if (err)
       return res.status(500).json({

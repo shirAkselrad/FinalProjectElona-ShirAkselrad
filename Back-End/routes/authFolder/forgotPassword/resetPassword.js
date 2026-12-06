@@ -1,3 +1,7 @@
+//resetPassword.js
+//responsible for checking the permission to reset the password.
+//hashes the new password and updates it in the DB.
+
 const express = require("express");
 const router = express.Router();
 const bcrypt = require("bcrypt");
@@ -7,76 +11,86 @@ const db = dbSingleton.getConnection();
 
 const { sendMailNewPassword } = require("./passwordResetEmail");
 
-//checks id the recovery code was verified
+//send an error response
+const sendError = (res, status, message) => {
+  return res.status(status).json({
+    success: false,
+    message,
+  });
+};
+
+//check if the user can reset the password
 const checkResetPermission = (req, res, next) => {
-  //if there is no email or the password was already rest or the is no rest time expiry or if the permission to reset the password expired, the user cannot reset the password
   if (
     !req.session.email ||
     req.session.recoveryVerified !== true ||
     !req.session.resetPasswordExpires ||
     Date.now() >= req.session.resetPasswordExpires
   )
-    return res.status(403).json({
-      success: false,
-      message: "Password recovery verification required or expired",
-    });
+    return sendError(
+      res,
+      403,
+      "Password recovery verification required or expired",
+    );
 
   next();
 };
 
+//prevent reuse of the recovery verification
+const resetRecoveryDetails = (req) => {
+  req.session.recoveryVerified = false;
 
-//updating the new password 
-const encryptPasswordUpdating = (req, res, next) => {
-  const { password } = req.body || {};
-  //if the new password is invalid 
-  if (typeof password !== "string" || !password)
-    return res.status(400).json({
-      success: false,
-      message: "Invalid password",
-    });
+  delete req.session.recoveryCode;
+  delete req.session.recoveryCodeExpires;
+  delete req.session.resetPasswordExpires;
+};
 
-  //crypting the new password 
-  bcrypt.hash(password, 10, (err, hashedPassword) => {
-    if (err)
-      return res.status(500).json({
-        success: false,
-        message: "Encrypting error",
-      });
-    //updating the password 
-    const query = "update users set password=? where email=?";
-    db.query(query, [hashedPassword, req.session.email], (err, results) => {
-      if (err)
-        return res.status(500).json({
-          success: false,
-          message: "Error replacing password",
-        });
-      if (results.affectedRows !== 1)
-        return res.status(400).json({
-          success: false,
-          message: "User not found",
-        });
-      //prevents reuse of the recovery verification
-      req.session.recoveryVerified = false;
-      delete req.session.recoveryCode;
-      delete req.session.recoveryCodeExpires;
-      delete req.session.resetPasswordExpires;
-      next();
-    });
+//update the password in the DB
+const updatePassword = (req, res, next, hashedPassword) => {
+  const query = "update users set password=? where email=?";
+
+  db.query(query, [hashedPassword, req.session.email], (err, results) => {
+    if (err) return sendError(res, 500, "Error replacing password");
+
+    if (results.affectedRows !== 1)
+      return sendError(res, 400, "User not found");
+
+    resetRecoveryDetails(req);
+    next();
   });
 };
 
+//check and hash the new password
+const encryptPasswordUpdating = (req, res, next) => {
+  const { password } = req.body || {};
+
+  if (typeof password !== "string" || !password)
+    return sendError(res, 400, "Invalid password");
+
+  bcrypt.hash(password, 10, (err, hashedPassword) => {
+    if (err) return sendError(res, 500, "Encrypting error");
+
+    updatePassword(req, res, next, hashedPassword);
+  });
+};
+
+//send a success response
+const sendSuccessResponse = (req, res) => {
+  delete req.session.email;
+
+  return res.status(200).json({
+    success: true,
+    message: "Password was updated successfully!",
+  });
+};
+
+//reset password route
 router.post(
   "/",
   checkResetPermission,
   encryptPasswordUpdating,
   sendMailNewPassword,
-  (req, res) => {
-    delete req.session.email;
-    return res.status(200).json({
-      success: true,
-      message: "Password was updated successfully!",
-    });
-  },
+  sendSuccessResponse,
 );
 
 module.exports = router;

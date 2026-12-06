@@ -317,7 +317,7 @@ function AddProductDetails({
                     onChange={(e) =>
                       handleProductDescriptionChange(e.target.value)
                     }
-                    maxLength={250}
+                    maxLength={500}
                     error={errors.description}
                   />
                 </div>

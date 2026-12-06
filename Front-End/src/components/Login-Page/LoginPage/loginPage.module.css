@@ -8,6 +8,7 @@
 
 .imageSide {
   min-height: 0;
+  min-width: 0;
 }
 
 .formSide {
@@ -15,17 +16,9 @@
   align-items: center;
   justify-content: center;
 
+  min-width: 0;
   padding: 40px 60px;
-
-  background-color: #fbf8f5;
-}
-
-.formSide {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 40px 60px;
+  box-sizing: border-box;
 
   background-color: #fbf8f5;
 }

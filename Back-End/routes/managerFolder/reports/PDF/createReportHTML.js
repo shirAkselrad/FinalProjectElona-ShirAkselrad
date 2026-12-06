@@ -1,3 +1,11 @@
+//createReportHTML.js
+/**
+ * This file is responsible for building the reports and adapting
+ * the data to the display format.
+ * The main function in this file is createReportHTML, which returns
+ * the whole report in HTML format. The result is then passed to
+ * the generatePDF function for conversion to PDF format.
+ */
 const createUsersSummaryHTML = require("./usersPDF/createUsersSummaryHTML");
 const createClientsSummaryHTML = require("./usersPDF/createClientsSummaryHTML");
 const createTopClientsHTML = require("./usersPDF/createTopClientsHTML");
@@ -23,7 +31,7 @@ function escapeHTML(value) {
 }
 
 //how each value will be displayed in the table
-function formatValue(value, key) {
+function formatValue(value) {
   if (value === null || value === undefined || value === "") {
     return "-";
   }
@@ -32,48 +40,7 @@ function formatValue(value, key) {
     return value.toLocaleDateString("en-GB");
   }
 
-  if (key === "difference" && Number(value) > 0) {
-    return `+${value}`;
-  }
-
   return String(value);
-}
-
-//determining cell color according to sales performance
-function getCellClass(column, row) {
-  if (column.key === "performance") {
-    switch (row.performance) {
-      case "Exceeded":
-      case "Met":
-        return "success";
-
-      case "Below Target":
-        return "danger";
-
-      case "In Progress":
-        return "warning";
-
-      default:
-        return "neutral";
-    }
-  }
-
-  if (
-    column.key === "difference" &&
-    row.performance !== undefined &&
-    row.difference !== null
-  ) {
-    if (row.performance === "In Progress") {
-      return "warning";
-    }
-
-    if (row.difference > 0) return "success";
-    if (row.difference < 0) return "danger";
-
-    return "neutral";
-  }
-
-  return "";
 }
 
 //creating the report HTML
@@ -198,32 +165,6 @@ function createReportHTML(
             text-align: center;
             padding: 25px;
             color: #997783;
-          }
-
-          /* Sales Performance Colors */
-
-          td.success {
-            background-color: #e3f2e8;
-            color: #26734d;
-            font-weight: 600;
-          }
-
-          td.danger {
-            background-color: #f8e2e2;
-            color: #a12f39;
-            font-weight: 600;
-          }
-
-          td.warning {
-            background-color: #fff0d5;
-            color: #986315;
-            font-weight: 600;
-          }
-
-          td.neutral {
-            background-color: #ededed;
-            color: #666666;
-            font-weight: 600;
           }
 
           /* Report Summary */
@@ -613,7 +554,6 @@ function createReportHTML(
           .ordersSummary .summaryLabel {
             margin-top: 3px;
             font-size: 9px;
-            letter-spacing: 0;
           }
 
           .ordersSummary .summaryDescription {
@@ -808,10 +748,8 @@ function createReportHTML(
                           ${columns
                             .map(
                               (column) => `
-                                <td class="${getCellClass(column, row)}">
-                                  ${escapeHTML(
-                                    formatValue(row[column.key], column.key),
-                                  )}
+                                <td>
+                                  ${escapeHTML(formatValue(row[column.key]))}
                                 </td>
                               `,
                             )

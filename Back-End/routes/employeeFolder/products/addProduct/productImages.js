@@ -24,7 +24,7 @@ const storage = multer.diskStorage({
 
 const upload = multer({ storage: storage });
 
-//creating json which includes both image data and the acutal file
+//creating an array which includes both image data and actual file
 const matchFilesWithData = (req, res, next) => {
   req.filesAndData = req.files.map((file, index) => {
     return {

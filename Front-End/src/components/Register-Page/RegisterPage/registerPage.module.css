@@ -1,19 +1,18 @@
-
 .registerPage {
   width: 100%;
-  min-height: 100vh;
+  flex: 1;
+
   display: grid;
-  grid-template-columns: 55% 45%;
+  grid-template-columns: 65% 35%;
 }
 
 .imageSide {
-  width: 100%;
   min-height: 0;
+  min-width: 0;
   overflow: hidden;
 }
 
 .formSide {
-  width: 100%;
   min-width: 0;
   box-sizing: border-box;
 
@@ -21,9 +20,12 @@
   align-items: center;
   justify-content: center;
 
-  padding: 45px 35px;
+  padding: 40px 60px;
+
   background-color: #fbf8f5;
 }
+
+/* RESPONSIVE */
 
 @media (max-width: 768px) {
   .registerPage {

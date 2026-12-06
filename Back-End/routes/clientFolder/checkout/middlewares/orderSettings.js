@@ -41,7 +41,7 @@ const getPointsSettings = (req, res, next) => {
 
 const getActivePromotion = (req, res, next) => {
   const query =
-    "select * from promotions_settings where status='Active' and start_date<= now() and end_date> now() limit 1";
+    "select * from promotions_settings where start_date<= now() and end_date> now() limit 1";
   db.query(query, (err, results) => {
     if (err)
       return res.status(500).json({

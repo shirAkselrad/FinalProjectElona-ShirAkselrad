@@ -1,4 +1,5 @@
 import styles from "./productColors.module.css";
+import { colors as availableColors } from "../../../../data/colors.js";
 
 function ProductColors({ colors }) {
   return (
@@ -10,7 +11,10 @@ function ProductColors({ colors }) {
           <span
             key={color}
             className={styles.color}
-            style={{ backgroundColor: color }}
+            style={{
+              backgroundColor:
+                availableColors.find((c) => c.name === color)?.hex || color,
+            }}
             title={color}
           />
         ))}
