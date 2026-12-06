@@ -80,13 +80,13 @@ function ManagerPage() {
       icon: <FaRegDotCircle />,
     },
     {
-      text: "Edit Users",
+      text: "Users",
       value: "users",
       path: "/managerPage/users",
       icon: <FaUser />,
     },
     {
-      text: "Edit Inventory",
+      text: "Inventory",
       value: "inventory",
       path: "/managerPage/inventory",
       icon: <FaBoxesStacked />,

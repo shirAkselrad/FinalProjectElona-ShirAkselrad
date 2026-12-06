@@ -76,13 +76,13 @@ function EmployeePage() {
       icon: <FaRegDotCircle />,
     },
     {
-      text: "Edit Clients",
+      text: "Clients",
       value: "Clients",
       path: "/employeePage/clients",
       icon: <FaUser />,
     },
     {
-      text: "Edit Inventory",
+      text: "Inventory",
       value: "Inventory",
       path: "/employeePage/inventory",
       icon: <FaBoxesStacked />,

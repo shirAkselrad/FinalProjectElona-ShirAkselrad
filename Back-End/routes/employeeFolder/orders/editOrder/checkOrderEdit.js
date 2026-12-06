@@ -1,27 +1,31 @@
-const dbSingleton = require("../../../../dbSingleton");
-const db = dbSingleton.getConnection();
+//checkOrderEdit.js
+//responsible for checking if an order can be edited.
+//checks the edited products and gets their original details from the DB.
+
 const { rollbackEdit } = require("./editTransaction");
 
-// CHECK ORDER
+//rollback the transaction with an error message
+const rollbackInvalidEdit = (req, res, message) => {
+  const error = new Error(message);
+  error.status = 400;
+  return rollbackEdit(error, req, res);
+};
 
+//check if the order can be edited
 const checkOrderEditable = (req, res, next) => {
   const query = "select status from orders where order_id=? for update";
 
   req.connection.query(query, [req.params.order_id], (err, results) => {
     if (err) return rollbackEdit(err, req, res);
 
-    if (!results.length || results[0].status !== "PAID") {
-      const error = new Error("Order cannot be edited");
-      error.status = 400;
-      return rollbackEdit(error, req, res);
-    }
+    if (!results.length || results[0].status !== "PAID")
+      return rollbackInvalidEdit(req, res, "Order cannot be edited");
 
     next();
   });
 };
 
-// CHECK PRODUCTS
-
+//check if there are products to edit
 const checkEditedProducts = (req, res, next) => {
   const products = req.body?.products;
 
@@ -34,26 +38,58 @@ const checkEditedProducts = (req, res, next) => {
   next();
 };
 
-// CHECK PENDING EDIT
-
+//check if the order already has pending changes
 const checkPendingEdit = (req, res, next) => {
-  const query = `select order_item_id from order_items where order_id=? and status='Inactive'`;
+  const query = `select order_item_id from order_items
+    where order_id=? and status='Inactive'`;
 
   req.connection.query(query, [req.params.order_id], (err, results) => {
     if (err) return rollbackEdit(err, req, res);
 
-    if (results.length > 0) {
-      const error = new Error("Order already has pending changes");
-      error.status = 400;
-      return rollbackEdit(error, req, res);
-    }
+    if (results.length > 0)
+      return rollbackInvalidEdit(req, res, "Order already has pending changes");
 
     next();
   });
 };
 
-// GET ORIGINAL ITEMS
+//find the original order item
+const findOriginalItem = (results, product) => {
+  return results.find(
+    (item) => Number(item.order_item_id) === Number(product?.order_item_id),
+  );
+};
 
+//check if the quantity change is valid
+const checkQuantityChange = (original, product, originals) => {
+  return (
+    original &&
+    Number.isInteger(product.quantity) &&
+    product.quantity >= 0 &&
+    product.quantity < Number(original.quantity) &&
+    !originals.some((item) => item.order_item_id === original.order_item_id)
+  );
+};
+
+//prepare the original items with their new quantities
+const prepareOriginalItems = (products, results) => {
+  const originals = [];
+
+  for (const product of products) {
+    const original = findOriginalItem(results, product);
+
+    if (!checkQuantityChange(original, product, originals)) return null;
+
+    originals.push({
+      ...original,
+      newQuantity: product.quantity,
+    });
+  }
+
+  return originals;
+};
+
+//get the original order items from the DB
 const getOriginalItems = (req, res, next) => {
   const query = `select * from order_items
     where order_id=? and status='Active'`;
@@ -61,30 +97,10 @@ const getOriginalItems = (req, res, next) => {
   req.connection.query(query, [req.params.order_id], (err, results) => {
     if (err) return rollbackEdit(err, req, res);
 
-    const originals = [];
+    const originals = prepareOriginalItems(req.body.products, results);
 
-    for (const product of req.body.products) {
-      const original = results.find(
-        (item) => Number(item.order_item_id) === Number(product?.order_item_id),
-      );
-
-      if (
-        !original ||
-        !Number.isInteger(product.quantity) ||
-        product.quantity < 0 ||
-        product.quantity >= Number(original.quantity) ||
-        originals.some((item) => item.order_item_id === original.order_item_id)
-      ) {
-        const error = new Error("Invalid quantity change");
-        error.status = 400;
-        return rollbackEdit(error, req, res);
-      }
-
-      originals.push({
-        ...original,
-        newQuantity: product.quantity,
-      });
-    }
+    if (!originals)
+      return rollbackInvalidEdit(req, res, "Invalid quantity change");
 
     req.originalItems = originals;
     next();

@@ -1,3 +1,7 @@
+//promotions.js
+//responsible for connecting the promotions management routes.
+//includes getting, creating, editing and deactivating promotions.
+
 const express = require("express");
 const router = express.Router();
 

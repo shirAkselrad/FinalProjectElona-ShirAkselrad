@@ -1,3 +1,7 @@
+//captureOrder.js
+//responsible for completing the PayPal payment process.
+//includes payment verification, inventory updates, points and confirmation email.
+
 const express = require("express");
 const router = express.Router();
 
@@ -35,33 +39,37 @@ const {
   updateProductsStatus,
 } = require("./middlewares/updateInventory");
 
+//handle payment errors
 const handlePaymentError = (err, req, res, next) => {
   console.error("Payment processing error: ", err);
+
   return res.status(500).json({
     success: false,
     message: "Payment processing failed. Please check your order status",
   });
 };
 
+//complete the payment process
 router.post(
   "/captureOrder",
-  checkUserLoggedIn, //checking if the user is logged in
-  checkPayPalOrderId, //checking if the payPal order id is valid
-  getProcessingOrder, //getting the processing order of the client
-  getShippingSettings, //getting the shipping settings
-  getPointsSettings, //getting the points settings
-  verifyPayment, //this middleware responsible to check that the order details are just the same as in the websit, to capture the payment and to check that the final price is the same as the order final price
-  beginPaymentTransaction, //starting the transaction
-  getVatPercentage, //getting the vat
-  updateOrderStatus, //changing the order status to be 'PAID'
-  getOrderItems, //getting all the order items
-  updateInventory, //updating the inventory after a successfull payment
-  updateProductsStatus, //updating a product status if needed (for products which shouldn't be restock)
-  updateClientPoints, //updating the clients points
-  commitPaymentTransaction, //ending the transaction
-  sendConfirmationEmail, //sending a successfull payment email
-  completedPayment, //returning that payment was compeleted with the order id
-  rollbackPaymentTransaction, //if there is an error doing a roll back
-  handlePaymentError, //sending message about the error
+  checkUserLoggedIn, //check if the user is logged in
+  checkPayPalOrderId, //check the PayPal order ID
+  getProcessingOrder, //get the client's processing order
+  getShippingSettings, //get the shipping settings
+  getPointsSettings, //get the points settings
+  verifyPayment, //verify the order, capture and check the payment
+  beginPaymentTransaction, //start the DB transaction
+  getVatPercentage, //get the current VAT percentage
+  updateOrderStatus, //change the order status to PAID
+  getOrderItems, //get all the order items
+  updateInventory, //update product quantities
+  updateProductsStatus, //update product statuses if needed
+  updateClientPoints, //update the client's points
+  commitPaymentTransaction, //commit the DB transaction
+  sendConfirmationEmail, //send a payment confirmation email
+  completedPayment, //return the completed order ID
+  rollbackPaymentTransaction, //roll back the transaction on error
+  handlePaymentError, //return a payment error response
 );
+
 module.exports = router;

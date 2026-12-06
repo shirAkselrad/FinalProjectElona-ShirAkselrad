@@ -7,7 +7,7 @@ function UnshippedOrdersRow({
   openStatusOrderId,
   setOpenStatusOrderId,
   onView,
-  isManager=false
+  isManager = false,
 }) {
   return (
     <tr className={styles.row}>
@@ -30,6 +30,7 @@ function UnshippedOrdersRow({
             openStatusOrderId={openStatusOrderId}
             setOpenStatusOrderId={setOpenStatusOrderId}
             isManager={isManager}
+            hasPendingRefund={Number(order.has_pending_refund) === 1}
           />
 
           <button

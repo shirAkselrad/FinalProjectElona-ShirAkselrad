@@ -48,6 +48,7 @@ function OrderRow({
           openStatusOrderId={openStatusOrderId}
           setOpenStatusOrderId={setOpenStatusOrderId}
           isManager={isManager}
+          hasPendingRefund={Number(order.has_pending_refund) === 1}
         />
       </td>
 

@@ -1,10 +1,15 @@
+//sendStatusEmail.js
+//responsible for sending emails after an order status update.
+//also sends a cancellation email after refund approval.
+
 const { transporter } = require("../../../../services/mailer");
 const dbSingleton = require("../../../../dbSingleton");
 const db = dbSingleton.getConnection();
 const orderStatusTemplate = require("./orderStatusTemplate");
 
-const sendOrderStatusEmail = async (order) => {
-  const emailContent = {
+//get the email content by order status
+const getEmailContent = (order) => {
+  return {
     SHIPPED: {
       subject: `ELONA | Order #${order.order_id} Shipped`,
       message:
@@ -20,8 +25,13 @@ const sendOrderStatusEmail = async (order) => {
       message: `Your order has been canceled, and ${order.final_price} points have been credited to your ELONA account. Thank you for shopping with ELONA!`,
     },
   };
+};
 
+//prepare and send the order status email
+const sendOrderStatusEmail = async (order) => {
+  const emailContent = getEmailContent(order);
   const content = emailContent[order.status];
+
   if (!content) return;
 
   const mailOptions = {
@@ -35,34 +45,21 @@ const sendOrderStatusEmail = async (order) => {
   return await transporter.sendMail(mailOptions);
 };
 
-const sendStatusEmail = (req, res, next) => {
-  const { order_id } = req.params;
-  const status = req.refund ? "CANCELED" : req.body.status;
-
-  if (status === "CANCELED" && !req.refund) return next();
-
-  const sendEmail = async (order) => {
-    try {
-      const info = await sendOrderStatusEmail(order);
-      console.log("Email status:", status);
-      console.log("Accepted:", info.accepted);
-    } catch (error) {
-      console.error("Couldn't send order status email:", error);
-    }
-
-    next();
-  };
-
-  // Refund email
-  if (req.refund) {
-    return sendEmail({
-      ...req.refund,
-      order_id,
-      status,
-    });
+//send the email and check the sending result
+const sendEmail = async (order, status, next) => {
+  try {
+    const info = await sendOrderStatusEmail(order);
+    console.log("Email status:", status);
+    console.log("Accepted:", info.accepted);
+  } catch (error) {
+    console.error("Couldn't send order status email:", error);
   }
 
-  // Regular status update email
+  next();
+};
+
+//get the order details from the DB and send the email
+const getOrderAndSendEmail = (order_id, status, next) => {
   const query = "select * from orders where order_id=?";
 
   db.query(query, [order_id], (err, results) => {
@@ -71,11 +68,39 @@ const sendStatusEmail = (req, res, next) => {
       return next();
     }
 
-    sendEmail({
-      ...results[0],
+    sendEmail(
+      {
+        ...results[0],
+        status,
+      },
       status,
-    });
+      next,
+    );
   });
+};
+
+//check the order status and send the matching email
+const sendStatusEmail = (req, res, next) => {
+  const { order_id } = req.params;
+  const status = req.refund ? "CANCELED" : req.body.status;
+
+  //do not send a cancellation email before refund approval
+  if (status === "CANCELED" && !req.refund) return next();
+
+  //send the refund email
+  if (req.refund) {
+    return sendEmail(
+      {
+        ...req.refund,
+        order_id,
+        status,
+      },
+      status,
+      next,
+    );
+  }
+
+  getOrderAndSendEmail(order_id, status, next);
 };
 
 module.exports = { sendStatusEmail };

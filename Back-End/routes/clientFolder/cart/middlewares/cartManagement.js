@@ -1,77 +1,71 @@
+//cartManagement.js
+//responsible for managing the client's shopping cart.
+//checks for an existing cart, creates a new cart and deletes empty carts.
+
 const dbSingleton = require("../../../../dbSingleton");
 const db = dbSingleton.getConnection();
 
-//this middleware checks if the client already have an existing cart, if yes, saving the order id at req.cartOrderId else null
+//return an error response
+const sendError = (res, status, message) => {
+  return res.status(status).json({
+    success: false,
+    message,
+  });
+};
+
+//check if the client has an existing cart
 const checkExisitingCart = (req, res, next) => {
-  const query = `select order_id from orders where client_email=? and status="PROCESSING" limit 1`;
+  const query = `select order_id from orders 
+    where client_email=? and status="PROCESSING" limit 1`;
 
   db.query(query, [req.session.user.email], (err, results) => {
-    if (err) {
-      return res.status(500).json({
-        success: false,
-        message: "Couldn't check client's cart",
-      });
-    }
-    //saving cartOrderId if not found saving as null
+    if (err) return sendError(res, 500, "Couldn't check client's cart");
+
     req.cartOrderId = results.length > 0 ? results[0].order_id : null;
     next();
   });
 };
 
-//this middleware creates new cart (new order) in case the client doesn't have already a cart
+//create a new cart if needed
 const createCartIfNeeded = (req, res, next) => {
   if (req.cartOrderId !== null) return next();
 
-  //the shipping price
   const shipping = 0;
 
-  const query = `insert into orders (client_email, total_items, total_price,shipping, final_price, status) values (?,0,0,?,?, 'PROCESSING')`;
+  const query = `insert into orders
+    (client_email, total_items, total_price, shipping, final_price, status)
+    values (?,0,0,?,?,'PROCESSING')`;
 
-  //staring the order with 30 shekels payment
-  db.query(
-    query,
-    [req.session.user.email, shipping, shipping],
-    (err, results) => {
-      if (err) {
-        return res.status(500).json({
-          success: false,
-          message: "Couldn't create client's cart",
-        });
-      }
-      //now saving the new order id
-      req.cartOrderId = results.insertId;
-      next();
-    },
-  );
+  const params = [req.session.user.email, shipping, shipping];
+
+  db.query(query, params, (err, results) => {
+    if (err) return sendError(res, 500, "Couldn't create client's cart");
+
+    req.cartOrderId = results.insertId;
+    next();
+  });
 };
 
-//this middleware deletes an empty cart from the orders table
+//delete the cart if there are no products left
 const deleteEmptyCart = (req, res, next) => {
-  //checking if the cart is empty, if it does then deleting the cart
   if (Number(req.cartTotals.total_items) > 0) return next();
-  const query =
-    "delete from orders where order_id=? and client_email=? and status='PROCESSING'";
-  db.query(query, [req.cartOrderId, req.session.user.email], (err, results) => {
-    if (err)
-      return res.status(500).json({
-        success: false,
-        message: "Couldn't delete empty cart",
-      });
-    if (results.affectedRows === 0)
-      return res.status(404).json({
-        success: false,
-        message: "Cart not found",
-      });
 
-    //there is no active cart so the order id is null
+  const query = `delete from orders
+    where order_id=? and client_email=? and status='PROCESSING'`;
+
+  db.query(query, [req.cartOrderId, req.session.user.email], (err, results) => {
+    if (err) return sendError(res, 500, "Couldn't delete empty cart");
+
+    if (results.affectedRows === 0)
+      return sendError(res, 404, "Cart not found");
+
     req.cartOrderId = null;
-    //saving that the cart has been deleted
     req.cartDeleted = true;
     next();
   });
 };
 
-//this middleware checks if the cart was deleted, if it was resting all the req details about it, else, continue
+//send a response if the empty cart was deleted
 const checkIfCartDeleted = (req, res, next) => {
   if (req.cartDeleted) {
     return res.status(200).json({
@@ -81,6 +75,7 @@ const checkIfCartDeleted = (req, res, next) => {
       total_price: 0,
     });
   }
+
   next();
 };
 

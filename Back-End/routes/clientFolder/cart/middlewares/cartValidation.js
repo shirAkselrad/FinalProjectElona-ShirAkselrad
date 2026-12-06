@@ -1,20 +1,24 @@
+//cartValidation.js
+//responsible for validating products and quantities in the shopping cart.
+//checks product availability, stock and existing cart items.
+
 const dbSingleton = require("../../../../dbSingleton");
 const db = dbSingleton.getConnection();
 
-//returning an error response
+//return an error response
 const sendError = (res, status, message) => {
   return res.status(status).json({
     success: false,
-    message: message,
+    message,
   });
 };
 
-//checking if the requested quantity is valid
+//check if the requested quantity is valid
 const isValidQuantity = (quantity) => {
   return Number.isInteger(quantity) && quantity >= 1;
 };
 
-//checking the product's availability
+//check the product availability and stock
 const validateProduct = (product, quantity) => {
   if (!product) return { status: 404, message: "Product not found" };
 
@@ -27,7 +31,7 @@ const validateProduct = (product, quantity) => {
   return null;
 };
 
-//checking the requested product and its quantity
+//check the requested product and quantity
 const checkProduct = (req, res, next) => {
   const { product_id } = req.body;
   const quantity = Number(req.body.quantity);
@@ -47,7 +51,7 @@ const checkProduct = (req, res, next) => {
   });
 };
 
-//checking if the requested product already exists in the cart
+//check if the product already exists in the cart
 const checkExistingCartItem = (req, res, next) => {
   const query = `
     select product_id, quantity
@@ -65,7 +69,7 @@ const checkExistingCartItem = (req, res, next) => {
   });
 };
 
-//checking if the product to update exists in the cart
+//check if the product to update exists in the cart
 const checkCartItemForUpdate = (req, res, next) => {
   if (req.cartOrderId === null) return sendError(res, 409, "Cart not found");
 

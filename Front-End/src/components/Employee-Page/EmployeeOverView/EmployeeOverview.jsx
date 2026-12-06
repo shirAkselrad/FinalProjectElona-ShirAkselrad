@@ -51,13 +51,13 @@ function EmployeeOverview() {
         return;
       }
 
-      setOrders((prev) =>
-        prev.map((order) =>
-          Number(order.order_id) === Number(editedOrder.order_id)
-            ? { ...order, status: data.status }
-            : order,
-        ),
-      );
+    const ordersResponse = await fetch("/api/employee/orders");
+    const ordersData = await ordersResponse.json();
+
+    if (!ordersResponse.ok || !ordersData.success)
+      throw new Error("Couldn't refresh orders");
+
+    setOrders(ordersData.orders);
 
       setSelectedOrder(null);
     } catch (error) {

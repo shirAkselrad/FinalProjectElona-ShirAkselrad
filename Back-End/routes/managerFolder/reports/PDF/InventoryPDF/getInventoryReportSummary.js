@@ -1,49 +1,33 @@
+//getInventoryReportSummary.js
+//responsible for calculating the financial summary of the inventory report.
+//groups sold products by category and type and calculates their profitability.
+
 const dbSingleton = require("../../../../../dbSingleton");
 const db = dbSingleton.getConnection();
 
-//getting the sales and profitability of each product
+//get the sales and profitability of each product
 function getProductProfitability(from, to, callback) {
-  const query = `
-    select
-      i.product_id,
-      i.name,
-      i.category,
-      i.type,
-      i.cost_price,
-      sum(oi.quantity) as units_sold,
-      round(sum(oi.quantity) * i.cost_price, 2) as total_cost,
-      round(sum(oi.total_price), 2) as total_sales,
-      round(
-        sum(oi.total_price) -
-        (sum(oi.quantity) * i.cost_price),
-        2
-      ) as profit
+  const query = `select i.product_id, i.name, i.category, i.type, i.cost_price,
+    sum(oi.quantity) as units_sold,
+    round(sum(oi.quantity) * i.cost_price, 2) as total_cost,
+    round(sum(oi.total_price), 2) as total_sales,
+    round(sum(oi.total_price) - (sum(oi.quantity) * i.cost_price), 2) as profit
     from inventory i
-    inner join order_items oi
-      on i.product_id = oi.product_id
-    inner join orders o
-      on oi.order_id = o.order_id
-    where o.status in ('PAID', 'SHIPPED', 'COMPLETED')
-      and oi.status = 'Active'
+    inner join order_items oi on i.product_id = oi.product_id
+    inner join orders o on oi.order_id = o.order_id
+    where o.status in ('PAID', 'SHIPPED', 'COMPLETED') and oi.status = 'Active'
       and o.created_at >= ?
       and o.created_at < date_add(?, interval 1 day)
-    group by
-      i.product_id,
-      i.name,
-      i.category,
-      i.type,
-      i.cost_price
-    order by i.category, i.type, i.name
-  `;
+    group by i.product_id, i.name, i.category, i.type, i.cost_price
+    order by i.category, i.type, i.name`;
 
   db.query(query, [from, to], (err, rows) => {
     if (err) return callback(err);
-
     callback(null, rows);
   });
 }
 
-//formatting products financial data
+//format the products financial data
 function formatProducts(products) {
   return products.map((product) => ({
     product_id: product.product_id,
@@ -58,22 +42,16 @@ function formatProducts(products) {
   }));
 }
 
-//calculating financial summary
+//calculate the sum of a selected field
+function sumField(products, field) {
+  return products.reduce((sum, product) => sum + product[field], 0);
+}
+
+//calculate the financial summary
 function calculateFinancialSummary(products) {
-  const totalUnitsSold = products.reduce(
-    (sum, product) => sum + product.unitsSold,
-    0,
-  );
-
-  const totalCost = products.reduce(
-    (sum, product) => sum + product.totalCost,
-    0,
-  );
-
-  const totalSales = products.reduce(
-    (sum, product) => sum + product.totalSales,
-    0,
-  );
+  const totalUnitsSold = sumField(products, "unitsSold");
+  const totalCost = sumField(products, "totalCost");
+  const totalSales = sumField(products, "totalSales");
 
   const totalProfit = totalSales - totalCost;
 
@@ -85,65 +63,80 @@ function calculateFinancialSummary(products) {
   };
 }
 
-//grouping products by categories and subcategories
+//find or add a category
+function getCategory(categories, product) {
+  let category = categories.find((item) => item.category === product.category);
+
+  if (!category) {
+    category = {
+      category: product.category,
+      types: [],
+    };
+
+    categories.push(category);
+  }
+
+  return category;
+}
+
+//find or add a category type
+function getCategoryType(category, product) {
+  let type = category.types.find((item) => item.type === product.type);
+
+  if (!type) {
+    type = {
+      type: product.type,
+      products: [],
+    };
+
+    category.types.push(type);
+  }
+
+  return type;
+}
+
+//add a product to its category type
+function addProductToCategory(categories, product) {
+  const category = getCategory(categories, product);
+  const type = getCategoryType(category, product);
+
+  type.products.push(product);
+}
+
+//calculate the financial summary of a category and its types
+function calculateCategorySummary(category) {
+  category.types.forEach((type) => {
+    type.summary = calculateFinancialSummary(type.products);
+  });
+
+  const categoryProducts = category.types.flatMap((type) => type.products);
+
+  category.summary = calculateFinancialSummary(categoryProducts);
+}
+
+//group products by categories and category types
 function groupProductsByCategory(products) {
   const categories = [];
 
   products.forEach((product) => {
-    //checking if the main category already exists
-    let category = categories.find(
-      (item) => item.category === product.category,
-    );
-
-    if (!category) {
-      category = {
-        category: product.category,
-        types: [],
-      };
-
-      categories.push(category);
-    }
-
-    //checking if the subcategory already exists
-    let type = category.types.find((item) => item.type === product.type);
-
-    if (!type) {
-      type = {
-        type: product.type,
-        products: [],
-      };
-
-      category.types.push(type);
-    }
-
-    //adding the product to its subcategory
-    type.products.push(product);
+    addProductToCategory(categories, product);
   });
 
-  //calculating financial summary for each category and type
   categories.forEach((category) => {
-    category.types.forEach((type) => {
-      type.summary = calculateFinancialSummary(type.products);
-    });
-
-    const categoryProducts = category.types.flatMap((type) => type.products);
-
-    category.summary = calculateFinancialSummary(categoryProducts);
+    calculateCategorySummary(category);
   });
 
   return categories;
 }
 
-//getting the full inventory report summary
+//get the full inventory report summary
 function getInventorySummary(from, to, callback) {
   getProductProfitability(from, to, (err, rows) => {
     if (err) return callback(err);
 
     try {
       const products = formatProducts(rows);
-
       const financialSummary = calculateFinancialSummary(products);
-
       const categories = groupProductsByCategory(products);
 
       callback(null, {

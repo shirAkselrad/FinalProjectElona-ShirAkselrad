@@ -1,10 +1,14 @@
+//getCategories.js
+//responsible for getting all categories and their types from the DB.
+//returns each category with its related types.
+
 const express = require("express");
 const router = express.Router();
 
 const dbSingleton = require("../../../dbSingleton");
 const db = dbSingleton.getConnection();
 
-//this middleware gets all the categories
+//get all categories
 const getCategories = (req, res, next) => {
   const query = "select category_id, name, status from categories";
 
@@ -20,7 +24,7 @@ const getCategories = (req, res, next) => {
   });
 };
 
-//this middleware gets category types
+//get all category types
 const getCategoryTypes = (req, res, next) => {
   const query =
     "select type_id, category_id, name, status, min_sales, sales_check_days from category_types";
@@ -37,7 +41,7 @@ const getCategoryTypes = (req, res, next) => {
   });
 };
 
-//this path returns the categories with their types
+//return each category with its types
 router.get("/categories", getCategories, getCategoryTypes, (req, res) => {
   const categories = req.categories.map((category) => ({
     ...category,

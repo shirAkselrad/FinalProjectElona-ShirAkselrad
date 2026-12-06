@@ -1,59 +1,69 @@
 //generatePDF.js
-/**
- * This file contains the "generatePDF" function which gets HTML data.
- * By using the Puppeteer library, the function converts the HTML data
- * into PDF format and returns it as a Buffer, so the BE can send it
- * back to the FE as a file ready to be downloaded.
- */
+//responsible for converting HTML to PDF using Puppeteer.
+//returns the PDF as a Buffer.
 
 const puppeteer = require("puppeteer");
 
+//PDF footer template
+const footerTemplate = `
+  <div style="
+    width: 100%;
+    padding: 0 10mm;
+    font-size: 9px;
+    color: #997783;
+    text-align: center;
+  ">
+    ELONA | Page
+    <span class="pageNumber"></span>
+    of
+    <span class="totalPages"></span>
+  </div>
+`;
+
+//PDF settings
+const pdfSettings = {
+  format: "A4",
+  landscape: true,
+  printBackground: true,
+  displayHeaderFooter: true,
+
+  headerTemplate: "<div></div>",
+  footerTemplate,
+
+  margin: {
+    top: "15mm",
+    bottom: "20mm",
+    left: "10mm",
+    right: "10mm",
+  },
+};
+
+//prepare the page before creating the PDF
+async function preparePage(browser, html) {
+  const page = await browser.newPage();
+
+  //setting the HTML content
+  await page.setContent(html);
+
+  //waiting for the fonts to be ready
+  await page.evaluate(() => document.fonts.ready);
+
+  return page;
+}
+
+//convert HTML to PDF
 async function generatePDF(html) {
   const browser = await puppeteer.launch();
 
   try {
-    //opening the browser
-    const page = await browser.newPage();
-    //setting the html content to the page
-    await page.setContent(html);
+    const page = await preparePage(browser, html);
 
-    //waiting for all the info to be ready
-    await page.evaluate(() => document.fonts.ready);
-
-    //creating the pdf
-    const pdf = await page.pdf({
-      format: "A4",
-      landscape: true,
-      printBackground: true,
-      displayHeaderFooter: true,
-
-      headerTemplate: "<div></div>",
-
-      footerTemplate: `
-        <div style="
-          width: 100%;
-          padding: 0 10mm;
-          font-size: 9px;
-          color: #997783;
-          text-align: center;
-        ">
-          ELONA | Page
-          <span class="pageNumber"></span>
-          of
-          <span class="totalPages"></span>
-        </div>
-      `,
-
-      margin: {
-        top: "15mm",
-        bottom: "20mm",
-        left: "10mm",
-        right: "10mm",
-      },
-    });
+    //creating the PDF
+    const pdf = await page.pdf(pdfSettings);
 
     return Buffer.from(pdf);
   } finally {
+    //closing the browser
     await browser.close();
   }
 }

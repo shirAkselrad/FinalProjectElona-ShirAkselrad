@@ -1,3 +1,7 @@
+//updateQuantity.js
+//responsible for updating product quantities in the shopping cart.
+//checks stock availability and updates the cart items and totals.
+
 const express = require("express");
 const router = express.Router();
 
@@ -17,15 +21,16 @@ const {
   updateCartTotals,
 } = require("./middlewares/cartTotals");
 
+//update the product quantity in the cart
 router.put(
   "/updateQuantity",
-  checkingRole, //checking that the user's role is "Client"
-  checkProduct, //checking that the requested amount of product exists in stock
-  checkExisitingCart, //checking if the client already have a cart
-  checkCartItemForUpdate, //checking if the product already exists in the cart
-  updateCartItemQuantity, //updating the requested amount and final price of this amount (not for all the cart)
-  calculateCartTotals, //calculating the totals order price and products amount (without points and shipping)
-  updateCartTotals, //updating cart totals without points and shipping
+  checkingRole, //check if the user is a client
+  checkProduct, //check product availability in stock
+  checkExisitingCart, //check if the client has a cart
+  checkCartItemForUpdate, //check if the product exists in the cart
+  updateCartItemQuantity, //update the product quantity and total price
+  calculateCartTotals, //calculate cart totals without points and shipping
+  updateCartTotals, //save the updated cart totals
   (req, res) => {
     return res.status(200).json({
       success: true,

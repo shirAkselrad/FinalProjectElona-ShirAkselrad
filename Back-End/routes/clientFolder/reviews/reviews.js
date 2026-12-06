@@ -1,3 +1,7 @@
+//reviews.js
+//responsible for managing the customer review routes.
+//includes checking if a review can be added and adding a new review.
+
 const express = require("express");
 const router = express.Router();
 

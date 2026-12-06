@@ -1,3 +1,7 @@
+//cart.js
+//responsible for managing the shopping cart routes.
+//includes adding products, getting the cart, updating quantities and removing products.
+
 const express = require("express");
 const router = express.Router();
 

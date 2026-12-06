@@ -1,3 +1,7 @@
+//editOrder.js
+//responsible for connecting the order summary and order editing routes.
+//includes the middlewares for editing an order using a transaction.
+
 const express = require("express");
 const router = express.Router();
 
@@ -22,13 +26,12 @@ const {
   commitEdit,
 } = require("./editTransaction");
 
-// ROUTES
-
+//get the order summary
 router.get(
   "/orders/:order_id/summary",
-  getOrderSummary, //getting all the order details
-  getOrderSummaryItems, //get all the order items details
-  calculateOrderSummary, //get all the totals details
+  getOrderSummary,
+  getOrderSummaryItems,
+  calculateOrderSummary,
   (req, res) => {
     return res.status(200).json({
       success: true,
@@ -37,6 +40,7 @@ router.get(
   },
 );
 
+//edit the selected order
 router.post(
   "/orders/:order_id/edit",
   checkEditedProducts,

@@ -1,6 +1,11 @@
-//This middleware checks if the user is client, in case it does then next, else matched message to the popup
+//cartRole.js
+//responsible for checking the user's role before accessing the cart.
+//allows only logged-in clients to use the shopping cart.
+
+//check if the user is a client
 const checkingRole = (req, res, next) => {
   const user = req.session.user;
+
   //no user is logged in
   if (!user) {
     return res.status(401).json({
@@ -9,7 +14,7 @@ const checkingRole = (req, res, next) => {
     });
   }
 
-  //user role is not client (cannot create new order)
+  //the user is not a client
   if (user.role !== "Client") {
     return res.status(403).json({
       success: false,

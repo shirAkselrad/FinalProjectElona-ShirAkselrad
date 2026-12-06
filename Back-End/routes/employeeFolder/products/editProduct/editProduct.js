@@ -1,3 +1,7 @@
+//editProduct.js
+//responsible for connecting the middlewares for editing a product.
+//includes updating product details, status and images using a transaction.
+
 const express = require("express");
 const router = express.Router();
 
@@ -19,18 +23,19 @@ const {
 
 const getProductImages = require("./getProductImages");
 
+//get the existing product images
 router.use("/", getProductImages);
 
-//This path responsible of the updating product's details opeation
+//update the selected product
 router.put(
   "/editedProduct/:product_id",
   upload.array("uploading-files"),
-  prepareEditedProduct, //preparing the images rather if they already existed in the be or if they just been uploaded by the user
-  beginEditTransaction, //starting transaction
-  updateProductDetails, //updating products details according to what have been given in FE
-  updateProductStatus, //updating product status if requiref
-  replaceProductImages, //deleting product images which was before the update, and instering the updated ones
-  commitEditTransaction, //ending transaction
+  prepareEditedProduct, //prepare existing and new product images
+  beginEditTransaction, //start the transaction
+  updateProductDetails, //update the product details in the DB
+  updateProductStatus, //update the product status if needed
+  replaceProductImages, //replace the old images with the updated ones
+  commitEditTransaction, //commit the transaction
 );
 
 module.exports = router;

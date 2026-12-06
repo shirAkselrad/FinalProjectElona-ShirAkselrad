@@ -1,6 +1,6 @@
 //clients.js
-//Responsible for connecting the client management routes.
-//Includes getting clients, updating details and changing client status.
+//responsible for connecting the client management routes.
+//includes getting clients, updating details and changing client status.
 
 const express = require("express");
 const router = express.Router();

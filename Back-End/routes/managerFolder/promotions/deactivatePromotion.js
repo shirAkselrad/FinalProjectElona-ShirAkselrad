@@ -1,12 +1,18 @@
+//deactivatePromotion.js
+//responsible for ending an active promotion.
+//updates the promotion end date to the current date and time.
+
 const express = require("express");
 const router = express.Router();
 const dbSingleton = require("../../../dbSingleton");
 const db = dbSingleton.getConnection();
 
-//this middleware deactivates a choosen promotion
+//deactivate the selected promotion
 const deactivatePromotion = (req, res, next) => {
   const { promotion_id } = req.body;
-  const query = `update promotions_settings set end_date=now() where promotion_id=? and start_date<=now() and end_date>now()`;
+  const query = `update promotions_settings set end_date=now()
+    where promotion_id=? and start_date<=now() and end_date>now()`;
+
   db.query(query, [promotion_id], (err, results) => {
     if (err)
       return res.status(500).json({
@@ -22,6 +28,7 @@ const deactivatePromotion = (req, res, next) => {
   });
 };
 
+//deactivate promotion route
 router.put("/deactivatePromotion", deactivatePromotion, (req, res) => {
   return res.status(200).json({
     success: true,

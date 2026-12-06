@@ -1,7 +1,13 @@
+//AddProductFrontImg.jsx
+//responsible for choosing the front image of a product.
+
 import styles from "./addProductFrontImg.module.css";
 import ProductCard from "../../../../Shop-Page/ProductCard/ProductCard";
 import GeneralBtn from "../../../../General/GeneralBtn/GeneralBtn";
-import { useRef } from "react";
+import MessagePopup from "../../../../General/MessagePopup/MessagePopup.jsx";
+import { useRef, useState } from "react";
+import { getUniqueFiles } from "../imageValidation";
+
 function AddProductFrontImg({
   product,
   productImgs,
@@ -9,21 +15,20 @@ function AddProductFrontImg({
   onNext,
   onBack,
 }) {
-  //This ref gives access to the hidden file input
   const fileInputRef = useRef(null);
+  const [popup, setPopup] = useState(null);
+  const [checkingImages, setCheckingImages] = useState(false);
 
-  //finding the front image between all the images in the productImgs array
+  //find the front image
   const frontImg = productImgs.find((image) => image.file_number === 1);
 
-  //This function responsible to use Input while click on the empty image at the product card
+  //open the file input
   function handleImageClick() {
-    fileInputRef.current.click();
+    if (!checkingImages) fileInputRef.current.click();
   }
 
-  //this function adds the chosen front image into the productImgs array and mark it by number 1
-  function handleFrontImageChange(e) {
-    const file = e.target.files[0];
-    if (!file) return;
+  //update the front image
+  function updateFrontImage(file) {
     const newFrontImg = {
       file_name: file.name,
       file: file,
@@ -31,13 +36,42 @@ function AddProductFrontImg({
     };
 
     setProductImgs((prev) => [
-      //in case the user decided to change the front image picture, then promising there is only one image that set as 1 and the other gets removed
       newFrontImg,
       ...prev.filter((image) => image.file_number !== 1),
     ]);
   }
+
+  //check and add the selected front image
+  async function handleFrontImageChange(e) {
+    const file = e.target.files[0];
+    e.target.value = "";
+    if (!file || checkingImages) return;
+    setCheckingImages(true);
+
+    try {
+      const otherImgs = productImgs.filter((image) => image.file_number !== 1);
+      const uniqueFiles = await getUniqueFiles([file], otherImgs);
+      if (uniqueFiles.length === 0)
+        return setPopup({ message: "Image already exists", type: "info" });
+
+      updateFrontImage(file);
+    } catch (error) {
+      setPopup({ message: "Couldn't check image", type: "error" });
+    } finally {
+      setCheckingImages(false);
+    }
+  }
+
   return (
     <div className={styles.container}>
+      {popup && (
+        <MessagePopup
+          message={popup.message}
+          type={popup.type}
+          onClose={() => setPopup(null)}
+        />
+      )}
+
       <h2 className={styles.title}>Choose Front Image</h2>
 
       <div className={styles.productPreview}>
@@ -54,15 +88,21 @@ function AddProductFrontImg({
         type="file"
         accept=".jpg,.jpeg,.png,.webp"
         hidden
+        disabled={checkingImages}
         onChange={handleFrontImageChange}
       />
 
       <div className={styles.buttons}>
-        <GeneralBtn text="BACK" onClick={onBack} />
+        <GeneralBtn text="BACK" onClick={onBack} disabled={checkingImages} />
 
-        <GeneralBtn text="NEXT" onClick={onNext} disabled={!frontImg} />
+        <GeneralBtn
+          text="NEXT"
+          onClick={onNext}
+          disabled={!frontImg || checkingImages}
+        />
       </div>
     </div>
   );
 }
+
 export default AddProductFrontImg;

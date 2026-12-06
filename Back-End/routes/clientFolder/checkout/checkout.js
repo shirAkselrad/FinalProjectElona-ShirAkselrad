@@ -1,3 +1,7 @@
+//checkout.js
+//responsible for managing the checkout routes.
+//includes starting the checkout process and getting the order summary.
+
 const express = require("express");
 const router = express.Router();
 

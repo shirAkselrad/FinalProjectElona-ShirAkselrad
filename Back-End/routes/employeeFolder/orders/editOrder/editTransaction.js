@@ -1,7 +1,27 @@
+//editTransaction.js
+//responsible for managing the transaction when editing an order.
+//handles starting, committing and rolling back the transaction.
+
 const dbSingleton = require("../../../../dbSingleton");
 
-// START TRANSACTION
+//begin the edit transaction
+const beginEditTransaction = (req, res, next, connection) => {
+  connection.beginTransaction((err) => {
+    if (err) {
+      connection.release();
 
+      return res.status(500).json({
+        success: false,
+        message: "Transaction error",
+      });
+    }
+
+    req.connection = connection;
+    next();
+  });
+};
+
+//get a connection from the pool
 const startEditTransaction = (req, res, next) => {
   dbSingleton.getPoolConnection((err, connection) => {
     if (err)
@@ -10,23 +30,11 @@ const startEditTransaction = (req, res, next) => {
         message: "Database error",
       });
 
-    connection.beginTransaction((err) => {
-      if (err) {
-        connection.release();
-        return res.status(500).json({
-          success: false,
-          message: "Transaction error",
-        });
-      }
-
-      req.connection = connection;
-      next();
-    });
+    beginEditTransaction(req, res, next, connection);
   });
 };
 
-// ROLLBACK
-
+//rollback the transaction if an error occurs
 const rollbackEdit = (err, req, res) => {
   console.error("Order edit error:", err);
 
@@ -40,8 +48,7 @@ const rollbackEdit = (err, req, res) => {
   });
 };
 
-// COMMIT
-
+//commit the transaction after saving the changes
 const commitEdit = (req, res) => {
   req.connection.commit((err) => {
     if (err) return rollbackEdit(err, req, res);

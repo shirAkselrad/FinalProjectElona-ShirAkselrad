@@ -98,11 +98,13 @@ function Orders({ isManager = false }) {
     className: styles[status.toLowerCase()],
   }));
   //submit order changes
+  //submit order changes
   const onSave = async (editedOrder) => {
     try {
       const url = isManager
         ? `/api/manager/orders/${editedOrder.order_id}/edit`
         : `/api/employee/orders/${editedOrder.order_id}/edit`;
+
       const response = await fetch(url, {
         method: "POST",
         headers: {
@@ -112,41 +114,49 @@ function Orders({ isManager = false }) {
           products: editedOrder.products,
         }),
       });
+
       const data = await response.json();
+
       if (!response.ok || !data.success)
         throw new Error(
           data.message || `HTTP error! status:${response.status}`,
         );
 
-      if (!["PAID", "CANCELED"].includes(data.success))
+      if (!["PAID", "CANCELED"].includes(data.status))
         throw new Error("Invalid order status returned from server");
 
-      setOrders((prev) =>
-        prev.map((order) =>
-          Number(order.order_id) === Number(editedOrder.order_id)
-            ? { ...order, status: data.status }
-            : order,
-        ),
-      );
-      setRefresh((prev)=>prev+1); 
-      
+      const updateOrder = (order) =>
+        Number(order.order_id) === Number(editedOrder.order_id)
+          ? {
+              ...order,
+              status: data.status,
+              has_pending_refund: 1,
+            }
+          : order;
+
+      setOrders((prev) => prev.map(updateOrder));
+
+      setFilteredOrders((prev) => (prev ? prev.map(updateOrder) : prev));
+
+      setRefresh((prev) => prev + 1);
+
       setMessage({
         type: "success",
         text: "Order changes submitted for manager approval",
       });
+
       return true;
     } catch (error) {
       console.error("Couldn't submit order changes:", error);
 
       setMessage({
         type: "error",
-        text: "Couldn't submit order changes",
+        text: error.message || "Couldn't submit order changes",
       });
 
       return false;
     }
   };
-
   const onStatusChange = (order_id, newStatus) => {
     setOrders((prevOrders) =>
       prevOrders.map((order) =>

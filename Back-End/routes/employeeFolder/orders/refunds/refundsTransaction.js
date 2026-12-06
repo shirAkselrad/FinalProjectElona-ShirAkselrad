@@ -1,6 +1,10 @@
+//refundsTransaction.js
+//responsible for managing the refund transaction.
+//handles starting, committing and rolling back the transaction.
+
 const dbSingleton = require("../../../../dbSingleton");
 
-//starting the refund transaction
+//start the refund transaction
 const startRefund = (req, res, next) => {
   dbSingleton.getPoolConnection((err, connection) => {
     if (err)
@@ -22,6 +26,7 @@ const startRefund = (req, res, next) => {
   });
 };
 
+//commit the refund transaction
 const completeRefund = (req, res, next) => {
   req.connection.commit((err) => {
     if (err) return refundError(req, res);
@@ -30,6 +35,7 @@ const completeRefund = (req, res, next) => {
   });
 };
 
+//rollback the transaction if an error occurs
 const refundError = (
   req,
   res,

@@ -1,9 +1,12 @@
+//getShippingSettings.js
+//responsible for getting the shipping settings from the DB.
+
 const express = require("express");
 const router = express.Router();
 const dbSingleton = require("../../../dbSingleton");
 const db = dbSingleton.getConnection();
 
-//this middlewares gets all the shipping settings
+//get the shipping settings
 const getShippingSettings = (req, res) => {
   db.query("select * from shipping_settings", (err, results) => {
     if (err)
@@ -11,6 +14,7 @@ const getShippingSettings = (req, res) => {
         success: false,
         message: "Couldn't get shipping settings",
       });
+
     return res.status(200).json({
       success: true,
       settings: results[0],

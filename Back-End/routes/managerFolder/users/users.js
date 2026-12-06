@@ -1,3 +1,7 @@
+//users.js
+//responsible for managing the users routes.
+//includes getting users, updating user details and changing user status.
+
 const express = require("express");
 const router = express.Router();
 

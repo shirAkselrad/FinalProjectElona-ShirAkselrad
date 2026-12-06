@@ -1,3 +1,7 @@
+//addToCart.js
+//responsible for adding products to the client's shopping cart.
+//checks product availability and updates the cart items and totals.
+
 const express = require("express");
 const router = express.Router();
 
@@ -20,16 +24,17 @@ const {
   updateCartTotals,
 } = require("./middlewares/cartTotals");
 
+//add a product to the shopping cart
 router.post(
   "/addToCart",
-  checkingRole, //checking that the user's role is "Client"
-  checkProduct, //checking that the requested amount of product exists in stock
-  checkExisitingCart, //checking if the client already have a cart
-  createCartIfNeeded, //creating a new cart if the client doesn't have one already
-  checkExistingCartItem, //checking if the requested product already exists in the cart
-  addOrUpdateCartItem, //updating the cart with the requested product
-  calculateCartTotals, //calculating the totals order price and products amount (without points and shipping)
-  updateCartTotals, //updating cart totals without points and shipping
+  checkingRole, //check if the user is a client
+  checkProduct, //check product availability in stock
+  checkExisitingCart, //check if the client has a cart
+  createCartIfNeeded, //create a cart if needed
+  checkExistingCartItem, //check if the product is already in the cart
+  addOrUpdateCartItem, //add the product or update its quantity
+  calculateCartTotals, //calculate cart totals without points and shipping
+  updateCartTotals, //save the updated cart totals
   (req, res) => {
     return res.status(200).json({
       success: true,

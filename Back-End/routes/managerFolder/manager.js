@@ -1,3 +1,7 @@
+//manager.js
+//responsible for managing all the manager routes.
+//checks if the logged-in user has manager permissions.
+
 const express = require("express");
 const router = express.Router();
 
@@ -13,24 +17,29 @@ const pointsSettingsRoutes = require("./points/points");
 const generalPromotionsRoutes = require("./promotions/promotions");
 const managerOrdersRoutes = require("./orders/orders");
 const vatSettings = require("./vat/vatSettings");
-const reportsRoutes=require("./reports/reports")
+const reportsRoutes = require("./reports/reports");
 
-//this middleware check if the user is a manager
+//check if the user is a manager
 const checkIfManager = (req, res, next) => {
   if (!req.session.user)
     return res.status(401).json({
       success: false,
       message: "User is not logged in",
     });
+
   if (req.session.user.role?.toLowerCase() !== "manager")
     return res.status(403).json({
       success: false,
       message: "Access denied. Managers only!",
     });
+
   next();
 };
 
+//check manager permissions before accessing the routes
 router.use("/", checkIfManager);
+
+//manager routes
 router.use("/", usersRoutes);
 router.use("/", categoriesRoutes);
 router.use("/", ordersRoutes);
@@ -42,7 +51,7 @@ router.use("/", shippingSettingsRoutes);
 router.use("/", pointsSettingsRoutes);
 router.use("/", generalPromotionsRoutes);
 router.use("/", managerOrdersRoutes);
-router.use("/", reportsRoutes); 
+router.use("/", reportsRoutes);
 router.use("/", vatSettings);
 
 module.exports = router;

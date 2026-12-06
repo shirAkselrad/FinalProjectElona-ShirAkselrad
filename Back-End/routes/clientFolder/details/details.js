@@ -1,3 +1,7 @@
+//details.js
+//responsible for managing the client details routes.
+//includes getting and updating client details.
+
 const express = require("express");
 const router = express.Router();
 

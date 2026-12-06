@@ -76,15 +76,14 @@ function StoreOverview() {
       if (!response.ok || !data.success) {
         throw new Error(data.message || "Couldn't edit order");
       }
-        setManagerOrders((prev) =>
-          prev.map((order) =>
-            order.order_id === editedOrder.order_id
-              ? { ...order, status:data.status }
-              : order,
-          ),
-        );
-        if (data.status === "CANCELED") setRefundRefresh((prev) => prev + 1);
-      setSelectedOrder(null);
+      const ordersResponse = await fetch("/api/manager/orders");
+      const ordersData = await ordersResponse.json();
+
+      if (!ordersResponse.ok || !ordersData.success)
+        throw new Error("Couldn't refresh orders");
+
+      setManagerOrders(ordersData.orders);
+      setRefundRefresh((prev) => prev + 1);
     } catch (error) {
       console.error("Error saving order:", error);
     }

@@ -1,34 +1,23 @@
+//updateOrderStatus.js
+//responsible for checking and updating the order status.
+//also handles order cancellation and checks pending refunds.
+
 const express = require("express");
 const router = express.Router();
 const dbSingleton = require("../../../dbSingleton");
 const db = dbSingleton.getConnection();
 const { sendStatusEmail } = require("./emails/sendStatusEmail");
 
-// Handle cancellation errors
-const cancelError = (
-  req,
-  res,
-  status = 500,
-  message = "Couldn't cancel order",
-) => {
-  if (!req.cancellationDb)
-    return res.status(status).json({
-      success: false,
-      message,
-    });
+const {
+  cancelError,
+  startCancellation,
+  getCancellationItems,
+  deletePendingReplacement,
+  markItemsInactive,
+  completeCancellation,
+} = require("./orderCancellation");
 
-  req.cancellationDb.rollback(() => {
-    req.cancellationDb.release();
-    req.cancellationDb = null;
-
-    return res.status(status).json({
-      success: false,
-      message,
-    });
-  });
-};
-
-// Validate requested status
+//check if the new status is valid
 const checkNewStatus = (req, res, next) => {
   if (!["SHIPPED", "COMPLETED", "CANCELED"].includes(req.body?.status))
     return res.status(400).json({
@@ -39,34 +28,33 @@ const checkNewStatus = (req, res, next) => {
   next();
 };
 
-// Start transaction only when canceling
-const startCancellation = (req, res, next) => {
-  if (req.body.status !== "CANCELED") return next();
-
-  dbSingleton.getPoolConnection((err, connection) => {
-    if (err)
-      return res.status(500).json({
-        success: false,
-        message: "Couldn't get database connection",
-      });
-
-    connection.beginTransaction((err) => {
-      if (err) {
-        connection.release();
-
-        return res.status(500).json({
-          success: false,
-          message: "Couldn't start cancellation",
-        });
-      }
-
-      req.cancellationDb = connection;
-      next();
-    });
-  });
+//check if the order can move to the new status
+const checkStatusTransition = (currentStatus, newStatus) => {
+  return (
+    (currentStatus === "PAID" && ["SHIPPED", "CANCELED"].includes(newStatus)) ||
+    (currentStatus === "SHIPPED" && newStatus === "COMPLETED")
+  );
 };
 
-// Check current order status
+//check the current order status
+const checkOrderResults = (req, res, next, err, results) => {
+  if (err) {
+    console.error("Check order status error:", err);
+    return cancelError(req, res, 500, "Couldn't check order status");
+  }
+
+  if (!results.length) return cancelError(req, res, 404, "Order not found");
+
+  const currentStatus = results[0].status;
+
+  if (!checkStatusTransition(currentStatus, req.body.status))
+    return cancelError(req, res, 403, "Invalid order status transition");
+
+  req.currentStatus = currentStatus;
+  next();
+};
+
+//check if the order status can be updated
 const checkOrderEditable = (req, res, next) => {
   const query = req.cancellationDb
     ? "select status from orders where order_id=? for update"
@@ -75,102 +63,49 @@ const checkOrderEditable = (req, res, next) => {
   const connection = req.cancellationDb || db;
 
   connection.query(query, [req.params.order_id], (err, results) => {
-    if (err) {
-      console.error("Check order status error:", err);
-      return cancelError(req, res, 500, "Couldn't check order status");
-    }
+    return checkOrderResults(req, res, next, err, results);
+  });
+};
 
-    if (!results.length) return cancelError(req, res, 404, "Order not found");
+//check if the order has a pending refund
+const checkPendingRefund = (req, res, next) => {
+  if (req.body.status !== "SHIPPED") return next();
 
-    const currentStatus = results[0].status;
-    const newStatus = req.body.status;
+  const query = `
+    select order_item_id from order_items
+    where order_id=? and status='Inactive'
+  `;
 
-    const allowed =
-      (currentStatus === "PAID" &&
-        ["SHIPPED", "CANCELED"].includes(newStatus)) ||
-      (currentStatus === "SHIPPED" && newStatus === "COMPLETED");
+  db.query(query, [req.params.order_id], (err, results) => {
+    if (err)
+      return cancelError(req, res, 500, "Couldn't check pending refunds");
 
-    if (!allowed)
-      return cancelError(req, res, 403, "Invalid order status transition");
+    if (results.length)
+      return cancelError(
+        req,
+        res,
+        409,
+        "Cannot ship an order with a pending refund.",
+      );
 
-    req.currentStatus = currentStatus;
     next();
   });
 };
 
-// Get order items before cancellation
-const getCancellationItems = (req, res, next) => {
-  if (req.body.status !== "CANCELED") return next();
+//check the update query results
+const checkUpdateResults = (req, res, next, err, result) => {
+  if (err) {
+    console.error("Update order status error:", err);
+    return cancelError(req, res);
+  }
 
-  const query = `
-    select order_item_id, status, replaces_order_item_id
-    from order_items
-    where order_id=?
-    for update
-  `;
+  if (result.affectedRows !== 1)
+    return cancelError(req, res, 409, "Order status couldn't be updated");
 
-  req.cancellationDb.query(query, [req.params.order_id], (err, results) => {
-    if (err) return cancelError(req, res);
-
-    req.orderItems = results;
-    next();
-  });
+  next();
 };
 
-// Delete pending replacement items
-const deletePendingReplacement = (req, res, next) => {
-  if (req.body.status !== "CANCELED") return next();
-
-  const pendingIds = req.orderItems
-    .filter((item) => item.status === "Inactive")
-    .map((item) => item.order_item_id);
-
-  const replacements = req.orderItems.filter(
-    (item) =>
-      item.status === "Active" &&
-      pendingIds.includes(item.replaces_order_item_id),
-  );
-
-  if (!replacements.length) return next();
-
-  const replacementsIds = replacements.map((item) => item.order_item_id);
-
-  const query = `
-    delete from order_items
-    where order_id=?
-      and status='Active'
-      and order_item_id in (?)
-  `;
-
-  req.cancellationDb.query(
-    query,
-    [req.params.order_id, replacementsIds],
-    (err, result) => {
-      if (err || result.affectedRows !== replacementsIds.length)
-        return cancelError(req, res);
-
-      next();
-    },
-  );
-};
-
-// Mark active order items as inactive
-const markItemsInactive = (req, res, next) => {
-  if (req.body.status !== "CANCELED") return next();
-
-  const query = `
-    update order_items
-    set status='Inactive'
-    where order_id=? and status='Active'
-  `;
-
-  req.cancellationDb.query(query, [req.params.order_id], (err) => {
-    if (err) return cancelError(req, res);
-    next();
-  });
-};
-
-// Update order status
+//update the order status in the DB
 const updateStatus = (req, res, next) => {
   const { order_id } = req.params;
   const { status } = req.body;
@@ -182,56 +117,35 @@ const updateStatus = (req, res, next) => {
   `;
 
   const connection = req.cancellationDb || db;
+  const values = [status, order_id, req.currentStatus];
 
-  connection.query(
-    query,
-    [status, order_id, req.currentStatus],
-    (err, result) => {
-      if (err) {
-        console.error("Update order status error:", err);
-        return cancelError(req, res);
-      }
-
-      if (result.affectedRows !== 1)
-        return cancelError(req, res, 409, "Order status couldn't be updated");
-
-      next();
-    },
-  );
-};
-
-// Commit cancellation
-const completeCancellation = (req, res, next) => {
-  if (!req.cancellationDb) return next();
-
-  req.cancellationDb.commit((err) => {
-    if (err) return cancelError(req, res);
-
-    req.cancellationDb.release();
-    req.cancellationDb = null;
-
-    next();
+  connection.query(query, values, (err, result) => {
+    return checkUpdateResults(req, res, next, err, result);
   });
 };
 
-// Update order status route
+//send a success response
+const sendSuccessResponse = (req, res) => {
+  return res.status(200).json({
+    success: true,
+    message: "Order status updated successfully",
+  });
+};
+
+//update order status route
 router.put(
   "/orders/:order_id/status",
   checkNewStatus,
   startCancellation,
   checkOrderEditable,
+  checkPendingRefund,
   getCancellationItems,
   deletePendingReplacement,
   markItemsInactive,
   updateStatus,
   completeCancellation,
   sendStatusEmail,
-  (req, res) => {
-    return res.status(200).json({
-      success: true,
-      message: "Order status updated successfully",
-    });
-  },
+  sendSuccessResponse,
 );
 
 module.exports = router;

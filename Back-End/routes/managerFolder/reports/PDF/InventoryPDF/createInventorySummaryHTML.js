@@ -1,27 +1,9 @@
-//formatting financial values
-function formatMoney(value) {
-  return Number(value).toLocaleString("en-US", {
-    style: "currency",
-    currency: "ILS",
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
-}
+//createInventorySummaryHTML.js
+//responsible for creating the financial summary of the inventory report.
+//displays sold units, total cost, total sales and estimated gross profit.
 
-//creating the inventory financial summary
-function createInventorySummaryHTML(summary) {
-  if (!summary) return "";
-
-  const { totalUnitsSold, totalCost, totalSales, totalProfit } = summary;
-
-  const profitClass =
-    totalProfit > 0
-      ? "positiveProfit"
-      : totalProfit < 0
-        ? "negativeProfit"
-        : "neutralProfit";
-
-  return `
+//HTML template for the inventory financial summary
+const summaryHTML = `
     <section class="reportSummary">
 
       <h3 class="sectionTitle">
@@ -32,7 +14,7 @@ function createInventorySummaryHTML(summary) {
 
         <div class="summaryCard">
           <div class="summaryValue">
-            ${totalUnitsSold}
+            {{totalUnitsSold}}
           </div>
           <div class="summaryLabel">
             Units Sold
@@ -41,7 +23,7 @@ function createInventorySummaryHTML(summary) {
 
         <div class="summaryCard">
           <div class="summaryValue">
-            ${formatMoney(totalCost)}
+            {{totalCost}}
           </div>
           <div class="summaryLabel">
             Total Cost
@@ -50,16 +32,16 @@ function createInventorySummaryHTML(summary) {
 
         <div class="summaryCard">
           <div class="summaryValue">
-            ${formatMoney(totalSales)}
+            {{totalSales}}
           </div>
           <div class="summaryLabel">
             Total Sales
           </div>
         </div>
 
-        <div class="summaryCard ${profitClass}">
+        <div class="summaryCard {{profitClass}}">
           <div class="summaryValue">
-            ${totalProfit > 0 ? "+" : ""}${formatMoney(totalProfit)}
+            {{totalProfit}}
           </div>
           <div class="summaryLabel">
             Estimated Gross Profit
@@ -77,6 +59,43 @@ function createInventorySummaryHTML(summary) {
 
     </section>
   `;
+
+//format financial values
+function formatMoney(value) {
+  return Number(value).toLocaleString("en-US", {
+    style: "currency",
+    currency: "ILS",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+}
+
+//choose the profit style according to its value
+function getProfitClass(totalProfit) {
+  if (totalProfit > 0) return "positiveProfit";
+  if (totalProfit < 0) return "negativeProfit";
+  return "neutralProfit";
+}
+
+//add the values to the HTML template
+function fillTemplate(template, values) {
+  return template.replace(/\{\{(\w+)\}\}/g, (match, key) => values[key]);
+}
+
+//create the inventory financial summary
+function createInventorySummaryHTML(summary) {
+  if (!summary) return "";
+
+  const { totalUnitsSold, totalCost, totalSales, totalProfit } = summary;
+  const profitSign = totalProfit > 0 ? "+" : "";
+
+  return fillTemplate(summaryHTML, {
+    totalUnitsSold,
+    totalCost: formatMoney(totalCost),
+    totalSales: formatMoney(totalSales),
+    totalProfit: profitSign + formatMoney(totalProfit),
+    profitClass: getProfitClass(totalProfit),
+  });
 }
 
 module.exports = createInventorySummaryHTML;

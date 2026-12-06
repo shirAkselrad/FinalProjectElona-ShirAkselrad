@@ -1,13 +1,26 @@
+//createPromotion.js
+//responsible for creating a new promotion in the DB.
+//checks the promotion dates and overlapping promotions.
+
 const express = require("express");
 const router = express.Router();
 const dbSingleton = require("../../../dbSingleton");
 const db = dbSingleton.getConnection();
 
-//this middleware validates the promotion dates
+//send an error response
+const sendError = (res, status, message) => {
+  return res.status(status).json({
+    success: false,
+    message,
+  });
+};
+
+//validate the promotion dates
 const checkPromotionDates = (req, res, next) => {
   const { start_date, end_date } = req.body;
   const start = new Date(start_date);
   const end = new Date(end_date);
+
   if (
     !start_date ||
     !end_date ||
@@ -15,58 +28,71 @@ const checkPromotionDates = (req, res, next) => {
     isNaN(end.getTime()) ||
     start >= end
   )
-    return res.status(400).json({
-      success: false,
-      message: "Invalid promotion date range",
-    });
+    return sendError(res, 400, "Invalid promotion date range");
+
   next();
 };
 
-//this middleware checks overlapping promotions
+//check if the dates overlap another promotion
 const checkOverlappingPromotions = (req, res, next) => {
   const { start_date, end_date } = req.body;
-  const query = `select promotion_id from promotions_settings where start_date<? and end_date>?`;
+  const query = `select promotion_id from promotions_settings
+    where start_date<? and end_date>?`;
+
   db.query(query, [end_date, start_date], (err, results) => {
-    if (err)
-      return res.status(500).json({
-        success: false,
-        message: "Couldn't check promotion dates",
-      });
+    if (err) return sendError(res, 500, "Couldn't check promotion dates");
+
     if (results.length > 0)
-      return res.status(409).json({
-        success: false,
-        message: "The selected dates overlap another promotion",
-      });
+      return sendError(
+        res,
+        409,
+        "The selected dates overlap another promotion",
+      );
+
     next();
   });
 };
 
-//this middleware creates a new promotion
-const createPromotion = (req, res, next) => {
-  const { name, discount_percentage, min_order_price, start_date, end_date } =
-    req.body;
-  const query = `insert into promotions_settings (name, discount_percentage, min_order_price, start_date, end_date) values(?,?,?,?,?)`;
-  db.query(
-    query,
-    [name, discount_percentage, min_order_price, start_date, end_date],
-    (err, results) => {
-      if (err)
-        return res.status(500).json({
-          success: false,
-          message: "Couldn't add new promotion",
-        });
-        req.promotion_id=results.insertId;
-        next(); 
-    },
-  );
+//get the new promotion values
+const getPromotionValues = (promotion) => {
+  return [
+    promotion.name,
+    promotion.discount_percentage,
+    promotion.min_order_price,
+    promotion.start_date,
+    promotion.end_date,
+  ];
 };
 
-router.post("/createPromotion", checkPromotionDates, checkOverlappingPromotions, createPromotion, (req, res) => {
-  return res.status(201).json({
-    success: true,
-    message: "Promotion has been created successfully",
-    promotion_id: req.promotion_id, ///returns promotion id
+//create a new promotion in the DB
+const createPromotion = (req, res, next) => {
+  const query = `insert into promotions_settings
+    (name, discount_percentage, min_order_price, start_date, end_date)
+    values(?,?,?,?,?)`;
+
+  const values = getPromotionValues(req.body);
+
+  db.query(query, values, (err, results) => {
+    if (err) return sendError(res, 500, "Couldn't add new promotion");
+
+    req.promotion_id = results.insertId;
+    next();
   });
-});
+};
+
+//create promotion route
+router.post(
+  "/createPromotion",
+  checkPromotionDates,
+  checkOverlappingPromotions,
+  createPromotion,
+  (req, res) => {
+    return res.status(201).json({
+      success: true,
+      message: "Promotion has been created successfully",
+      promotion_id: req.promotion_id,
+    });
+  },
+);
 
 module.exports = router;

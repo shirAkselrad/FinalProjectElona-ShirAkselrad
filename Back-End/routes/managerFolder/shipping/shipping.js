@@ -1,3 +1,7 @@
+//shippingSettings.js
+//responsible for managing the shipping settings routes.
+//includes getting and updating shipping settings.
+
 const express = require("express");
 const router = express.Router();
 

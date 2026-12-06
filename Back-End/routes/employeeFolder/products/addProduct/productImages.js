@@ -1,6 +1,11 @@
+//productImages.js
+//responsible for uploading and saving product files in the productsFiles folder.
+//also matches the uploaded files with their image details.
+
 const path = require("path");
 const multer = require("multer");
 
+//the folder for saving product files
 const uploadPath = path.join(
   __dirname,
   "..",
@@ -13,6 +18,8 @@ const uploadPath = path.join(
   "assets",
   "productsFiles",
 );
+
+//set the file destination and file name
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
     cb(null, uploadPath);
@@ -22,9 +29,10 @@ const storage = multer.diskStorage({
   },
 });
 
+//set the upload storage
 const upload = multer({ storage: storage });
 
-//creating an array which includes both image data and actual file
+//match each uploaded file with its image details
 const matchFilesWithData = (req, res, next) => {
   req.filesAndData = req.files.map((file, index) => {
     return {
@@ -33,6 +41,7 @@ const matchFilesWithData = (req, res, next) => {
       file_number: req.body.images[index].file_number,
     };
   });
+
   next();
 };
 

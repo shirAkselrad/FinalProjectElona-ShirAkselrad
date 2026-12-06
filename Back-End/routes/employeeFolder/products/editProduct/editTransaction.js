@@ -1,5 +1,10 @@
+//editTransaction.js
+//responsible for managing the transaction when editing a product.
+//handles starting, committing and rolling back the transaction.
+
 const dbSingleton = require("../../../../dbSingleton");
 
+//start the product edit transaction
 const beginEditTransaction = (req, res, next) => {
   dbSingleton.getPoolConnection((err, connection) => {
     if (err)
@@ -21,6 +26,7 @@ const beginEditTransaction = (req, res, next) => {
   });
 };
 
+//rollback the transaction if an error occurs
 const editError = (req, res, status, message) => {
   req.dbConnection.rollback(() => {
     req.dbConnection.release();
@@ -31,6 +37,7 @@ const editError = (req, res, status, message) => {
   });
 };
 
+//commit the transaction after updating the product
 const commitEditTransaction = (req, res) => {
   req.dbConnection.commit((err) => {
     if (err)

@@ -1,3 +1,7 @@
+//removeProduct.js
+//responsible for removing products from the client's shopping cart.
+//updates the cart totals and deletes the cart if it becomes empty.
+
 const express = require("express");
 const router = express.Router();
 
@@ -16,15 +20,16 @@ const {
   updateCartTotals,
 } = require("./middlewares/cartTotals");
 
+//remove a product from the shopping cart
 router.delete(
   "/removeProduct",
-  checkingRole, //checking that the user's role is "Client"
-  checkExisitingCart, //checking if the client already have a cart
-  removeCartItem, //removing the unwanted product from the cart (order_items)
-  calculateCartTotals, //calculating the totals order price and products amount
-  deleteEmptyCart, //in case there is no single product in the cart deleting the order (orders)
-  checkIfCartDeleted, //checking if the cart was deleted (if yes, resting the order req info)
-  updateCartTotals, //updating cart totals without points and shipping
+  checkingRole, //check if the user is a client
+  checkExisitingCart, //check if the client has a cart
+  removeCartItem, //remove the selected product from the cart
+  calculateCartTotals, //calculate the updated quantity and price
+  deleteEmptyCart, //delete the cart if there are no products left
+  checkIfCartDeleted, //reset the cart details if the cart was deleted
+  updateCartTotals, //update cart totals without points and shipping
   (req, res) => {
     return res.status(200).json({
       success: true,

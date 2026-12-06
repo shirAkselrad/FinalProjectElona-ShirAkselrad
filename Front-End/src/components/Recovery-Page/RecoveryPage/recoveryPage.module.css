@@ -1,15 +1,27 @@
 .recoveryPage {
   width: 100%;
+  min-height: 100vh;
   flex: 1;
+  box-sizing: border-box;
 
   display: grid;
-  grid-template-columns: 65% 35%;
+  grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
+
+  background-color: #fbf8f5;
 }
 
 .imageSide {
   min-height: 0;
   min-width: 0;
   overflow: hidden;
+}
+
+.imageSide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .formSide {
@@ -27,7 +39,7 @@
 
 /* RESPONSIVE */
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .recoveryPage {
     grid-template-columns: 1fr;
   }

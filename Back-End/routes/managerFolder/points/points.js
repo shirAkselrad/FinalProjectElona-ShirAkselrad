@@ -1,3 +1,7 @@
+//pointsSettings.js
+//responsible for connecting the points settings routes.
+//includes getting and updating the points settings.
+
 const express = require("express");
 const router = express.Router();
 

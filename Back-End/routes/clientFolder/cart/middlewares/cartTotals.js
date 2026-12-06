@@ -1,7 +1,11 @@
+//cartTotals.js
+//responsible for calculating, updating and getting cart totals.
+//handles the total quantity and price before points and shipping.
+
 const dbSingleton = require("../../../../dbSingleton");
 const db = dbSingleton.getConnection();
 
-//returning an error response
+//return an error response
 const sendError = (res, status, message) => {
   return res.status(status).json({
     success: false,
@@ -9,7 +13,7 @@ const sendError = (res, status, message) => {
   });
 };
 
-//calculating the total price and amount of products in the cart
+//calculate the total quantity and price of the cart
 const calculateCartTotals = (req, res, next) => {
   const query = `
     select coalesce(sum(quantity),0) as total_items,
@@ -24,7 +28,7 @@ const calculateCartTotals = (req, res, next) => {
   });
 };
 
-//preparing the cart totals parameters
+//prepare the cart totals parameters
 const getCartTotalsParams = (req) => {
   return [
     req.cartTotals.total_items,
@@ -34,7 +38,7 @@ const getCartTotalsParams = (req) => {
   ];
 };
 
-//updating the cart totals in the DB
+//update the cart totals in the DB
 const updateCartTotals = (req, res, next) => {
   const query = `
     update orders
@@ -45,12 +49,12 @@ const updateCartTotals = (req, res, next) => {
   db.query(query, getCartTotalsParams(req), (err, results) => {
     if (err) return sendError(res, 500, "Couldn't update cart totals");
     if (results.affectedRows === 0)
-      return sendError(res, 409, "Cart is not avaliable");
+      return sendError(res, 409, "Cart is not available");
     next();
   });
 };
 
-//getting the current cart totals
+//get the current cart totals
 const getCartTotals = (req, res, next) => {
   if (req.cartOrderId === null) {
     req.cartTotals = { total_items: 0, total_price: 0 };

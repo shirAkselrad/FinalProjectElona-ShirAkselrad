@@ -1,11 +1,21 @@
+//getActivePromotion.js
+//responsible for getting the current active promotion from the DB.
+//returns null if there is no active promotion.
+
 const express = require("express");
 const router = express.Router();
 const dbSingleton = require("../../../dbSingleton");
 const db = dbSingleton.getConnection();
 
-//this middleware returns the details of the active promotion
+//get the current active promotion
 const getActivePromotion = (req, res) => {
-  const query = `select name, discount_percentage, min_order_price, end_date from promotions_settings where start_date<=now() and end_date>now() limit 1`;
+  const query = `
+    select name, discount_percentage, min_order_price, end_date
+    from promotions_settings
+    where start_date<=now() and end_date>now()
+    limit 1
+  `;
+
   db.query(query, (err, results) => {
     if (err)
       return res.status(500).json({
@@ -19,7 +29,7 @@ const getActivePromotion = (req, res) => {
   });
 };
 
-//this path returns the current active promotion
+//get the active promotion
 router.get("/getActivePromotion", getActivePromotion);
 
 module.exports = router;

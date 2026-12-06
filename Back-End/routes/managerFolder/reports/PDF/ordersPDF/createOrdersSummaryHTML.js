@@ -1,6 +1,9 @@
-//creating orders report summary
-function createOrdersSummaryHTML(summary) {
-  return `
+//createOrdersSummaryHTML.js
+//responsible for creating the orders report summary.
+//displays the number of orders by status and the cancellation rate.
+
+//HTML template for the orders summary
+const ordersSummaryHTML = `
     <section class="reportSummary ordersSummary">
 
       <h3 class="sectionTitle">
@@ -11,7 +14,7 @@ function createOrdersSummaryHTML(summary) {
 
         <div class="summaryCard">
           <div class="summaryValue">
-            ${summary.totalOrders}
+            {{totalOrders}}
           </div>
 
           <div class="summaryLabel">
@@ -21,7 +24,7 @@ function createOrdersSummaryHTML(summary) {
 
         <div class="summaryCard">
           <div class="summaryValue">
-            ${summary.processingOrders}
+            {{processingOrders}}
           </div>
 
           <div class="summaryLabel">
@@ -31,7 +34,7 @@ function createOrdersSummaryHTML(summary) {
 
         <div class="summaryCard">
           <div class="summaryValue">
-            ${summary.paidOrders}
+            {{paidOrders}}
           </div>
 
           <div class="summaryLabel">
@@ -41,7 +44,7 @@ function createOrdersSummaryHTML(summary) {
 
         <div class="summaryCard">
           <div class="summaryValue">
-            ${summary.shippedOrders}
+            {{shippedOrders}}
           </div>
 
           <div class="summaryLabel">
@@ -51,7 +54,7 @@ function createOrdersSummaryHTML(summary) {
 
         <div class="summaryCard">
           <div class="summaryValue">
-            ${summary.completedOrders}
+            {{completedOrders}}
           </div>
 
           <div class="summaryLabel">
@@ -61,7 +64,7 @@ function createOrdersSummaryHTML(summary) {
 
         <div class="summaryCard">
           <div class="summaryValue">
-            ${summary.canceledOrders}
+            {{canceledOrders}}
           </div>
 
           <div class="summaryLabel">
@@ -71,7 +74,7 @@ function createOrdersSummaryHTML(summary) {
 
         <div class="summaryCard">
           <div class="summaryValue">
-            ${summary.cancellationRate}%
+            {{cancellationRate}}%
           </div>
 
           <div class="summaryLabel">
@@ -94,6 +97,15 @@ function createOrdersSummaryHTML(summary) {
       ORDERS DETAILS
     </h3>
   `;
+
+//add the values to the HTML template
+function fillTemplate(template, values) {
+  return template.replace(/\{\{(\w+)\}\}/g, (match, key) => values[key]);
+}
+
+//create the orders report summary
+function createOrdersSummaryHTML(summary) {
+  return fillTemplate(ordersSummaryHTML, summary);
 }
 
 module.exports = createOrdersSummaryHTML;

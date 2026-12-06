@@ -1,3 +1,7 @@
+//userDetails.js
+//responsible for managing the user details routes.
+//includes getting and updating user details.
+
 const express = require("express");
 const router = express.Router();
 

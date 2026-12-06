@@ -1,7 +1,11 @@
+//cartItems.js
+//responsible for managing the products in the shopping cart.
+//includes adding, getting, updating and removing cart items.
+
 const dbSingleton = require("../../../../dbSingleton");
 const db = dbSingleton.getConnection();
 
-//returning an error response
+//return an error response
 const sendError = (res, status, message) => {
   return res.status(status).json({
     success: false,
@@ -9,7 +13,7 @@ const sendError = (res, status, message) => {
   });
 };
 
-//calculating cart item's quantity and prices
+//calculate the cart item quantity and prices
 const calculateCartItemDetails = (req) => {
   const product = req.product;
   const existingItem = req.existingCartItem;
@@ -22,7 +26,7 @@ const calculateCartItemDetails = (req) => {
   return { quantity, price, discount, salePrice, totalPrice };
 };
 
-//preparing the query for updating an existing cart item
+//prepare the query for updating an existing cart item
 const prepareUpdateCartItem = (req, details) => {
   const query = `update order_items
     set quantity=?, product_price=?, discount_percentage=?,
@@ -42,7 +46,7 @@ const prepareUpdateCartItem = (req, details) => {
   return { query, params };
 };
 
-//preparing the query for adding a new cart item
+//prepare the query for adding a new cart item
 const prepareInsertCartItem = (req, details) => {
   const query = `insert into order_items
     (order_id, product_id, product_name, quantity, product_price,
@@ -61,7 +65,7 @@ const prepareInsertCartItem = (req, details) => {
   return { query, params };
 };
 
-//adding a new product or updating an existing cart item
+//add a new product or update an existing cart item
 const addOrUpdateCartItem = (req, res, next) => {
   const details = calculateCartItemDetails(req);
 
@@ -75,7 +79,7 @@ const addOrUpdateCartItem = (req, res, next) => {
   });
 };
 
-//getting all the items of req.cartOrderId
+//get all cart items and their front images
 const getCartItems = (req, res, next) => {
   if (req.cartOrderId === null) {
     req.cartItems = [];
@@ -96,7 +100,7 @@ const getCartItems = (req, res, next) => {
   });
 };
 
-//updating product's quantity and total price in the cart
+//update the product quantity and total price
 const updateCartItemQuantity = (req, res, next) => {
   const quantity = req.requestedQuantity;
   const totalPrice = Number(
@@ -115,7 +119,7 @@ const updateCartItemQuantity = (req, res, next) => {
   );
 };
 
-//removing a product from the cart
+//remove a product from the cart
 const removeCartItem = (req, res, next) => {
   const { product_id } = req.body;
   if (req.cartOrderId === null) return sendError(res, 404, "Cart not found");

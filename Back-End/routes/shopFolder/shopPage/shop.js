@@ -1,3 +1,7 @@
+//shop.js
+//responsible for managing the shop routes.
+//includes products, images, categories, filters, promotions, VAT and reviews.
+
 const express = require("express");
 const router = express.Router();
 

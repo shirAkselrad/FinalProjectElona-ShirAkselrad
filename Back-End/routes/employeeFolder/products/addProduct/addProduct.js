@@ -1,3 +1,7 @@
+//addProduct.js
+//responsible for connecting the middlewares for adding a new product.
+//includes checking product details, uploading files and saving data in the DB.
+
 const express = require("express");
 const router = express.Router();
 
@@ -10,21 +14,21 @@ const {
 const { upload, matchFilesWithData } = require("./productImages");
 const { createProduct, addFiles } = require("./saveProduct");
 
-/**while creating new product the values that is being send to back-end are:
- * product- json with all the product's details
- * images- json with file_name and file_number
- * uploading-files- the acutal files
- */
+//data received from the FE:
+//product - JSON string with the product details
+//images - JSON string with file_name and file_number
+//uploading-files - the actual files
 
+//create a new product
 router.post(
   "/createProduct",
   upload.array("uploading-files"),
-  parseProductData, //responsible for converthing the string data back to json format
-  checkProductId, //checks rather this product already exists
-  getProductTypeSettings, //gets all the sales settings of the specific product
-  matchFilesWithData, //creating json which includes both image data and the acutal file
-  createProduct, //adding into DB the new product details
-  addFiles, //adding product files intp the DB
+  parseProductData, //convert the strings back to JSON
+  checkProductId, //check if the product already exists
+  getProductTypeSettings, //get the product sales settings
+  matchFilesWithData, //match the files with their details
+  createProduct, //save the product details in the DB
+  addFiles, //save the product files details in the DB
 );
 
 module.exports = router;

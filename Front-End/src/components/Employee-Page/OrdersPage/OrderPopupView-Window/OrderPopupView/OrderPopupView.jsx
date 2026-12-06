@@ -21,11 +21,9 @@ function OrderPopupView({
 }) {
   const [summary, setSummary] = useState(null);
 
-  
   const isCanceledRefund = isRefunds && refundType === "canceled";
 
-
-  //getting all the order details including order status and items 
+  //getting all the order details including order status and items
   useEffect(() => {
     const getOrderSummary = async () => {
       try {
@@ -51,14 +49,13 @@ function OrderPopupView({
     getOrderSummary();
   }, [order.order_id, isManager]);
 
-
   const round = (value) => Number(Number(value).toFixed(2));
 
-  // Current active order items 
+  //current active order items
   const activeItems =
     summary?.items?.filter((item) => item.status === "Active") || [];
 
-  //getting the price of all the active products before all the promotions 
+  //getting the price of all the active products before all the promotions
   const originalTotal = round(
     activeItems.reduce(
       (sum, item) => sum + Number(item.original_price) * Number(item.quantity),
@@ -66,38 +63,38 @@ function OrderPopupView({
     ),
   );
 
-  //the count of all the active products 
+  //getting the total price of all the active products
   const productsTotal = round(
     activeItems.reduce((sum, item) => sum + Number(item.total_price), 0),
   );
 
-  //calculating the general promotion price 
+  //calculating the general promotion price
   const discount = Number(summary?.general_discount_percentage || 0);
 
   //price after the general promotion
   const afterPromotions = round(productsTotal * (1 - discount / 100));
 
-  // the amount of points that were sepent in the original order 
+  //the amount of points that were spent in the original order
   const originalPointsUsed = Number(summary?.points_used || 0);
 
-  //max amount of points that can be paid by in the updated order 
+  //max amount of points that can be paid by in the updated order
   const maxPoints = round(
     (afterPromotions * Number(summary?.max_redemption_percentage || 0)) / 100,
   );
 
-  //the amount of points which were used in the updated order 
+  //the amount of points which were used in the updated order
   const pointsUsed = Math.min(originalPointsUsed, maxPoints);
 
-  // shipping price 
+  //shipping price
   const updatedShipping =
     activeItems.length === 0 ? 0 : Number(summary?.shipping || 0);
 
-  //final price after points and all the promotions 
+  //final price after points and all the promotions
   const updatedFinalTotal = round(
     afterPromotions - pointsUsed + updatedShipping,
   );
 
-  //updated summary 
+  //updated summary
   const updatedSummary = summary && {
     ...summary,
     original_total: originalTotal,
@@ -108,15 +105,15 @@ function OrderPopupView({
     final_total: updatedFinalTotal,
   };
 
-  // Refund for the amount paid
+  //refund for the amount paid
   const refundPoints = summary
     ? round(Number(summary.final_price) - updatedFinalTotal)
     : 0;
 
-  // Return redeemed points
+  //return redeemed points
   const returnedPoints = round(originalPointsUsed - pointsUsed);
 
-  // Earned points
+  //earned points
   const originalEarnedPoints = Number(summary?.points_earned || 0);
 
   const oldEligible = Math.max(
@@ -124,8 +121,7 @@ function OrderPopupView({
     Number(summary?.final_price || 0) - Number(summary?.shipping || 0),
   );
 
-
-  //the points calculation 
+  //the points calculation
   const newEligible = Math.max(0, updatedFinalTotal - updatedShipping);
 
   const updatedEarnedPoints =
@@ -146,18 +142,26 @@ function OrderPopupView({
     refundPoints + returnedPoints - reversedEarnedPoints,
   );
 
-  // Order item statuses
-  const hasPendingEdit = summary?.items?.some(
-    (item) => item.status === "Inactive",
-  );
+  //check if the order has pending changes
+  const hasPendingEdit =
+    summary?.items?.some((item) => item.status === "Inactive") ??
+    Number(order.has_pending_refund) === 1;
 
+  //check if the order can be edited
+  const canEdit =
+    summary &&
+    Array.isArray(summary.items) &&
+    (summary.status ?? order.status) === "PAID" &&
+    !hasPendingEdit;
+
+  //check if the order has changed items
   const hasChangedItems = summary?.items?.some(
     (item) => item.status === "Inactive" || item.status === "Refunded",
   );
 
   const showRefundSummary = !isCanceledRefund && (isRefunds || hasChangedItems);
 
-  // Full cancellation summary
+  //full cancellation summary
   const canceledSummary = summary && {
     ...summary,
     total_items: 0,
@@ -169,7 +173,7 @@ function OrderPopupView({
     final_total: 0,
   };
 
-  // Full cancellation points
+  //full cancellation points
   const canceledRefundPoints = Number(summary?.final_price || 0);
   const canceledReturnedPoints = originalPointsUsed;
   const canceledReversedPoints = originalEarnedPoints;
@@ -203,8 +207,7 @@ function OrderPopupView({
                     <BrightGeneralBtn text="REJECT" onClick={onReject} />
                   </div>
                 )
-              : order.status === "PAID" &&
-                !hasPendingEdit && (
+              : canEdit && (
                   <EditBtn onClick={onEdit} className={styles.popupEdit} />
                 )}
 
@@ -217,7 +220,7 @@ function OrderPopupView({
             <OrderSummaryTable items={summary.items} />
 
             {isCanceledRefund ? (
-              // Full cancellation
+              //full cancellation
               <div className={styles.totals}>
                 <OrderSummaryTotal
                   order={summary}
@@ -256,7 +259,7 @@ function OrderPopupView({
                 </div>
               </div>
             ) : showRefundSummary ? (
-              // Product edits
+              //product edits
               <div className={styles.totals}>
                 <OrderSummaryTotal
                   order={summary}
@@ -286,6 +289,7 @@ function OrderPopupView({
                       <span>REVERSED EARNED POINTS</span>
                       <strong>-{reversedEarnedPoints.toFixed(2)} points</strong>
                     </div>
+
                     <div>
                       <span>UPDATED EARNED POINTS</span>
                       <strong>{updatedEarnedPoints.toFixed(2)} points</strong>
@@ -299,7 +303,7 @@ function OrderPopupView({
                 )}
               </div>
             ) : (
-              // Regular order
+              //regular order
               <OrderSummaryTotal
                 order={summary}
                 minDeliveryDate={summary.min_delivery_date?.slice(0, 10)}

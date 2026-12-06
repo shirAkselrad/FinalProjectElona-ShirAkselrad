@@ -1,3 +1,7 @@
+//categories.js
+//responsible for connecting the category management routes.
+//includes getting, adding and changing the status of categories and their types.
+
 const express = require("express");
 const router = express.Router();
 

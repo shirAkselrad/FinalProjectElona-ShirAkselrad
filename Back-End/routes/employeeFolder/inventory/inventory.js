@@ -1,3 +1,7 @@
+//inventory.js
+//responsible for connecting the inventory management routes.
+//includes getting inventory, categories, filter options and changing product status.
+
 const express = require("express");
 const router = express.Router();
 

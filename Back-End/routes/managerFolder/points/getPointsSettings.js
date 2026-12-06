@@ -1,9 +1,12 @@
+//getPointsSettings.js
+//responsible for getting the points settings from the DB.
+
 const express = require("express");
 const router = express.Router();
 const dbSingleton = require("../../../dbSingleton");
 const db = dbSingleton.getConnection();
 
-//this middleware gets the points settings
+//get the points settings
 const getPointsSettings = (req, res) => {
   db.query("select * from points_settings", (err, results) => {
     if (err)
@@ -19,6 +22,7 @@ const getPointsSettings = (req, res) => {
   });
 };
 
+//get points settings route
 router.get("/pointsSettings", getPointsSettings);
 
 module.exports = router;
