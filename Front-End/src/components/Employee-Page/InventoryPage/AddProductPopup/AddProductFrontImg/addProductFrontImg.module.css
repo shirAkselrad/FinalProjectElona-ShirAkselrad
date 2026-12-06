@@ -1,26 +1,43 @@
 .container {
   width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
+
+/* Title */
+
+.title {
+  margin: 0;
+
+  color: #a36f55;
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 600;
+}
+
+/* Product preview */
 
 .productPreview {
-  width: 320px;
-  margin: 30px auto 0;
-}
-.title {
-  color: #a36f55;
-  font-size: 26px;
-  font-weight: 600;
-  margin: 0;
-}
-.buttons {
-  width: 320px;
-  margin: 25px auto 0;
+  width: 100%;
+  max-width: 320px;
+  min-width: 0;
 
+  margin: clamp(20px, 3vw, 30px) auto 0;
+}
+
+/* Navigation buttons */
+
+.buttons {
   display: flex;
   gap: 10px;
+
+  width: 100%;
+  max-width: 320px;
+  min-width: 0;
+
+  margin: clamp(18px, 2.5vw, 25px) auto 0;
 }
 
 .buttons > * {
   flex: 1;
+  min-width: 0;
 }
-

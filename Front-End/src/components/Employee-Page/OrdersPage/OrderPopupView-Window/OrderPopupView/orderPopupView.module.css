@@ -1,61 +1,81 @@
-
 .overlay {
   position: fixed;
   inset: 0;
+  z-index: 9999;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  padding: 20px;
-  background-color: rgba(40, 35, 31, 0.35);
+  padding: clamp(10px, 2vw, 20px);
+  box-sizing: border-box;
 
-  z-index: 9999;
+  background-color: rgba(40, 35, 31, 0.35);
 }
 
 /* Popup */
+
 .orderPopup {
   width: max-content;
-  min-width: 950px;
-  max-width: 95vw;
-  max-height: 90vh;
-  overflow-y: auto;
+  min-width: min(950px, 100%);
+  max-width: 100%;
 
-  padding: 30px 40px;
+  max-height: 90vh;
+  max-height: 90dvh;
+
+  padding: clamp(20px, 3vw, 30px)
+    clamp(16px, 4vw, 40px);
 
   background-color: white;
   box-sizing: border-box;
+
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 /* Header */
+
 .top {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 20px;
 
+  gap: clamp(12px, 2vw, 20px);
   margin-bottom: 18px;
 }
 
+.top > :first-child {
+  min-width: 0;
+}
+
 /* Actions */
+
 .actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+
+  min-width: 0;
+  max-width: 100%;
   flex-shrink: 0;
+
+  gap: 10px;
 }
 
 .actions .popupEdit,
 .actions .popupRemove {
-  width: 40px;
-  height: 40px;
-
   display: flex;
   align-items: center;
   justify-content: center;
 
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+
   padding: 0;
   margin: 0;
+  box-sizing: border-box;
 }
 
 .actions .popupEdit svg {
@@ -69,41 +89,76 @@
   transform: translateY(-1px);
 }
 
+/* Refund actions */
+
 .refundActions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+
+  min-width: 0;
   gap: 10px;
 }
 
-/* Order Summary */
+.refundActions button {
+  white-space: nowrap;
+}
+
+/* Order summary */
+
 .summary {
   display: flex;
   flex-direction: column;
   align-items: stretch;
+
+  width: 100%;
+  min-width: 0;
   gap: 8px;
+}
+
+.summary > * {
+  min-width: 0;
 }
 
 .summary > :last-child {
   align-self: stretch;
+
   width: 100%;
   max-width: none;
   box-sizing: border-box;
 }
 
-/* Original / Updated / Canceled Totals */
+/* Original, updated and canceled totals */
+
 .totals {
   display: flex;
   flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
   gap: 12px;
 }
 
-/* Refund Breakdown */
+.totals > * {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+/* Refund breakdown */
+
 .refund {
   display: flex;
   flex-direction: column;
-  gap: 14px;
 
-  padding: 20px 24px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  gap: clamp(12px, 1.5vw, 14px);
+  padding: clamp(14px, 2vw, 20px)
+    clamp(14px, 3vw, 24px);
 
   background-color: #f6f0e9;
   border: 1px solid #e5d8cd;
@@ -116,23 +171,34 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+
+  min-width: 0;
+  gap: clamp(10px, 2.5vw, 24px);
 }
 
 .refund span {
-  font-size: 13px;
+  min-width: 0;
+
+  font-size: clamp(11px, 1.5vw, 13px);
   font-weight: 500;
   letter-spacing: 0.5px;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
 }
 
 .refund strong {
-  font-size: 17px;
+  flex-shrink: 0;
+
+  font-size: clamp(14px, 1.8vw, 17px);
   font-weight: 600;
+
   white-space: nowrap;
   text-align: right;
 }
 
-/* Total Points Change */
+/* Total points change */
+
 .refund > div:last-child {
   margin-top: 4px;
   padding-top: 16px;
@@ -141,34 +207,40 @@
 }
 
 .refund > div:last-child span {
-  font-size: 14px;
+  font-size: clamp(12px, 1.5vw, 14px);
   font-weight: 600;
 }
 
 .refund > div:last-child strong {
-  font-size: 21px;
+  font-size: clamp(17px, 2.2vw, 21px);
   color: #4b1426;
 }
 
-/* Responsive */
-@media (max-width: 1000px) {
+/* Tablet */
+
+@media (max-width: 950px) {
   .orderPopup {
+    width: 100%;
     min-width: 0;
-    width: 95vw;
-    padding: 25px 28px;
+  }
+
+  .top {
+    flex-wrap: wrap;
+  }
+
+  .actions {
+    margin-left: auto;
   }
 }
 
-@media (max-width: 650px) {
-  .overlay {
-    padding: 10px;
-  }
+/* Mobile */
 
+@media (max-width: 650px) {
   .orderPopup {
-    width: 100%;
-    max-width: 100%;
-    max-height: 95vh;
-    padding: 22px 18px;
+    padding: 22px 14px;
+
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
   }
 
   .top {
@@ -178,37 +250,54 @@
   }
 
   .actions {
-    justify-content: flex-end;
-    flex-wrap: wrap;
-  }
-
-  .refundActions {
-    flex-wrap: wrap;
+    width: 100%;
+    margin-left: 0;
     gap: 8px;
   }
 
-  .summary > :last-child {
-    width: 100%;
+  .refundActions {
+    gap: 8px;
   }
 
-  .refund {
-    padding: 16px;
+  .refundActions button {
+    min-height: 40px;
+  }
+
+  .actions .popupEdit svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .actions .popupRemove {
+    font-size: 34px;
+  }
+
+  .summary {
     gap: 12px;
+  }
+}
+
+/* Small mobile */
+
+@media (max-width: 400px) {
+  .refundActions {
+    flex: 1 1 100%;
+  }
+
+  .refundActions button {
+    flex: 1 1 auto;
   }
 
   .refund > div {
-    gap: 12px;
-  }
-
-  .refund span {
-    font-size: 11px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
   }
 
   .refund strong {
-    font-size: 14px;
-  }
-
-  .refund > div:last-child strong {
-    font-size: 17px;
+    align-self: flex-end;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }

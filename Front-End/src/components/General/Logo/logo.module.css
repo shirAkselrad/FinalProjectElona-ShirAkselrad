@@ -2,8 +2,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
+
   width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
+
+/* Logo link */
 
 .logo {
   display: flex;
@@ -11,25 +16,37 @@
   align-items: center;
   justify-content: center;
 
-  gap: 8px;
+  max-width: 100%;
+  min-width: 0;
+  gap: clamp(5px, 0.8vw, 8px);
+
   text-decoration: none;
 }
 
+/* Logo image */
+
 .logoImage {
   display: block;
-  width: 190px;
+
+  width: clamp(125px, 15vw, 190px);
+  max-width: 100%;
   height: auto;
+
   object-fit: contain;
 }
 
+/* Store slogan */
+
 .slogan {
   display: block;
+
+  max-width: 100%;
   margin: 0;
 
   font-family: "Libre Baskerville", serif;
-  font-size: 7px;
+  font-size: clamp(6px, 0.65vw, 7px);
   font-weight: 400;
-  letter-spacing: 0.7px;
+  letter-spacing: clamp(0.5px, 0.07vw, 0.7px);
   line-height: 1.5;
 
   color: #e8c4a3;
@@ -37,13 +54,18 @@
   white-space: nowrap;
 }
 
-@media (max-width: 1100px) {
-  .logoImage {
-    width: 165px;
-  }
+/* Keyboard navigation */
 
+.logo:focus-visible {
+  outline: 1px solid #e8c4a3;
+  outline-offset: 5px;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
   .slogan {
-    font-size: 6px;
-    letter-spacing: 0.5px;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }

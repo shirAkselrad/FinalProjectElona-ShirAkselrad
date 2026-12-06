@@ -1,3 +1,7 @@
+//Text.jsx
+//responsible for displaying Elona's life story.
+//includes her photo, personal details and testimony.
+
 import styles from "./text.module.css";
 import elonaPhoto from "../../../assets/Photo-Elona.png";
 
@@ -5,12 +9,14 @@ function Text() {
   return (
     <main className={styles.aboutPage}>
       <section className={styles.content}>
+        {/*page title*/}
         <p className={styles.eyebrow}>THE STORY BEHIND ELONA</p>
 
         <h1 className={styles.title}>The Woman Behind ELONA</h1>
 
         <div className={styles.topDivider}></div>
 
+        {/*Elona's photo and personal details*/}
         <div className={styles.heroRow}>
           <figure className={styles.imageBlock}>
             <div className={styles.imageFrame}>
@@ -36,6 +42,7 @@ function Text() {
           </div>
         </div>
 
+        {/*Elona's life story*/}
         <div className={styles.story}>
           <p className={styles.text}>
             Elona was born in January 1927 in Czechoslovakia, into a religious
@@ -55,6 +62,7 @@ function Text() {
             Auschwitz concentration camp.
           </p>
 
+          {/*Elona's testimony*/}
           <div className={styles.testimony}>
             <p className={styles.quote}>
               "I have no idea how it happened. Someone pushed me (out of the
@@ -71,6 +79,7 @@ function Text() {
             </p>
           </div>
 
+          {/*Elona's life after the Holocaust*/}
           <p className={styles.text}>
             Elona survived Auschwitz, where she was forced to dig mass graves.
             At the end of the war, she marched alongside thousands of other Jews
@@ -99,6 +108,7 @@ function Text() {
 
           <p className={styles.text}>Elona passed away on May 27, 2021.</p>
 
+          {/*the inspiration behind ELONA*/}
           <p className={styles.text}>
             One of the things that always characterized Elona was the brooches
             she wore on her clothes. They were an inseparable part of her
@@ -110,6 +120,7 @@ function Text() {
             reminder of the woman who inspired it all.
           </p>
 
+          {/*closing paragraph*/}
           <p className={styles.closing}>
             The strength of her heart, her captivating smile, her humility, and
             her ability to choose to wake up every morning and face a new day,

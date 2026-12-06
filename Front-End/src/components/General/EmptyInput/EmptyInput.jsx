@@ -1,11 +1,9 @@
+//EmptyInput.jsx
+//responsible for displaying an input field without a label.
+//also displays validation errors.
+
 import styles from "./emptyInput.module.css";
 
-/**
- *
- * @param {value} value which enters by default
- * @param {onChange} onChange the event which accure when the user changes the input value
- * @returns EmptyInput
- */
 function EmptyInput({ value, onChange, onBlur, onFocus, error, maxLength }) {
   return (
     <div className={styles.inputWrapper}>
@@ -16,6 +14,7 @@ function EmptyInput({ value, onChange, onBlur, onFocus, error, maxLength }) {
         onBlur={onBlur}
         onFocus={onFocus}
         maxLength={maxLength}
+        aria-invalid={Boolean(error)}
       />
 
       <div className={styles.errorArea}>

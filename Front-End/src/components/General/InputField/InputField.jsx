@@ -1,4 +1,9 @@
+//InputField.jsx
+//responsible for displaying a general input field.
+//supports validation errors, input restrictions and suffix text.
+
 import styles from "./inputField.module.css";
+import { useId } from "react";
 
 function InputField({
   label,
@@ -18,12 +23,19 @@ function InputField({
   readOnly = false,
   suffix,
 }) {
+  const inputId = useId();
+  const errorId = `${inputId}-error`;
+
   return (
     <div className={styles.field}>
-      <label className={styles.label}>{label}</label>
+      <label className={styles.label} htmlFor={inputId}>
+        {label}
+      </label>
+
       <div className={styles.inputWrapper}>
         <div className={styles.inputContent}>
           <input
+            id={inputId}
             value={value}
             onChange={onChange}
             onFocus={onFocus}
@@ -38,13 +50,20 @@ function InputField({
             step={step}
             min={min}
             max={max}
+            aria-label={!label ? placeholder : undefined}
+            aria-invalid={Boolean(error)}
+            aria-describedby={error ? errorId : undefined}
           />
 
           {suffix && <span className={styles.suffix}>{suffix}</span>}
         </div>
       </div>
 
-      {error && <span className={styles.errorText}>{error}</span>}
+      {error && (
+        <span id={errorId} className={styles.errorText}>
+          {error}
+        </span>
+      )}
     </div>
   );
 }

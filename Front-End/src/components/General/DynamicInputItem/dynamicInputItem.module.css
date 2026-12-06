@@ -1,11 +1,23 @@
 .container {
   display: flex;
   align-items: center;
-  gap: 10px;
+
   width: 100%;
+  min-width: 0;
+  gap: clamp(6px, 1vw, 10px);
+
+  box-sizing: border-box;
 }
+
+/* Input field */
 
 .container > :first-child {
   flex: 1;
   min-width: 0;
+}
+
+/* Remove button */
+
+.container > :last-child {
+  flex-shrink: 0;
 }

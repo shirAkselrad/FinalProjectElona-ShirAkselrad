@@ -1,5 +1,7 @@
-import styles from "./aboutUsPage.module.css";
+//AboutUsPage.jsx
+//responsible for displaying the About Us page.
 
+import styles from "./aboutUsPage.module.css";
 import Text from "../Text/Text.jsx";
 import Sentence from "../Sentence/Sentence.jsx";
 

@@ -1,3 +1,7 @@
+//AlreadyHave.jsx
+//responsible for displaying text and a navigation link
+//between the authentication pages.
+
 import styles from "./alreadyHave.module.css";
 import { Link } from "react-router-dom";
 

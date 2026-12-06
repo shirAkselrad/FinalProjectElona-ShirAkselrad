@@ -2,12 +2,17 @@
   width: 100%;
   min-width: 0;
   max-width: 100%;
+  box-sizing: border-box;
+
   overflow-x: auto;
+  scrollbar-width: thin;
   -webkit-overflow-scrolling: touch;
 }
 
 .table {
   width: 100%;
+  min-width: 1000px;
+
   border-collapse: collapse;
   border: 1px solid #e5d8d2;
   background-color: #fffdfb;
@@ -18,6 +23,8 @@
   padding: 10px 12px;
   vertical-align: middle;
 }
+
+/* Table headings */
 
 .table th {
   height: 46px;
@@ -33,11 +40,16 @@
   white-space: nowrap;
 }
 
+/* Table cells */
+
 .table td {
   height: 52px;
+
   color: #59443f;
   font-size: 13px;
+
   border-bottom: 1px solid #eee3df;
+  overflow-wrap: break-word;
 }
 
 /* Creation date column */
@@ -45,6 +57,13 @@
 .table th:nth-last-child(2),
 .table td:nth-last-child(2) {
   text-align: center;
+  white-space: nowrap;
+}
+
+/* Actions column */
+
+.table th:last-child,
+.table td:last-child {
   white-space: nowrap;
 }
 
@@ -62,11 +81,7 @@
 /* Tablet */
 
 @media (max-width: 900px) {
-  .table th {
-    padding: 10px 12px;
-    font-size: 12px;
-  }
-
+  .table th,
   .table td {
     padding: 8px 12px;
     font-size: 12px;
@@ -76,37 +91,13 @@
 /* Mobile */
 
 @media (max-width: 700px) {
-  .table {
-    min-width: 850px;
-  }
-
   .table th {
     height: 42px;
     padding: 8px 10px;
-    font-size: 11px;
   }
 
   .table td {
     height: 46px;
     padding: 8px 10px;
-    font-size: 11px;
-  }
-}
-
-/* Small Mobile */
-
-@media (max-width: 400px) {
-  .table {
-    min-width: 800px;
-  }
-
-  .table th {
-    padding: 8px;
-    font-size: 10px;
-  }
-
-  .table td {
-    padding: 7px 8px;
-    font-size: 11px;
   }
 }

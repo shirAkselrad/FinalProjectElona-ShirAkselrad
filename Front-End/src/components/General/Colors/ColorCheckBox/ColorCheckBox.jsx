@@ -1,3 +1,7 @@
+//ColorCheckBox.jsx
+//responsible for displaying a color checkbox.
+//displays a check mark when the color is selected.
+
 import styles from "./colorCheckBox.module.css";
 
 function ColorCheckBox({ color, checked, onChange }) {
@@ -14,7 +18,11 @@ function ColorCheckBox({ color, checked, onChange }) {
         aria-label={color.name}
       />
 
-      {checked && <span className={styles.checkMark}>✓</span>}
+      {checked && (
+        <span className={styles.checkMark} aria-hidden="true">
+          ✓
+        </span>
+      )}
     </label>
   );
 }

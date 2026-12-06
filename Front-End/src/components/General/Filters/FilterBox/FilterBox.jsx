@@ -1,3 +1,6 @@
+//FilterBox.jsx
+//responsible for displaying filters and a reset filters button.
+
 import styles from "./filterBox.module.css";
 import Filter from "../Filter/Filter.jsx";
 import BrightGeneralBtn from "../../BrightGeneralBtn/BrightGeneralBtn.jsx";

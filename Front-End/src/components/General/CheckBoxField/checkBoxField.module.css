@@ -1,19 +1,32 @@
 .checkboxField {
   display: flex;
   align-items: center;
-  gap: 10px;
 
-  font-size: 14px;
+  min-width: 0;
+  gap: clamp(8px, 1vw, 10px);
+
+  font-size: clamp(12px, 1.5vw, 14px);
+  line-height: 1.5;
   color: #4a2f24;
 
   cursor: pointer;
 }
 
+/* Checkbox input */
+
 .checkboxField input {
   appearance: none;
 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
   width: 15px;
   height: 15px;
+  flex-shrink: 0;
+
+  margin: 0;
+  box-sizing: border-box;
 
   border: 1px solid #bda99d;
   border-radius: 2px;
@@ -21,9 +34,9 @@
   background-color: transparent;
 
   cursor: pointer;
-
-  position: relative;
 }
+
+/* Checked state */
 
 .checkboxField input:checked {
   background-color: #4a2f24;
@@ -33,10 +46,34 @@
 .checkboxField input:checked::after {
   content: "✓";
 
-  position: absolute;
-  top: -3px;
-  left: 2px;
-
   color: white;
   font-size: 12px;
+  line-height: 1;
+}
+
+/* Checkbox text */
+
+.checkboxField span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Keyboard navigation */
+
+.checkboxField input:focus-visible {
+  outline: 2px solid #4a2f24;
+  outline-offset: 3px;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .checkboxField {
+    min-height: 32px;
+  }
+
+  .checkboxField input {
+    width: 18px;
+    height: 18px;
+  }
 }

@@ -1,3 +1,6 @@
+//PageIntro.jsx
+//responsible for displaying the page title and optional description.
+
 import styles from "./pageIntro.module.css";
 
 function PageIntro({ title, description }) {

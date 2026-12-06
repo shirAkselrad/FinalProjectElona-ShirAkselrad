@@ -1,3 +1,6 @@
+//GeneralRadioBtn.jsx
+//responsible for displaying a radio button with its label.
+
 import styles from "./generalRadioBtn.module.css";
 
 function GeneralRadioBtn({

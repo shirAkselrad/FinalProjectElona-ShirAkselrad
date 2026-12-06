@@ -2,32 +2,51 @@
   position: relative;
 
   width: 125px;
+  max-width: 100%;
+  margin: 0 auto;
 }
 
-.status {
-  width: 125px;
-  height: 32px;
+/* Current status */
 
+.status {
   display: flex;
   align-items: center;
   justify-content: space-between;
 
+  width: 100%;
+  height: 32px;
   padding: 0 10px;
+  gap: 6px;
 
+  box-sizing: border-box;
   border: 1px solid #333333;
 
   font-size: 13px;
+  white-space: nowrap;
 
   cursor: pointer;
 }
 
-/* status selected */
+.status svg {
+  flex-shrink: 0;
+}
+
+.status:disabled {
+  cursor: wait;
+}
+
+.status:not([aria-expanded]) {
+  cursor: default;
+}
+
+/* Status colors */
 
 .completed {
   color: #256b32;
   background-color: #e8f4e8;
   border: 1px solid #b5d5b8;
 }
+
 .processing {
   color: #b77a19;
   background-color: #fff8ed;
@@ -51,43 +70,61 @@
   background-color: #e8eef9;
   border: 1px solid #b8c7e3;
 }
-/* opened dropdown */
+
+/* Status dropdown */
 
 .options {
-  position: absolute;
-  top: 38px;
+  position: fixed;
+  top: 0;
   left: 0;
-
-  width: 125px;
+  z-index: 1000;
 
   display: flex;
   flex-direction: column;
 
-  background-color: white;
+  width: 125px;
+  max-width: calc(100vw - 16px);
 
+  max-height: calc(100vh - 16px);
+  max-height: calc(100dvh - 16px);
+
+  box-sizing: border-box;
+
+  background-color: white;
   border: 1px solid #ddd2c8;
   border-radius: 5px;
 
   box-shadow: 0 4px 12px rgba(45, 30, 20, 0.12);
 
-  overflow: hidden;
-  z-index: 10;
+  overflow-y: auto;
+  visibility: hidden;
 }
+
+/* Dropdown buttons */
 
 .options button {
   width: 100%;
-  height: 30px;
+  min-height: 30px;
+  padding: 0 12px;
+
+  box-sizing: border-box;
+  flex-shrink: 0;
 
   border: none;
 
   text-align: left;
-
-  padding: 0 12px;
-
   font-size: 13px;
+  white-space: nowrap;
 
   cursor: pointer;
+  transition: background-color 0.2s ease;
 }
+
+.options button:disabled {
+  cursor: default;
+}
+
+/* Option colors */
 
 .completedOption {
   color: #256b32;
@@ -109,28 +146,45 @@
   background-color: #eef8f6;
 }
 
-
 .shippedOption {
   color: #3b5595;
   background-color: #e8eef9;
 }
 
-.completedOption:hover {
+/* Option hover */
+
+.completedOption:not(:disabled):hover {
   background-color: #e7f3e4;
 }
 
-.processingOption:hover {
+.processingOption:not(:disabled):hover {
   background-color: #fdf0dc;
 }
 
-.canceledOption:hover {
+.canceledOption:not(:disabled):hover {
   background-color: #fbe4e2;
 }
 
-.paidOption:hover {
+.paidOption:not(:disabled):hover {
   background-color: #dff1ed;
 }
 
-.shippedOption:hover {
+.shippedOption:not(:disabled):hover {
   background-color: #e2eafa;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .status {
+    height: 36px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .options button {
+    min-height: 38px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
 }

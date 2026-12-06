@@ -1,7 +1,10 @@
-
 .field {
   width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
+
+/* Input label */
 
 .label {
   display: block;
@@ -10,31 +13,43 @@
   font-family: "Libre Baskerville", serif;
   font-size: 10px;
   font-weight: 400;
-  letter-spacing: 2px;
+  letter-spacing: clamp(1.5px, 0.3vw, 2px);
+  line-height: 1.5;
 
   color: #9d6578;
+  overflow-wrap: anywhere;
 }
+
+/* Input wrapper */
 
 .inputWrapper {
   width: 100%;
+  min-width: 0;
 }
 
 .inputContent {
   display: flex;
   align-items: center;
-  gap: 5px;
 
   width: 100%;
+  min-width: 0;
+  gap: 5px;
+
   border-bottom: 1px solid #e2cdd2;
   box-sizing: border-box;
 
   transition: border-color 0.3s ease;
 }
 
+/* Input field */
+
 .input {
+  flex: 1;
   width: 100%;
   min-width: 0;
+
   padding: 0 0 12px;
+  box-sizing: border-box;
 
   border: none;
   outline: none;
@@ -43,9 +58,9 @@
   font-family: "Libre Baskerville", serif;
   font-size: 13px;
   font-weight: 400;
+  line-height: 1.5;
 
   color: #4b1426;
-  box-sizing: border-box;
 }
 
 .input::placeholder {
@@ -53,18 +68,38 @@
   opacity: 1;
 }
 
+/* Focus */
+
 .inputContent:focus-within {
   border-bottom-color: #4b1426;
 }
+
+/* Disabled input */
+
+.input:disabled {
+  color: #9d6578;
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Read-only input */
+
+.input:read-only {
+  cursor: default;
+}
+
+/* Invalid input */
 
 .inputContent:has(.inputError),
 .inputContent:has(.inputError):focus-within {
   border-bottom-color: #b44759;
 }
 
+/* Input with suffix */
+
 .inputContent:has(.suffix) .input {
   width: 65px;
-  flex: none;
+  flex: 0 1 65px;
 }
 
 .suffix {
@@ -73,9 +108,12 @@
 
   font-family: "Libre Baskerville", serif;
   font-size: 13px;
+  line-height: 1.5;
 
   color: #9d6578;
 }
+
+/* Validation error */
 
 .errorText {
   display: block;
@@ -86,14 +124,33 @@
   line-height: 1.5;
 
   color: #b44759;
+  overflow-wrap: anywhere;
 }
 
-@media (max-width: 480px) {
+/* Mobile */
+
+@media (max-width: 650px) {
   .label {
-    font-size: 9px;
+    margin-bottom: 8px;
   }
 
   .input {
-    font-size: 12px;
+    min-height: 36px;
+    padding-bottom: 10px;
+
+    font-size: 16px;
+  }
+
+  .suffix {
+    padding-bottom: 10px;
+    font-size: 13px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .inputContent {
+    transition: none;
   }
 }

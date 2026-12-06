@@ -1,15 +1,34 @@
+.filterBox {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
 
+  width: 100%;
+  min-width: 0;
+  gap: clamp(8px, 1.5vw, 12px);
+
+  box-sizing: border-box;
+}
+
+/* Filter label */
 
 .filterBox label {
   font-size: 11px;
   letter-spacing: 1.5px;
   color: #6f625b;
+
+  overflow-wrap: anywhere;
 }
 
+/* Filter selection */
+
 .filterBox select {
-  min-width: 160px;
+  min-width: 0;
+  max-width: 100%;
   height: 40px;
+
   padding: 0 12px;
+  box-sizing: border-box;
 
   background-color: #fbf8f5;
   color: #3f332d;
@@ -23,20 +42,45 @@
   outline: none;
 }
 
+/* Focus */
+
 .filterBox select:focus {
   border-color: #9b8175;
 }
 
+/* Reset filters button */
 
-.filterBox {
-  display: flex;
-  align-items: flex-end;
-  gap: 12px;
-}
-.reset {
+.filterBox > button {
   min-width: 90px;
+  min-height: 40px;
+  flex-shrink: 0;
 }
 
-.reset button {
-  width: 100%;
+/* Mobile */
+
+@media (max-width: 650px) {
+  .filterBox {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: 12px;
+  }
+
+  .filterBox select {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  .filterBox > button {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
+/* Small mobile */
+
+@media (max-width: 400px) {
+  .filterBox {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

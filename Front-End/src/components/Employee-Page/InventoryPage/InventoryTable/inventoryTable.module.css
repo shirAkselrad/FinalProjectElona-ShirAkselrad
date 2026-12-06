@@ -1,14 +1,21 @@
-
 .tableWrapper {
   width: 100%;
   min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+
   overflow-x: auto;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
 }
 
 .table {
   width: 100%;
+  min-width: 1150px;
+
   border-collapse: collapse;
   table-layout: auto;
+
   border: 1px solid #e5d8d2;
   background-color: #fffdfb;
 }
@@ -26,32 +33,41 @@
 
 .table th {
   height: 46px;
+
   background-color: #f4e9e6;
+  border-bottom: 1px solid #d8bdb7;
+
   color: #4b1426;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.3px;
-  border-bottom: 1px solid #d8bdb7;
+
+  white-space: nowrap;
 }
 
 /* Table data */
 
 .table td {
   height: 52px;
+
   color: #59443f;
   font-size: 13px;
+
   border-bottom: 1px solid #eee3df;
-}
-
-/* Hover */
-
-.table tbody tr:hover td {
-  background-color: #f8f0ed;
-  transition: background-color 0.2s ease;
 }
 
 .table tbody tr:last-child td {
   border-bottom: none;
+}
+
+/* Row hover */
+
+.table tbody tr td {
+  transition: background-color 0.2s ease;
+}
+
+.table tbody tr:hover:not(:global(.unused)) {
+  background-color: #f8f0ed;
 }
 
 /* Text columns */
@@ -65,11 +81,53 @@
   text-align: left;
 }
 
+.table td:nth-child(2),
+.table td:nth-child(3),
+.table td:nth-child(4) {
+  overflow-wrap: anywhere;
+}
+
+/* Product ID and numeric columns */
+
+.table td:first-child,
+.table td:nth-child(n + 5) {
+  white-space: nowrap;
+}
+
 /* Actions column */
 
 .table th:last-child,
 .table td:last-child {
   width: 260px;
+  min-width: 260px;
+
   white-space: nowrap;
   text-align: center;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .table th,
+  .table td {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .table th {
+    height: 42px;
+  }
+
+  .table td {
+    height: 46px;
+  }
+
+  .table th,
+  .table td {
+    padding: 8px;
+  }
 }

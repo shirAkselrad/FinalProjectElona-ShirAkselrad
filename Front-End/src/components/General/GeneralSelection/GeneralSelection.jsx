@@ -1,6 +1,24 @@
+//GeneralSelection.jsx
+//responsible for displaying a selection field with its options.
+//supports string options, object options and validation errors.
+
 import styles from "./generalSelection.module.css";
 
-function GeneralSelection({ value, options, onChange, onBlur, error, disabled=false }) {
+//get the value and label of an option
+function getOptionDetails(option) {
+  if (typeof option === "string") return { value: option, label: option };
+
+  return { value: option.value, label: option.label };
+}
+
+function GeneralSelection({
+  value,
+  options,
+  onChange,
+  onBlur,
+  error,
+  disabled = false,
+}) {
   return (
     <div>
       <select
@@ -9,18 +27,20 @@ function GeneralSelection({ value, options, onChange, onBlur, error, disabled=fa
         onChange={onChange}
         onBlur={onBlur}
         disabled={disabled}
+        aria-invalid={Boolean(error)}
       >
         {options.length === 0 ? (
           <option value="">None</option>
         ) : (
-          options.map((option) => (
-            <option
-              key={typeof option === "string" ? option : option.value}
-              value={typeof option === "string" ? option : option.value}
-            >
-              {typeof option === "string" ? option : option.label}
-            </option>
-          ))
+          options.map((option) => {
+            const { value, label } = getOptionDetails(option);
+
+            return (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            );
+          })
         )}
       </select>
 

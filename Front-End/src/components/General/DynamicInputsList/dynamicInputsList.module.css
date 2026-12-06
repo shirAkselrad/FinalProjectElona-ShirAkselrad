@@ -1,16 +1,61 @@
+.container {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+  gap: 12px;
+
+  box-sizing: border-box;
+}
+
+/* List header */
 
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 15px;
+  flex-wrap: wrap;
+
+  width: 100%;
+  min-width: 0;
+  gap: clamp(8px, 1.5vw, 15px);
 }
+
+/* Label */
+
+.label {
+  min-width: 0;
+
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 2px;
+
+  color: #986e60;
+  overflow-wrap: anywhere;
+}
+
+/* Dynamic inputs */
+
+.inputs {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+  gap: 10px;
+}
+
+/* Add button */
 
 .addBtn {
   width: fit-content;
   min-width: 0;
   height: 30px;
+  flex-shrink: 0;
+
   padding: 0 12px;
+  box-sizing: border-box;
 
   background-color: transparent;
   color: #604638;
@@ -29,18 +74,44 @@
     border-color 0.2s ease;
 }
 
+/* Hover */
+
 .addBtn:hover:not(:disabled) {
   background-color: #f0e8e1;
   color: #604638;
   border-color: #bca493;
 }
-.addBtn:hover {
-  background-color: #eee5df;
+
+/* Disabled button */
+
+.addBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
-.label {
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 2px;
-  color: #986e60;
+/* Keyboard navigation */
+
+.addBtn:focus-visible {
+  outline: 1px solid #986e60;
+  outline-offset: 3px;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .addBtn {
+    height: 36px;
+  }
+
+  .label {
+    letter-spacing: 1.5px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .addBtn {
+    transition: none;
+  }
 }

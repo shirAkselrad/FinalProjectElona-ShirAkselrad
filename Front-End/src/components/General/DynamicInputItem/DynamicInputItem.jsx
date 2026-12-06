@@ -1,3 +1,6 @@
+//DynamicInputItem.jsx
+//responsible for displaying a dynamic input field with a remove button.
+
 import InputField from "../InputField/InputField";
 import RemoveInputBtn from "../RemoveInputBtn/RemoveInputBtn";
 import styles from "./dynamicInputItem.module.css";
@@ -22,4 +25,5 @@ function DynamicInputItem({
     </div>
   );
 }
+
 export default DynamicInputItem;

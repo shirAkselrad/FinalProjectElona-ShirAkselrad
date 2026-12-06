@@ -1,3 +1,7 @@
+//ImageUploadBtn.jsx
+//responsible for displaying a file upload button.
+//supports single or multiple file selection.
+
 import styles from "./imageUploadBtn.module.css";
 
 function ImageUploadBtn({ text = "ADD IMAGE", onChange, multiple = false }) {
@@ -6,11 +10,11 @@ function ImageUploadBtn({ text = "ADD IMAGE", onChange, multiple = false }) {
       {text}
 
       <input
+        className={styles.fileInput}
         type="file"
         accept=".jpg,.jpeg,.png,.webp,.mp4,.mov"
         multiple={multiple}
         onChange={onChange}
-        hidden
       />
     </label>
   );

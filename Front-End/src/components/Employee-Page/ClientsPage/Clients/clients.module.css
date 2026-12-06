@@ -1,4 +1,3 @@
-
 .clients {
   width: 100%;
   min-width: 0;
@@ -10,8 +9,9 @@
 .top {
   display: flex;
   align-items: center;
+
   min-height: 46px;
-  margin-bottom: 24px;
+  margin-bottom: clamp(16px, 2.5vw, 24px);
 }
 
 /* Tools */
@@ -19,9 +19,10 @@
 .tools {
   display: flex;
   align-items: center;
-  gap: 16px;
+
+  gap: clamp(10px, 1.8vw, 16px);
   min-width: 0;
-  margin-bottom: 20px;
+  margin-bottom: clamp(16px, 2vw, 20px);
 }
 
 .search {
@@ -29,7 +30,7 @@
   min-width: 0;
 }
 
-/* Add Client Button */
+/* Add client button */
 
 .addClient {
   height: 42px;
@@ -52,12 +53,14 @@
   background-color: #682b40;
 }
 
-/* Clients Toolbar */
+/* Clients toolbar */
 
 .clientsToolbar {
+  position: relative;
+
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: clamp(10px, 1.8vw, 16px);
 
   width: 100%;
   min-width: 0;
@@ -70,7 +73,7 @@
 .legendGroups {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: clamp(8px, 1.5vw, 14px);
 
   flex: 1;
   min-width: 0;
@@ -82,7 +85,7 @@
 
 .totalCount {
   color: #8b7876;
-  font-size: 12px;
+  font-size: clamp(10px, 1.3vw, 12px);
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -90,6 +93,7 @@
 .legendDivider {
   width: 1px;
   height: 26px;
+
   background-color: #dacbc6;
   flex-shrink: 0;
 }
@@ -97,14 +101,14 @@
 .roleLegendSection {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: clamp(8px, 1.5vw, 14px);
+
   flex-shrink: 0;
 }
 
 /* Filters */
 
 .filtersArea {
-  position: relative;
   display: flex;
   align-items: center;
 
@@ -114,8 +118,8 @@
 
 .filtersArea .filtersToggle {
   width: auto;
-  height: 36px;
-  padding: 0 16px;
+  min-height: 36px;
+  padding: 0 clamp(12px, 1.8vw, 16px);
 
   border: 1px solid #e4d5cf;
   border-radius: 5px;
@@ -123,9 +127,10 @@
 
   color: #4b1426;
   font-family: "Libre Baskerville", serif;
-  font-size: 12px;
+  font-size: clamp(11px, 1.3vw, 12px);
   font-weight: 400;
   letter-spacing: 0.5px;
+
   white-space: nowrap;
   cursor: pointer;
 
@@ -143,7 +148,7 @@
   color: #4b1426;
 }
 
-/* Filters Dropdown */
+/* Filters dropdown */
 
 .filtersDropdown {
   position: absolute;
@@ -152,16 +157,18 @@
   z-index: 20;
 
   width: 300px;
-  max-width: calc(100vw - 32px);
+  max-width: 100%;
   box-sizing: border-box;
 }
 
-/* No Results */
+/* No results */
 
 .noResults {
   width: 100%;
   box-sizing: border-box;
-  padding: 55px 20px;
+
+  padding: clamp(35px, 6vw, 55px)
+    clamp(12px, 3vw, 20px);
 
   text-align: center;
   background-color: #fffdfb;
@@ -172,19 +179,20 @@
   margin: 0 0 12px;
 
   color: #4b1426;
-  font-size: 16px;
+  font-size: clamp(14px, 2vw, 16px);
   font-weight: 600;
-  letter-spacing: 1.5px;
+  letter-spacing: clamp(1px, 0.2vw, 1.5px);
 }
 
 .noResults p {
   margin: 0;
 
   color: #a18b7d;
-  font-size: 13px;
+  font-size: clamp(12px, 1.5vw, 13px);
+  line-height: 1.6;
 }
 
-/* Status Legend */
+/* Status legend */
 
 .active {
   background-color: #f6eee9;
@@ -204,7 +212,7 @@
   background-color: #bcbcbc;
 }
 
-/* Role Legend */
+/* Role legend */
 
 .managers {
   background-color: #ede7f3;
@@ -233,52 +241,16 @@
   background-color: #d9b59c;
 }
 
-/* Tablet */
-
-@media (max-width: 900px) {
-  .top {
-    margin-bottom: 20px;
-  }
-
-  .tools {
-    gap: 12px;
-  }
-
-  .clientsToolbar {
-    gap: 12px;
-  }
-
-  .legendGroups {
-    gap: 10px;
-  }
-
-  .roleLegendSection {
-    gap: 10px;
-  }
-
-  .totalCount {
-    font-size: 11px;
-  }
-
-  .filtersArea .filtersToggle {
-    padding: 0 12px;
-    font-size: 11px;
-  }
-}
-
 /* Mobile */
 
-@media (max-width: 650px) {
+@media (max-width: 700px) {
   .top {
     min-height: 40px;
-    margin-bottom: 18px;
   }
 
   .tools {
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
-    margin-bottom: 18px;
   }
 
   .search {
@@ -289,34 +261,23 @@
   .addClient {
     width: 100%;
     height: 40px;
-    font-size: 11px;
   }
 
   .clientsToolbar {
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
-    margin-bottom: 16px;
   }
 
   .legendGroups {
     width: 100%;
     max-width: 100%;
     flex: none;
-    gap: 10px;
-    padding-bottom: 6px;
-  }
 
-  .totalCount {
-    font-size: 11px;
+    padding-bottom: 6px;
   }
 
   .legendDivider {
     height: 22px;
-  }
-
-  .roleLegendSection {
-    gap: 10px;
   }
 
   .filtersArea {
@@ -326,84 +287,14 @@
   }
 
   .filtersArea .filtersToggle {
-    height: 36px;
-    padding: 0 14px;
-    font-size: 11px;
-  }
-
-  .filtersDropdown {
-    width: 300px;
-    max-width: 100%;
-    right: 0;
-  }
-
-  .noResults {
-    padding: 40px 16px;
-  }
-
-  .noResults h3 {
-    font-size: 15px;
-  }
-
-  .noResults p {
-    font-size: 12px;
-    line-height: 1.6;
+    min-height: 40px;
   }
 }
 
-/* Small Mobile */
+/* Small mobile */
 
 @media (max-width: 400px) {
-  .top {
-    margin-bottom: 16px;
-  }
-
-  .tools {
-    gap: 10px;
-    margin-bottom: 16px;
-  }
-
-  .addClient {
-    height: 38px;
-    font-size: 10px;
-  }
-
-  .clientsToolbar {
-    gap: 10px;
-  }
-
-  .legendGroups {
-    gap: 8px;
-  }
-
-  .roleLegendSection {
-    gap: 8px;
-  }
-
-  .totalCount {
-    font-size: 10px;
-  }
-
-  .filtersArea .filtersToggle {
-    height: 34px;
-    font-size: 10px;
-  }
-
   .filtersDropdown {
-    width: 280px;
-    max-width: 100%;
-  }
-
-  .noResults {
-    padding: 35px 12px;
-  }
-
-  .noResults h3 {
-    font-size: 14px;
-    letter-spacing: 1px;
-  }
-
-  .noResults p {
-    font-size: 12px;
+    width: 100%;
   }
 }

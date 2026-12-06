@@ -1,5 +1,9 @@
-import { useState, useEffect } from "react";
+//GeneralRangeSlider.jsx
+//responsible for displaying a range slider with two handles.
+//displays the selected values and allowed range limits.
+
 import styles from "./generalRangeSlider.module.css";
+import useGeneralRangeSlider from "./useGeneralRangeSlider.js";
 
 function GeneralRangeSlider({
   min,
@@ -9,49 +13,18 @@ function GeneralRangeSlider({
   unit = "",
   onChange,
 }) {
-  const minLimit = Math.floor(Number(min));
-  const maxLimit = Math.ceil(Number(max));
-
-  const [range, setRange] = useState({
-    min: minValue === "" ? minLimit : Number(minValue),
-    max: maxValue === "" ? maxLimit : Number(maxValue),
-  });
-
-  useEffect(() => {
-    const selectedMin = minValue === "" ? minLimit : Number(minValue);
-    const selectedMax = maxValue === "" ? maxLimit : Number(maxValue);
-
-    setRange({
-      min: Math.max(minLimit, Math.min(selectedMin, selectedMax)),
-      max: Math.min(maxLimit, Math.max(selectedMax, selectedMin)),
+  const { range, minLimit, maxLimit, minPercent, maxPercent, updateRange } =
+    useGeneralRangeSlider({
+      min,
+      max,
+      minValue,
+      maxValue,
+      onChange,
     });
-  }, [minValue, maxValue, minLimit, maxLimit]);
-
-  const difference = maxLimit - minLimit || 1;
-  const minPercent = ((range.min - minLimit) / difference) * 100;
-  const maxPercent = ((range.max - minLimit) / difference) * 100;
-
-  const updateRange = (type, value) => {
-    const number = Number(value);
-
-    const updatedRange = {
-      ...range,
-      [type]:
-        type === "min"
-          ? Math.min(number, range.max)
-          : Math.max(number, range.min),
-    };
-
-    setRange(updatedRange);
-
-    onChange({
-      minValue: updatedRange.min === minLimit ? "" : String(updatedRange.min),
-      maxValue: updatedRange.max === maxLimit ? "" : String(updatedRange.max),
-    });
-  };
 
   return (
     <div className={styles.container}>
+      {/*selected range values*/}
       <div className={styles.values}>
         <span>
           {range.min} {unit}
@@ -61,6 +34,7 @@ function GeneralRangeSlider({
         </span>
       </div>
 
+      {/*range slider*/}
       <div className={styles.slider}>
         <div className={styles.track} />
 
@@ -95,6 +69,7 @@ function GeneralRangeSlider({
         />
       </div>
 
+      {/*range limits*/}
       <div className={styles.limits}>
         <span>
           {minLimit} {unit}

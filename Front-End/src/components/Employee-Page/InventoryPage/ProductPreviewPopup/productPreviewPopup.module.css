@@ -1,82 +1,152 @@
 .overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.55);
+  z-index: 1000;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+
+  padding: clamp(10px, 2.5vw, 24px);
+  box-sizing: border-box;
+
+  background-color: rgba(0, 0, 0, 0.55);
 }
+
+/* Popup */
 
 .popup {
   position: relative;
-  width: 95%;
+
+  width: 100%;
   max-width: 1600px;
+  min-width: 0;
+
   max-height: 95vh;
-  overflow-y: auto;
+  max-height: 95dvh;
+
+  padding: clamp(20px, 3vw, 35px);
+  box-sizing: border-box;
+
   background-color: #f6f0e9;
   border-radius: 10px;
-  padding: 35px;
-  box-sizing: border-box;
+
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
+
+/* Close button */
 
 .closeBtn {
   position: absolute;
-  top: 20px;
-  right: 25px;
+  top: clamp(12px, 2vw, 20px);
+  right: clamp(14px, 2vw, 25px);
   z-index: 10;
 }
 
+/* Popup title */
+
 .title {
+  margin: 0 0 clamp(20px, 3vw, 30px);
+  padding: 0 30px;
+
   text-align: center;
   font-family: "Playfair Display", serif;
-  font-size: 25px;
+  font-size: clamp(20px, 2.5vw, 25px);
   color: #382116;
-  margin: 0 0 30px;
-}
-.content {
-  display: grid;
-  grid-template-columns: 350px minmax(0, 1fr);
-  gap: 24px;
-  align-items: stretch;
 }
 
+/* Product preview content */
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 350px) minmax(0, 1fr);
+  align-items: stretch;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: clamp(16px, 2vw, 24px);
+}
+
+/* Preview sections */
 
 .cardSection,
 .detailsSection {
-  min-width: 0;
   display: flex;
   flex-direction: column;
+
+  min-width: 0;
   gap: 12px;
 }
 
-
-
 .cardSection h3,
 .detailsSection h3 {
+  margin: 0;
+
   font-family: "Libre Baskerville", serif;
   font-size: 13px;
   font-weight: 500;
   color: #76503a;
+
   letter-spacing: 1.5px;
   text-align: center;
-  margin: 0;
 }
 
-
+/* Section frame */
 
 .sectionFrame {
   flex: 1;
+
+  width: 100%;
   min-width: 0;
+  box-sizing: border-box;
+
+  padding: clamp(10px, 1.5vw, 18px);
+
   background-color: #fbf8f5;
   border: 1px solid #e3d1c4;
   border-radius: 6px;
-  padding: 18px;
 }
 
+/* Tablet */
 
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
   .content {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cardSection {
+    width: 100%;
+    max-width: 350px;
+    justify-self: center;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .popup {
+    padding: 45px 14px 20px;
+    max-height: calc(100dvh - 20px);
+  }
+
+  .title {
+    padding: 0;
+    margin-bottom: 24px;
+  }
+
+  .content {
+    gap: 24px;
+  }
+
+  .cardSection h3,
+  .detailsSection h3 {
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  .sectionFrame {
+    padding: 10px;
   }
 }

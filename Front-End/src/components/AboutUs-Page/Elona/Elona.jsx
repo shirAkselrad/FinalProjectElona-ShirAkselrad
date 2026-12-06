@@ -1,3 +1,6 @@
+//Elona.jsx
+//responsible for displaying Elona's photo and dedication.
+
 import styles from "./elona.module.css";
 import elonaPhoto from "../../../assets/Photo-Elona.png";
 

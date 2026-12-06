@@ -1,12 +1,11 @@
 //AddProductFrontImg.jsx
-//responsible for choosing the front image of a product.
+//responsible for displaying the front image selection step.
 
 import styles from "./addProductFrontImg.module.css";
 import ProductCard from "../../../../Shop-Page/ProductCard/ProductCard";
 import GeneralBtn from "../../../../General/GeneralBtn/GeneralBtn";
 import MessagePopup from "../../../../General/MessagePopup/MessagePopup.jsx";
-import { useRef, useState } from "react";
-import { getUniqueFiles } from "../imageValidation";
+import useAddProductFrontImg from "./useAddProductFrontImg.js";
 
 function AddProductFrontImg({
   product,
@@ -15,55 +14,19 @@ function AddProductFrontImg({
   onNext,
   onBack,
 }) {
-  const fileInputRef = useRef(null);
-  const [popup, setPopup] = useState(null);
-  const [checkingImages, setCheckingImages] = useState(false);
-
-  //find the front image
-  const frontImg = productImgs.find((image) => image.file_number === 1);
-
-  //open the file input
-  function handleImageClick() {
-    if (!checkingImages) fileInputRef.current.click();
-  }
-
-  //update the front image
-  function updateFrontImage(file) {
-    const newFrontImg = {
-      file_name: file.name,
-      file: file,
-      file_number: 1,
-    };
-
-    setProductImgs((prev) => [
-      newFrontImg,
-      ...prev.filter((image) => image.file_number !== 1),
-    ]);
-  }
-
-  //check and add the selected front image
-  async function handleFrontImageChange(e) {
-    const file = e.target.files[0];
-    e.target.value = "";
-    if (!file || checkingImages) return;
-    setCheckingImages(true);
-
-    try {
-      const otherImgs = productImgs.filter((image) => image.file_number !== 1);
-      const uniqueFiles = await getUniqueFiles([file], otherImgs);
-      if (uniqueFiles.length === 0)
-        return setPopup({ message: "Image already exists", type: "info" });
-
-      updateFrontImage(file);
-    } catch (error) {
-      setPopup({ message: "Couldn't check image", type: "error" });
-    } finally {
-      setCheckingImages(false);
-    }
-  }
+  const {
+    fileInputRef,
+    frontImg,
+    popup,
+    setPopup,
+    checkingImages,
+    handleImageClick,
+    handleFrontImageChange,
+  } = useAddProductFrontImg(productImgs, setProductImgs);
 
   return (
     <div className={styles.container}>
+      {/*display image validation messages*/}
       {popup && (
         <MessagePopup
           message={popup.message}
@@ -74,6 +37,7 @@ function AddProductFrontImg({
 
       <h2 className={styles.title}>Choose Front Image</h2>
 
+      {/*display the product with the selected front image*/}
       <div className={styles.productPreview}>
         <ProductCard
           product={product}
@@ -83,6 +47,7 @@ function AddProductFrontImg({
         />
       </div>
 
+      {/*front image file input*/}
       <input
         ref={fileInputRef}
         type="file"
@@ -92,6 +57,7 @@ function AddProductFrontImg({
         onChange={handleFrontImageChange}
       />
 
+      {/*navigation between the product steps*/}
       <div className={styles.buttons}>
         <GeneralBtn text="BACK" onClick={onBack} disabled={checkingImages} />
 

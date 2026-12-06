@@ -1,4 +1,8 @@
 .container {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
   border-bottom: 1px solid #eee5de;
 }
 
@@ -6,17 +10,17 @@
   border-bottom: none;
 }
 
-.employee .statusBtn {
-  cursor: default;
-}
-
 /* Category row */
+
 .row {
   display: grid;
-  grid-template-columns: 2fr 1fr 180px;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) 180px;
   align-items: center;
   gap: 12px;
+
   padding: 14px 16px;
+  box-sizing: border-box;
+
   transition: background-color 0.2s ease;
 }
 
@@ -25,15 +29,23 @@
 }
 
 /* Category name */
+
 .category {
   display: flex;
   align-items: center;
   gap: 12px;
+
   min-width: 0;
+
   color: #4b1426;
-  font-size: 15px;
+  font-size: clamp(13px, 1.5vw, 15px);
   font-weight: 500;
   cursor: pointer;
+}
+
+.category span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .category svg {
@@ -43,33 +55,47 @@
 }
 
 /* Types count */
+
 .typesCount {
   color: #76503a;
-  font-size: 14px;
+  font-size: clamp(12px, 1.4vw, 14px);
+  white-space: nowrap;
 }
 
 /* Actions */
-.actions {
+
+.actions,
+.managerActions {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
   gap: 10px;
+
+  min-width: 0;
+}
+
+.actions {
+  justify-content: flex-start;
 }
 
 /* Add type button */
-.actionBtn {
-  width: 32px;
-  min-width: 32px;
-  height: 32px;
-  padding: 0;
 
+.actionBtn {
   display: flex;
   align-items: center;
   justify-content: center;
 
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+
+  padding: 0;
+  flex-shrink: 0;
+  box-sizing: border-box;
+
   background-color: transparent;
   border: 1px solid #e5d8cd;
   border-radius: 5px;
+
   color: #4b1426;
   cursor: pointer;
 
@@ -91,22 +117,29 @@
 }
 
 /* Status button */
+
 .statusBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
   width: 105px;
   min-width: 105px;
   height: 30px;
+
   padding: 0 10px;
+  box-sizing: border-box;
+  flex-shrink: 0;
 
   border-radius: 15px;
+
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.4px;
   text-align: center;
+  white-space: nowrap;
+
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
 
   transition:
     background-color 0.2s ease,
@@ -115,42 +148,71 @@
 }
 
 /* Active */
+
 .statusBtn.active {
   background-color: #edf3eb !important;
   color: #517453 !important;
   border: 1px solid #cbdcc9 !important;
 }
 
-.statusBtn.active:not(:disabled):hover {
+button.statusBtn.active:not(:disabled):hover {
   background-color: #dcebd9 !important;
   color: #517453 !important;
   border-color: #b8d1b5 !important;
 }
 
-/* Not Active */
+/* Not active */
+
 .statusBtn.inactive {
   background-color: #f7ebea !important;
   color: #a05b59 !important;
   border: 1px solid #e7cfcc !important;
 }
 
-.statusBtn.inactive:not(:disabled):hover {
+button.statusBtn.inactive:not(:disabled):hover {
   background-color: #f0dcda !important;
   color: #a05b59 !important;
   border-color: #dcbab6 !important;
 }
 
 /* Employee view */
-.row.employee {
-  grid-template-columns: 2fr 1fr 180px;
+
+.employee .statusBtn {
+  cursor: default;
 }
 
 .statusBtn:disabled {
   opacity: 1 !important;
   cursor: default;
 }
-.managerActions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .row {
+    padding: 12px 16px;
+  }
+
+  .category {
+    gap: 8px;
+  }
+
+  .category svg {
+    font-size: 16px;
+  }
+
+  .actions,
+  .managerActions {
+    gap: 8px;
+  }
+
+  .actionBtn {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+  }
+
+  .statusBtn {
+    height: 34px;
+  }
 }

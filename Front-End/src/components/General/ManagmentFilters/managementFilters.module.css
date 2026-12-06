@@ -1,45 +1,86 @@
-
 .filtersPanel {
   width: 300px;
+  min-width: 0;
   max-width: 100%;
-  padding: 18px;
+
+  padding: clamp(12px, 2vw, 18px);
   box-sizing: border-box;
 
   background-color: #fffaf7;
   border: 1px solid #e8d9d3;
   border-radius: 6px;
+
   box-shadow: 0 8px 25px rgba(75, 20, 38, 0.07);
 }
 
+/* Filters header */
+
 .filtersHeader {
-  margin-bottom: 16px;
-  padding-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 8px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+
   border-bottom: 1px solid #eaded9;
 
   color: #4b1426;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 1px;
+  letter-spacing: 0.8px;
 }
+
+.filtersHeader > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Reset button */
+
+.filtersHeader > button {
+  flex-shrink: 0;
+
+  padding: 7px 9px;
+
+  font-size: 9px;
+  letter-spacing: 0.2px;
+}
+
+/* Filters content */
 
 .filtersContent {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+
+  width: 100%;
+  min-width: 0;
+  gap: clamp(12px, 2vw, 16px);
 }
+
+/* Filter group */
 
 .filterGroup {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+
   min-width: 0;
+  gap: 7px;
 }
+
+/* Filter title */
 
 .filterTitle {
   color: #805665;
+
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.7px;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
 }
 
 .filterGroup > div {
@@ -47,44 +88,29 @@
   min-width: 0;
 }
 
+/* Nested filter */
+
 .nestedFilter {
-  margin-left: 10px;
-  padding-left: 12px;
+  margin-left: clamp(6px, 1vw, 10px);
+  padding-left: clamp(8px, 1.2vw, 12px);
+
   border-left: 2px solid #dec5cc;
   box-sizing: border-box;
 }
+
+/* Mobile */
 
 @media (max-width: 650px) {
   .filtersPanel {
     width: 100%;
   }
-}
 
-.filtersHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: nowrap;
-  gap: 8px;
+  .filtersHeader {
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+  }
 
-  margin-bottom: 18px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #eaded9;
-
-  color: #4b1426;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.8px;
-  white-space: nowrap;
-}
-
-.filtersHeader > span {
-  flex-shrink: 0;
-}
-
-.filtersHeader > button {
-  flex-shrink: 0;
-  padding: 7px 9px;
-  font-size: 9px;
-  letter-spacing: 0.2px;
+  .filtersHeader > button {
+    min-height: 36px;
+  }
 }

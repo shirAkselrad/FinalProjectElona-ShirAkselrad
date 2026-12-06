@@ -1,5 +1,10 @@
+//MessagePopup.jsx
+//responsible for displaying success and notice messages.
+//supports manual and automatic closing.
+
 import styles from "./messagePopup.module.css";
-import { useEffect } from "react";
+import useMessagePopup from "./useMessagePopup.js";
+
 function MessagePopup({
   message,
   type = "success",
@@ -7,32 +12,36 @@ function MessagePopup({
   autoClose = false,
   buttonText = "OK",
 }) {
-  useEffect(() => {
-    if (!autoClose) return;
+  useMessagePopup(autoClose, onClose);
 
-    const timer = setTimeout(() => {
-      onClose();
-    }, 800);
-    return () => clearTimeout(timer);
-  }, [autoClose, onClose]);
   return (
     <div className={autoClose ? styles.toastOverlay : styles.overlay}>
       <div className={`${styles.popup} ${styles[type]}`}>
-        <div className={styles.icon}>
+        {/*message icon*/}
+        <div className={styles.icon} aria-hidden="true">
           {type === "success" ? (
             <span className={styles.check}>✓</span>
           ) : (
-            <span className={styles.exclamation}></span>
+            <span className={styles.exclamation} />
           )}
         </div>
+
+        {/*message title*/}
         <h2 className={styles.title}>
           {type === "success" ? "SUCCESS" : "NOTICE"}
         </h2>
 
-        <p className={styles.message}>{message}</p>
+        {/*message content*/}
+        <p
+          className={styles.message}
+          role={type === "success" ? "status" : "alert"}
+        >
+          {message}
+        </p>
 
+        {/*manual closing button*/}
         {!autoClose && (
-          <button className={styles.button} onClick={onClose}>
+          <button type="button" className={styles.button} onClick={onClose}>
             {buttonText}
           </button>
         )}

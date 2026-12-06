@@ -1,20 +1,34 @@
 .filter {
   display: flex;
   flex-direction: column;
+
+  min-width: 0;
+  max-width: 100%;
   gap: 7px;
 }
 
+/* Filter label */
+
 .filter label {
   font-size: 10px;
+  font-weight: 400;
   letter-spacing: 1.6px;
+  line-height: 1.5;
+
   color: #8d776c;
+  overflow-wrap: anywhere;
 }
+
+/* Filter selection */
 
 .filter select {
   width: 175px;
+  min-width: 0;
+  max-width: 100%;
   height: 42px;
 
   padding: 0 12px;
+  box-sizing: border-box;
 
   background-color: #fff;
   color: #4a3b34;
@@ -27,14 +41,45 @@
   outline: none;
   cursor: pointer;
 
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
+
+/* Hover */
 
 .filter select:hover {
   border-color: #bda89d;
 }
 
+/* Focus */
+
 .filter select:focus {
   border-color: #9d7d6f;
   box-shadow: 0 0 0 2px rgba(157, 125, 111, 0.08);
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .filter {
+    width: 100%;
+  }
+
+  .filter label {
+    letter-spacing: 1.2px;
+  }
+
+  .filter select {
+    width: 100%;
+    font-size: 16px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .filter select {
+    transition: none;
+  }
 }

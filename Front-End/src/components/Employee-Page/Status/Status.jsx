@@ -1,7 +1,11 @@
-import { useState } from "react";
+//Status.jsx
+//responsible for displaying the current order status.
+//displays the available options for changing the status.
+
 import { FiChevronDown } from "react-icons/fi";
 import MessagePopup from "../../General/MessagePopup/MessagePopup";
 import styles from "./status.module.css";
+import useStatus from "./useStatus.js";
 
 function Status({
   status,
@@ -12,95 +16,44 @@ function Status({
   isManager = false,
   hasPendingRefund = false,
 }) {
-  const isOpen = openStatusOrderId === order_id;
-
-  const [isUpdating, setIsUpdating] = useState(false);
-  const [popup, setPopup] = useState({
-    show: false,
-    message: "",
-    type: "",
+  const {
+    isOpen,
+    isUpdating,
+    popup,
+    availableOptions,
+    changeStatus,
+    toggleOptions,
+    closePopup,
+  } = useStatus({
+    status,
+    order_id,
+    onStatusChange,
+    openStatusOrderId,
+    setOpenStatusOrderId,
+    isManager,
+    hasPendingRefund,
   });
-
-  const statusOptions = {
-    PROCESSING: [],
-    PAID: ["SHIPPED", "CANCELED"],
-    SHIPPED: ["COMPLETED"],
-    COMPLETED: [],
-    CANCELED: [],
-  };
-
-  const availableOptions = (statusOptions[status] || []).filter(
-    (option) => !(option === "SHIPPED" && hasPendingRefund),
-  );
-
-  //check if the order can be shipped
-  const isShippingDisabled = (option) => {
-    return option === "SHIPPED" && hasPendingRefund;
-  };
-
-  //update the order status in the BE
-  async function changeStatus(newStatus) {
-    if (isShippingDisabled(newStatus) || isUpdating) return;
-
-    setOpenStatusOrderId(null);
-    setIsUpdating(true);
-
-    try {
-      const url = isManager
-        ? `/api/manager/orders/${order_id}/status`
-        : `/api/employee/orders/${order_id}/status`;
-
-      const response = await fetch(url, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status: newStatus }),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok)
-        throw new Error(data.message || "Couldn't update order status.");
-
-      onStatusChange(order_id, newStatus);
-    } catch (error) {
-      console.error("Couldn't update order status:", error);
-
-      setPopup({
-        show: true,
-        message: error.message,
-        type: "error",
-      });
-    } finally {
-      setIsUpdating(false);
-    }
-  }
 
   return (
     <div className={styles.statusContainer}>
+      {/*current order status*/}
       <button
         className={`${styles.status} ${styles[status?.toLowerCase()] || ""}`}
         disabled={isUpdating}
-        onClick={() => {
-          if (availableOptions.length > 0)
-            setOpenStatusOrderId(isOpen ? null : order_id);
-        }}
+        onClick={toggleOptions}
       >
         {status}
         {availableOptions.length > 0 && <FiChevronDown />}
       </button>
 
+      {/*available status options*/}
       {isOpen && availableOptions.length > 0 && (
         <div className={styles.options}>
           {availableOptions.map((option) => (
             <button
               key={option}
               className={styles[`${option.toLowerCase()}Option`]}
-              disabled={isUpdating || isShippingDisabled(option)}
-              title={
-                isShippingDisabled(option)
-                  ? "Cannot ship an order with a pending refund."
-                  : ""
-              }
+              disabled={isUpdating}
               onClick={() => changeStatus(option)}
             >
               {option}
@@ -109,17 +62,12 @@ function Status({
         </div>
       )}
 
+      {/*display error messages*/}
       {popup.show && (
         <MessagePopup
           message={popup.message}
           type={popup.type}
-          onClose={() =>
-            setPopup({
-              show: false,
-              message: "",
-              type: "",
-            })
-          }
+          onClose={closePopup}
         />
       )}
     </div>

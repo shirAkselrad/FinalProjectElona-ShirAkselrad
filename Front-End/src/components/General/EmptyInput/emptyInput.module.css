@@ -1,41 +1,81 @@
 .inputWrapper {
-  width: 100%;
   display: flex;
   flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
 }
+
+/* Input field */
 
 .input {
   width: 100%;
+  min-width: 0;
   height: 34px;
+
   padding: 0 10px;
   box-sizing: border-box;
 
   border: 1px solid #9d918b;
-  background: #fbf8f5;
+  background-color: #fbf8f5;
 
   color: #3f332d;
+  font-family: inherit;
   font-size: 13px;
 
   outline: none;
+
+  transition: border-color 0.2s ease;
 }
+
+/* Focus */
 
 .input:focus {
   border-color: #9a7466;
 }
 
-.inputError {
+/* Invalid input */
+
+.inputError,
+.inputError:focus {
   border: 2px solid #c62828;
 }
+
+/* Validation error area */
 
 .errorArea {
   min-height: 16px;
   margin-top: 4px;
 }
 
+/* Validation error text */
+
 .errorText {
   display: block;
+
   color: #c62828;
   font-size: 11px;
   font-weight: 500;
   line-height: 1.3;
+
+  overflow-wrap: anywhere;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .input {
+    height: 40px;
+    font-size: 16px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .input {
+    transition: none;
+  }
 }

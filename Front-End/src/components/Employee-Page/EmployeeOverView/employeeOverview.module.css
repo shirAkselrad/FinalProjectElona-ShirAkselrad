@@ -1,7 +1,7 @@
 .employeeOverview {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: clamp(16px, 3vw, 28px);
 
   width: 100%;
   min-width: 0;

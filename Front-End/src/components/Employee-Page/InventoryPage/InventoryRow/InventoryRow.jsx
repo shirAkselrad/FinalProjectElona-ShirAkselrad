@@ -1,80 +1,20 @@
-import styles from "./inventoryRow.module.css";
+//InventoryRow.jsx
+//responsible for displaying the product details in the inventory table.
+//displays the stock condition and available product actions.
 
+import styles from "./inventoryRow.module.css";
 import EditBtn from "../../../General/EditBtn/EditBtn.jsx";
 import BrightGeneralBtn from "../../../General/BrightGeneralBtn/BrightGeneralBtn.jsx";
 import MessagePopup from "../../../General/MessagePopup/MessagePopup.jsx";
-import { useState } from "react";
+import useInventoryRow from "./useInventoryRow.js";
 
 function InventoryRow({ inv, onEdit, onRemove, onImages, isManager = false }) {
-  const [displayMesssagePopup, setDisplayMessagePopup] = useState({
-    show: false,
-    message: "",
-    type: "",
-  });
+  const { displayMessagePopup, changeStatus, closePopup, stockCondition } =
+    useInventoryRow(inv, isManager, onRemove);
 
-  //The function send the new status to backend
-  async function updateProductStatus(invData) {
-    try {
-      const url = isManager
-        ? "/api/manager/changeProductStatus"
-        : "/api/employee/changeProductStatus";
-      const response = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(invData),
-      });
-      if (!response.ok)
-        throw new Error(`HTTP error! status: ${response.status}`);
-
-      const data = await response.json();
-      return data;
-    } catch (error) {
-      console.error("error updating inv's status: ", error);
-    }
-  }
-
-  //chaning product status 
-  async function changeStatus() {
-    const newStatus = inv.status === "Active" ? "Not Active" : "Active";
-    const invData = {
-      product_id: inv.product_id,
-      status: newStatus,
-    };
-    console.log("sending: ", invData);
-    const data = await updateProductStatus(invData);
-    console.log("response: ", data);
-    if (data?.success) {
-      onRemove({
-        ...inv,
-        status: newStatus,
-      });
-    } else {
-      setDisplayMessagePopup({
-        show: true,
-        message: data?.message,
-        type: "error",
-      });
-    }
-  }
-
-  const isOutOfStock =
-    Number(inv.restock_required) === 1 && Number(inv.quantity) === 0;
-  const isLowStock =
-    Number(inv.restock_required) === 1 &&
-    Number(inv.quantity) > 0 &&
-    Number(inv.quantity) <= Number(inv.min_stock);
   return (
-    <tr
-      className={`${styles.row} ${
-        inv.status === "Not Active"
-          ? styles.removed
-          : isOutOfStock
-            ? styles.outOfStock
-            : isLowStock
-              ? styles.lowStock
-              : ""
-      }`}
-    >
+    <tr className={`${styles.row} ${styles[stockCondition] || ""}`}>
+      {/*product details*/}
       <td>{inv.product_id}</td>
       <td>{inv.name}</td>
       <td>{inv.category}</td>
@@ -85,6 +25,8 @@ function InventoryRow({ inv, onEdit, onRemove, onImages, isManager = false }) {
       <td>{inv.quantity}</td>
       <td>{inv.min_stock ?? "-"}</td>
       <td>{inv.restock_required ? "Yes" : "No"}</td>
+
+      {/*product actions*/}
       <td>
         <div className={styles.actions}>
           <EditBtn onClick={onEdit} />
@@ -96,17 +38,12 @@ function InventoryRow({ inv, onEdit, onRemove, onImages, isManager = false }) {
             onClick={changeStatus}
           />
 
-          {displayMesssagePopup.show && (
+          {/*display error messages*/}
+          {displayMessagePopup.show && (
             <MessagePopup
-              message={displayMesssagePopup.message}
-              type={displayMesssagePopup.type}
-              onClose={() =>
-                setDisplayMessagePopup({
-                  show: false,
-                  message: "",
-                  type: "",
-                })
-              }
+              message={displayMessagePopup.message}
+              type={displayMessagePopup.type}
+              onClose={closePopup}
             />
           )}
         </div>

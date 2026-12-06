@@ -1,34 +1,50 @@
-//checking if all form inputs are valid
-export const validationCategoryType = (type, exitingTypes = []) => {
-  const errors = {};
-  //checking type name validation
-  if (!type.name.trim()) errors.name = "Type name is required";
-  else if (type.name.trim().length > 50)
-    errors.name = "Type name cannot exceed 50 characters";
-  else if (
-    exitingTypes.some(
-      (exitingType) =>
-        exitingType.name.trim().toLowerCase() ===
-        type.name.trim().toLowerCase(),
-    )
-  )
-    errors.name = "Type already exists in this category";
+//categoryTypeValidation.js
+//responsible for validating the category type details.
 
-  //checking min sales validation
-  if (type.min_sales === "") errors.min_sales = "Minimum sales is required";
-  else if (
-    !Number.isInteger(Number(type.min_sales)) ||
-    Number(type.min_sales) <= 0
-  )
-    errors.min_sales = "Enter a positive whole number";
+//check if the category type already exists
+function checkExistingType(name, existingTypes) {
+  return existingTypes.some(
+    (type) => type.name.trim().toLowerCase() === name.trim().toLowerCase(),
+  );
+}
 
-  //checking slaes check days validation
-  if (type.sales_check_days === "")
-    errors.sales_check_days = "Sales check days is required";
-  else if (
-    !Number.isInteger(Number(type.sales_check_days)) ||
-    Number(type.sales_check_days) <= 0
-  )
-    errors.sales_check_days = "Enter a positive whole number";
-  return errors;
+//validate the category type name
+function validateTypeName(name, existingTypes) {
+  if (!name.trim()) return "Type name is required";
+
+  if (name.trim().length > 50) return "Type name cannot exceed 50 characters";
+
+  if (checkExistingType(name, existingTypes))
+    return "Type already exists in this category";
+
+  return "";
+}
+
+//validate positive whole numbers
+function validatePositiveNumber(value, requiredMessage) {
+  if (value === "") return requiredMessage;
+
+  if (!Number.isInteger(Number(value)) || Number(value) <= 0)
+    return "Enter a positive whole number";
+
+  return "";
+}
+
+//validate all category type fields
+export const validationCategoryType = (type, existingTypes = []) => {
+  const errors = {
+    name: validateTypeName(type.name, existingTypes),
+    min_sales: validatePositiveNumber(
+      type.min_sales,
+      "Minimum sales is required",
+    ),
+    sales_check_days: validatePositiveNumber(
+      type.sales_check_days,
+      "Sales check days is required",
+    ),
+  };
+
+  return Object.fromEntries(
+    Object.entries(errors).filter(([, error]) => error !== ""),
+  );
 };

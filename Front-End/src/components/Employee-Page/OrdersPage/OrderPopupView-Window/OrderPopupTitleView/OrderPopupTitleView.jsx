@@ -1,11 +1,8 @@
+//OrderPopupTitleView.jsx
+//responsible for displaying the order title, customer name and order date.
+
 import styles from "./orderPopupTitleView.module.css";
-/**
- *
- * @param {orderNumber} orderNumber
- * @param {customerName} customerName
- * @param {date} date the ordering date
- * @returns OrderPopupTitleView
- */
+
 function OrderPopupTitleView({ orderId, customerName, date }) {
   return (
     <div className={styles.orderPopupTitle}>
@@ -15,6 +12,7 @@ function OrderPopupTitleView({ orderId, customerName, date }) {
         {customerName} · {date}
       </p>
 
+      {/*title decoration*/}
       <div className={styles.decoration}>
         <span className={styles.line}></span>
         <span className={styles.diamond}></span>

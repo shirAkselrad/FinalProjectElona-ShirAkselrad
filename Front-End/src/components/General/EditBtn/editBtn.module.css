@@ -1,9 +1,14 @@
 .edit {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  padding: 0;
+  min-width: 28px;
+  min-height: 28px;
+  flex-shrink: 0;
+
+  padding: 4px;
+  box-sizing: border-box;
 
   border: none;
   background: none;
@@ -12,8 +17,42 @@
   font-size: 16px;
 
   cursor: pointer;
+  transition: color 0.2s ease;
 }
+
+/* Edit icon */
+
+.edit svg {
+  flex-shrink: 0;
+}
+
+/* Hover */
 
 .edit:hover {
   color: #8f705a;
+}
+
+/* Keyboard navigation */
+
+.edit:focus-visible {
+  outline: 1px solid #8f705a;
+  outline-offset: 2px;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .edit {
+    min-width: 36px;
+    min-height: 36px;
+    font-size: 17px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .edit {
+    transition: none;
+  }
 }

@@ -1,17 +1,27 @@
 .menuLine {
-  width: 100%;
-  height: 60px;
-
   display: flex;
   align-items: center;
 
-  gap: 16px;
-  padding: 0 28px;
+  width: 100%;
+  min-width: 0;
+  min-height: 60px;
+
+  gap: clamp(10px, 1.5vw, 16px);
+  padding: 12px clamp(16px, 2vw, 28px);
+
+  box-sizing: border-box;
+
+  border: none;
+  border-left: 3px solid transparent;
+  background-color: transparent;
 
   color: #76503a;
+  font-family: inherit;
   font-size: 15px;
+  font-weight: 400;
+  text-align: left;
+  line-height: 1.5;
 
-  border-left: 3px solid transparent;
   cursor: pointer;
 
   transition:
@@ -20,29 +30,98 @@
     border-color 0.25s ease;
 }
 
-.menuLine:hover {
-  background-color: #f0e7e1;
-  color: #4b1426;
-}
+/* Menu icon */
 
 .icon {
   display: flex;
   align-items: center;
   justify-content: center;
+
   font-size: 17px;
+  flex-shrink: 0;
 }
 
-.text {
-  font-size: 14px;
+/* Menu text */
+
+.menuLine > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
+
+/* Hover */
+
+.menuLine:hover {
+  background-color: #f0e7e1;
+  color: #4b1426;
+}
+
+/* Active menu item */
 
 .active {
   background-color: #f2e9e6;
   color: #4b1426;
   font-weight: 600;
+
   border-left-color: #4b1426;
 }
 
 .active:hover {
   background-color: #eadbd6;
+}
+
+/* Keyboard navigation */
+
+.menuLine:focus-visible {
+  outline: 2px solid #ad7949;
+  outline-offset: -3px;
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 900px) {
+  .menuLine {
+    width: auto;
+    min-height: 50px;
+    flex-shrink: 0;
+
+    justify-content: center;
+
+    gap: 10px;
+    padding: 10px 18px;
+
+    border-left: none;
+    border-bottom: 3px solid transparent;
+
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .active {
+    border-bottom-color: #4b1426;
+  }
+}
+
+/* Small mobile */
+
+@media (max-width: 480px) {
+  .menuLine {
+    min-height: 46px;
+
+    gap: 8px;
+    padding: 10px 14px;
+
+    font-size: 12px;
+  }
+
+  .icon {
+    font-size: 16px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .menuLine {
+    transition: none;
+  }
 }

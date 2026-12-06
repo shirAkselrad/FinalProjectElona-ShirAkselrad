@@ -1,7 +1,9 @@
-
 .selection {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   height: 34px;
+
   padding: 0 12px;
   box-sizing: border-box;
 
@@ -21,18 +23,64 @@
     box-shadow 0.2s ease;
 }
 
-.selection:hover {
+/* Hover */
+
+.selection:hover:not(:disabled) {
   border-color: #b99b88;
 }
+
+/* Focus */
 
 .selection:focus {
   border-color: #8b5e4b;
   box-shadow: 0 0 0 2px rgba(139, 94, 75, 0.1);
 }
 
+/* Disabled selection */
+
+.selection:disabled {
+  background-color: #f3ede8;
+  color: #9a8b82;
+
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Invalid selection */
+
+.selection[aria-invalid="true"],
+.selection[aria-invalid="true"]:focus,
+.selection[aria-invalid="true"]:hover {
+  border-color: #c0392b;
+}
+
+/* Validation error */
+
 .error {
   display: block;
   margin-top: 4px;
+
   font-size: 12px;
+  line-height: 1.5;
   color: #c0392b;
+
+  overflow-wrap: anywhere;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .selection {
+    height: 40px;
+    padding: 0 10px;
+    font-size: 16px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .selection {
+    transition: none;
+  }
 }

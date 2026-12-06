@@ -1,37 +1,56 @@
-
 .orders {
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
 }
 
+/* Header */
+
 .top {
   display: flex;
   align-items: center;
+
   min-height: 46px;
-  margin-bottom: 24px;
+  margin-bottom: clamp(16px, 2.5vw, 24px);
 }
 
 /* Search */
+
 .search {
-  margin-bottom: 20px;
+  width: 100%;
+  min-width: 0;
+
+  margin-bottom: clamp(16px, 2vw, 20px);
 }
 
-/* Orders Toolbar */
+/* Orders toolbar */
+
 .ordersToolbar {
+  position: relative;
+
   display: flex;
   align-items: center;
-  gap: 16px;
+  flex-wrap: wrap;
+
+  width: 100%;
   min-width: 0;
   min-height: 40px;
+
+  gap: clamp(10px, 2vw, 16px);
 }
 
 /* Legend */
+
 .legendGroups {
   display: flex;
   align-items: center;
-  gap: 14px;
+
   min-width: 0;
+  max-width: 100%;
+  flex: 1;
+
+  gap: clamp(8px, 1.5vw, 14px);
+
   overflow-x: auto;
   scrollbar-width: thin;
 }
@@ -39,6 +58,7 @@
 .totalCount {
   color: #8b7876;
   font-size: 12px;
+
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -46,15 +66,18 @@
 .legendDivider {
   width: 1px;
   height: 26px;
+
   background-color: #dacbc6;
   flex-shrink: 0;
 }
 
 /* Filters */
+
 .filtersArea {
-  position: relative;
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+
   flex-shrink: 0;
   margin-left: auto;
 }
@@ -62,7 +85,9 @@
 .filtersArea .filtersToggle {
   width: auto;
   height: 36px;
-  padding: 0 16px;
+
+  padding: 0 clamp(12px, 2vw, 16px);
+  box-sizing: border-box;
 
   border: 1px solid #e4d5cf;
   border-radius: 5px;
@@ -73,6 +98,7 @@
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.5px;
+
   white-space: nowrap;
   cursor: pointer;
 
@@ -90,7 +116,8 @@
   color: #4b1426;
 }
 
-/* Filters Dropdown */
+/* Filters dropdown */
+
 .filtersDropdown {
   position: absolute;
   top: calc(100% + 8px);
@@ -98,15 +125,22 @@
   z-index: 20;
 
   width: 300px;
-  max-width: calc(100vw - 32px);
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
-/* Orders Table */
+/* Orders table */
+
 .tableContainer {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
   margin-top: 16px;
 }
 
-/* Order Legend Status Colors */
+/* Order legend status colors */
+
 .processing {
   color: #b77a19;
   background-color: #fff8ed;
@@ -132,11 +166,14 @@
   background-color: #fff2f1;
 }
 
-/* No Matching Orders */
+/* No matching orders */
+
 .noResults {
   width: 100%;
   box-sizing: border-box;
-  padding: 55px 20px;
+
+  padding: clamp(35px, 6vw, 55px)
+    clamp(12px, 3vw, 20px);
 
   text-align: center;
   background-color: #fffdfb;
@@ -145,29 +182,57 @@
 
 .noResults h3 {
   margin: 0 0 12px;
+
   color: #4b1426;
-  font-size: 16px;
+  font-size: clamp(14px, 2vw, 16px);
   font-weight: 600;
   letter-spacing: 1.5px;
 }
 
 .noResults p {
   margin: 0;
+
   color: #a18b7d;
-  font-size: 13px;
+  font-size: clamp(12px, 1.5vw, 13px);
+  line-height: 1.6;
 }
 
-/* Responsive */
+/* Mobile */
+
 @media (max-width: 650px) {
   .ordersToolbar {
-    gap: 10px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
   }
 
   .legendGroups {
-    flex: 1;
+    width: 100%;
+    flex: none;
+  }
+
+  .filtersArea {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .filtersArea .filtersToggle {
+    height: 42px;
+  }
+}
+
+/* Small mobile */
+
+@media (max-width: 400px) {
+  .filtersArea .filtersToggle {
+    width: 100%;
   }
 
   .filtersDropdown {
-    max-width: calc(100vw - 32px);
+    width: 100%;
+  }
+
+  .noResults h3 {
+    letter-spacing: 1px;
   }
 }

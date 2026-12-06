@@ -1,11 +1,11 @@
-
 .colorsList {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 10px;
+  gap: clamp(8px, 1vw, 10px);
 
   width: 100%;
-  padding: 12px;
+  min-width: 0;
+  padding: clamp(8px, 1.5vw, 12px);
 
   border: 1px solid #d8d0ca;
   border-radius: 6px;
@@ -14,22 +14,40 @@
   box-sizing: border-box;
 }
 
+/* Invalid colors selection */
+
 .colorsListError {
   border-color: #b04a4a;
 }
 
+/* Validation error */
+
 .error {
   display: block;
+
   margin-top: 4px;
   margin-left: 2px;
 
   font-family: Georgia, serif;
   font-size: 11px;
+  line-height: 1.5;
+
   color: #b04a4a;
+  overflow-wrap: anywhere;
 }
+
+/* Mobile */
 
 @media (max-width: 600px) {
   .colorsList {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Small mobile */
+
+@media (max-width: 360px) {
+  .colorsList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

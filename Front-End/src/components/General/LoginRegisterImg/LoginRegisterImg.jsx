@@ -1,3 +1,6 @@
+//LoginRegisterImg.jsx
+//responsible for displaying the image on the authentication pages.
+
 import styles from "./loginRegisterImg.module.css";
 import loginImg from "../../../assets/LoginSignInPicture.png";
 

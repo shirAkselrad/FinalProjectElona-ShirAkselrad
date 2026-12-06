@@ -1,21 +1,21 @@
+//ClientsTable.jsx
+//responsible for displaying the clients and users table.
+//also handles opening and closing the edit client popup.
+
 import styles from "./clientsTable.module.css";
 import ClientRow from "../ClientRow/ClientRow.jsx";
-import EditClientPopup from "../../ClientsPage/EditClientPopup/EditClientPopup.jsx";
+import EditClientPopup from "../EditClientPopup/EditClientPopup.jsx";
 import { useState } from "react";
 
-/**
- *
- * @param {clients} param0
- * @returns ClientsTable
- */
 function ClientsTable({ clients, onSave, isManager = false }) {
-  //state variable which is the selectedClient to have changes in, by default null
+  //the selected client for editing
   const [selectedClient, setSelectedClient] = useState(null);
 
   return (
     <>
       <div className={styles.tableWrapper}>
         <table className={styles.table}>
+          {/*table headings*/}
           <thead>
             <tr>
               <th>First Name</th>
@@ -32,7 +32,7 @@ function ClientsTable({ clients, onSave, isManager = false }) {
             </tr>
           </thead>
 
-          {/*going through all the clients and building the clients table*/}
+          {/*display all clients and users*/}
           <tbody>
             {clients.map((client) => (
               <ClientRow
@@ -47,6 +47,7 @@ function ClientsTable({ clients, onSave, isManager = false }) {
         </table>
       </div>
 
+      {/*display the selected client for editing*/}
       {selectedClient && (
         <EditClientPopup
           client={selectedClient}

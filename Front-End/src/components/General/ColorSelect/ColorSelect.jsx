@@ -1,45 +1,67 @@
+//ColorSelect.jsx
+//responsible for displaying the color selection dropdown.
+//allows the user to select a color from the available colors.
+
 import styles from "./colorSelect.module.css";
 import { colors } from "../../../data/colors";
-import { useState } from "react";
+import { useState, useId } from "react";
 
-//value- selected color
 function ColorSelect({ onChange, value }) {
-  const [display, setDisplay] = useState(false); //opening/closing the list of the colors
-  const selectedColor = colors.find((color) => color.name === value); //saving the selected color between all the colors array in colors.js
+  const [display, setDisplay] = useState(false);
+  const selectId = useId();
+  const selectedColor = colors.find((color) => color.name === value);
+
+  //open or close the colors dropdown
+  function toggleDropdown() {
+    setDisplay((prev) => !prev);
+  }
+
+  //update the selected color
+  function handleColorSelect(colorName) {
+    onChange(colorName);
+    setDisplay(false);
+  }
+
   return (
     <div className={styles.colorSelect}>
-      <label className={styles.label}>Color</label>
+      <label className={styles.label} htmlFor={selectId}>
+        Color
+      </label>
 
-      <div
+      {/*display the selected color*/}
+      <button
+        id={selectId}
+        type="button"
         className={styles.selected}
-        onClick={() => setDisplay((prev) => !prev)}
+        onClick={toggleDropdown}
+        aria-expanded={display}
       >
-        <span className={styles.placeholder}>
-          {value === "" ? (
-            <span className={styles.placeholder}>Select Color</span>
-          ) : (
-            <div className={styles.selectedColor}>
-              <span
-                className={styles.colorSquare}
-                style={{ backgroundColor: selectedColor?.hex }}
-              />
-              <span>{value}</span>
-            </div>
-          )}
-        </span>
-        <span className={styles.arrow}>⌄</span>
-      </div>
+        {value === "" ? (
+          <span className={styles.placeholder}>Select Color</span>
+        ) : (
+          <span className={styles.selectedColor}>
+            <span
+              className={styles.colorSquare}
+              style={{ backgroundColor: selectedColor?.hex }}
+            />
+            <span>{value}</span>
+          </span>
+        )}
 
+        <span className={styles.arrow} aria-hidden="true">
+          ⌄
+        </span>
+      </button>
+
+      {/*display the available colors*/}
       {display && (
         <div className={styles.dropdown}>
           {colors.map((color) => (
-            <div
+            <button
               key={color.name}
+              type="button"
               className={styles.colorOption}
-              onClick={() => {
-                onChange(color.name);
-                setDisplay(false);
-              }}
+              onClick={() => handleColorSelect(color.name)}
             >
               <span
                 className={styles.colorSquare}
@@ -47,7 +69,7 @@ function ColorSelect({ onChange, value }) {
               />
 
               <span>{color.name}</span>
-            </div>
+            </button>
           ))}
         </div>
       )}

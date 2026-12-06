@@ -1,94 +1,78 @@
+//CategoryRow.jsx
+//responsible for displaying the category and its types.
+//displays the available actions according to the user role.
+
 import styles from "./categoryRow.module.css";
-import { useState } from "react";
 import { FiChevronDown, FiChevronRight, FiPlus } from "react-icons/fi";
 import CategoryTypes from "../CategoryTypes/CategoryTypes.jsx";
 import GeneralBtn from "../../../../General/GeneralBtn/GeneralBtn.jsx";
+import useCategoryRow from "./useCategoryRow.js";
 
 function CategoryRow({ category, isManager = false, onRefreshCategories }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isAddingType, setIsAddingType] = useState(false);//displaying an adding new type to an existing category 
+  const {
+    isOpen,
+    isAddingType,
+    toggleOpen,
+    openAddType,
+    cancelAddType,
+    handleSaved,
+    handleStatusChange,
+  } = useCategoryRow(category, onRefreshCategories);
 
-  //change category status, if will be displayed on the client's shop interface
-  const handleStatusChange = async () => {
-    const newStatus = category.status === "Active" ? "Not Active" : "Active";
+  const typesCount = category.types.length;
 
-    try {
-      const response = await fetch("/api/manager/changeCategoryStatus", {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          category_id: category.category_id,
-          status: newStatus,
-        }),
-      });
-
-      if (!response.ok)
-        throw new Error(`HTTP error! status: ${response.status}`);
-
-      onRefreshCategories?.();
-    } catch (error) {
-      console.error("Couldn't update category status", error);
-    }
-  };
+  const statusClass = `${styles.statusBtn} ${
+    category.status === "Active" ? styles.active : styles.inactive
+  }`;
 
   return (
     <div className={styles.container}>
       <div className={`${styles.row} ${!isManager ? styles.employee : ""}`}>
-        <div className={styles.category} onClick={() => setIsOpen(!isOpen)}>
+        {/*category name and expand button*/}
+        <div className={styles.category} onClick={toggleOpen}>
           {isOpen ? <FiChevronDown /> : <FiChevronRight />}
           <span>{category.name}</span>
         </div>
 
-        <span className={styles.typesCount}>{category.types.length} {category.types.length===1?"Type":"Types"}</span>
+        {/*number of category types*/}
+        <span className={styles.typesCount}>
+          {typesCount} {typesCount === 1 ? "Type" : "Types"}
+        </span>
 
+        {/*available actions according to the user role*/}
         <div className={styles.actions}>
           {isManager ? (
             <div className={styles.managerActions}>
               <GeneralBtn
                 text={category.status}
                 type="button"
-                className={`${styles.statusBtn} ${
-                  category.status === "Active" ? styles.active : styles.inactive
-                }`}
+                className={statusClass}
                 onClick={handleStatusChange}
               />
 
               <GeneralBtn
                 text={<FiPlus />}
                 type="button"
-                disabled={category.types.length>=15}
+                disabled={typesCount >= 15}
                 className={styles.actionBtn}
-                onClick={() => {
-                  setIsOpen(true);
-                  setIsAddingType(true);
-                }}
+                onClick={openAddType}
               />
             </div>
           ) : (
-            <span
-              className={`${styles.statusBtn} ${
-                category.status === "Active" ? styles.active : styles.inactive
-              }`}
-            >
-              {category.status}
-            </span>
+            <span className={statusClass}>{category.status}</span>
           )}
         </div>
       </div>
 
+      {/*display the category types*/}
       {isOpen && (
         <CategoryTypes
           types={category.types}
           isAddingType={isManager && isAddingType}
           isManager={isManager}
           categoryId={category.category_id}
-          onCancel={() => setIsAddingType(false)}
-          onSaved={() => {
-            setIsAddingType(false);
-            onRefreshCategories?.();
-          }}
+          onCancel={cancelAddType}
+          onSaved={handleSaved}
           onRefreshCategories={onRefreshCategories}
         />
       )}

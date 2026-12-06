@@ -1,4 +1,8 @@
+//ImageArrows.jsx
+//responsible for displaying navigation arrows between images.
+
 import styles from "./imageArrows.module.css";
+
 function ImageArrows({ onNext, onPrev }) {
   return (
     <div>
@@ -22,4 +26,5 @@ function ImageArrows({ onNext, onPrev }) {
     </div>
   );
 }
+
 export default ImageArrows;

@@ -1,9 +1,13 @@
 .colorSelect {
-  width: 100%;
   position: relative;
+
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
-/* COLOR label */
+/* Color label */
+
 .label {
   display: block;
   margin-bottom: 8px;
@@ -11,27 +15,36 @@
   font-family: Georgia, "Times New Roman", serif;
   font-size: 12px;
   font-weight: 400;
-  letter-spacing: 3px;
+  letter-spacing: clamp(2px, 0.3vw, 3px);
 
   color: #9a7868;
 }
 
 /* Selected color area */
+
 .selected {
-  width: 100%;
-  box-sizing: border-box;
-
-  padding: 0 0 10px;
-
-  border-bottom: 1px solid #e5d8cf;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
 
+  width: 100%;
+  min-width: 0;
+  gap: 10px;
+
+  padding: 0 0 10px;
+  box-sizing: border-box;
+
+  border: none;
+  border-bottom: 1px solid #e5d8cf;
+  background-color: transparent;
+
   font-family: Arial, sans-serif;
   font-size: 14px;
+  font-weight: 400;
+
   color: #6f625b;
+  text-align: left;
+  cursor: pointer;
 }
 
 .placeholder {
@@ -41,49 +54,112 @@
 .arrow {
   color: #9a7868;
   font-size: 16px;
+  flex-shrink: 0;
 }
 
 /* Colors list */
+
 .dropdown {
   width: 100%;
+  min-width: 0;
   max-height: 200px;
 
-  box-sizing: border-box;
-
   margin-top: 4px;
+  box-sizing: border-box;
 
   background-color: #fbf8f5;
   border: 1px solid #e5d8cf;
 
   overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 /* Single color */
+
 .colorOption {
   display: flex;
   align-items: center;
   gap: 10px;
 
+  width: 100%;
+  min-width: 0;
   padding: 9px 12px;
+
+  box-sizing: border-box;
+  border: none;
+  background-color: transparent;
 
   font-family: Arial, sans-serif;
   font-size: 13px;
+  font-weight: 400;
+
   color: #6f625b;
+  text-align: left;
+  cursor: pointer;
+
+  transition: background-color 0.2s ease;
+}
+
+.colorOption:hover {
+  background-color: #f3e9e6;
 }
 
 /* Small color square */
+
 .colorSquare {
   width: 14px;
   height: 14px;
-
   flex-shrink: 0;
 
   border: 1px solid #cdbbb0;
   border-radius: 2px;
 }
 
+/* Selected color */
+
 .selectedColor {
   display: flex;
   align-items: center;
+
+  min-width: 0;
   gap: 8px;
+}
+
+.selectedColor span:last-child,
+.colorOption span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Keyboard navigation */
+
+.selected:focus-visible,
+.colorOption:focus-visible {
+  outline: 1px solid #9a7868;
+  outline-offset: -2px;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .selected {
+    min-height: 36px;
+  }
+
+  .dropdown {
+    max-height: 180px;
+  }
+
+  .colorOption {
+    min-height: 36px;
+    padding: 8px 10px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .colorOption {
+    transition: none;
+  }
 }

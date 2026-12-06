@@ -1,5 +1,11 @@
+//CategoryTypes.jsx
+//responsible for displaying the category types and their statuses.
+//allows the manager to change statuses and add new types.
+
 import styles from "./categoryTypes.module.css";
 import AddCategoryTypeRow from "../AddCategoryTypeRow/AddCategoryTypeRow";
+import { changeCategoryTypeStatus } from "./categoryTypes.js";
+
 function CategoryTypes({
   types = [],
   isAddingType = false,
@@ -9,30 +15,18 @@ function CategoryTypes({
   onSaved,
   onRefreshCategories,
 }) {
-  const handleStatusChange = async (type) => {
-    const newStatus = type.status === "Active" ? "Not Active" : "Active";
-    try {
-      //changing a specific category type status 
-      const response = await fetch("/api/manager/changeCategoryTypeStatus", {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          type_id: type.type_id,
-          status: newStatus,
-        }),
-      });
-      if (!response.ok)
-        throw new Error(`HTTP error! status: ${response.status}`);
-      onRefreshCategories?.();
-    } catch (error) {
-      console.error("Couldn't update category type status", error);
-    }
-  };
+  //change the selected type status
+  function handleStatusChange(type) {
+    return changeCategoryTypeStatus(type, onRefreshCategories);
+  }
+
+  //display the status according to the user role
+  const StatusTag = isManager ? "button" : "span";
+
   return (
     <div className={styles.container}>
       <div className={styles.typesTable}>
+        {/*table headings*/}
         <div className={styles.header}>
           <span>Type Name</span>
           <span>Minimum Sales</span>
@@ -40,32 +34,27 @@ function CategoryTypes({
           <span>Status</span>
         </div>
 
+        {/*display the existing category types*/}
         {types.map((type) => (
           <div className={styles.row} key={type.type_id}>
             <span>{type.name}</span>
             <span>{type.min_sales}</span>
             <span>{type.sales_check_days}</span>
-            {isManager ? (
-              <button
-                type="button"
-                className={`${styles.statusBtn} ${
-                  type.status === "Active" ? styles.active : styles.inactive
-                }`}
-                onClick={() => handleStatusChange(type)}
-              >
-                {type.status}
-              </button>
-            ) : (
-              <span
-                className={`${styles.statusBtn} ${
-                  type.status === "Active" ? styles.active : styles.inactive
-                }`}
-              >
-                {type.status}
-              </span>
-            )}
+
+            <StatusTag
+              className={`${styles.statusBtn} ${
+                type.status === "Active" ? styles.active : styles.inactive
+              }`}
+              {...(isManager
+                ? { type: "button", onClick: () => handleStatusChange(type) }
+                : {})}
+            >
+              {type.status}
+            </StatusTag>
           </div>
         ))}
+
+        {/*display the add category type form*/}
         {isManager && isAddingType && (
           <AddCategoryTypeRow
             categoryId={categoryId}

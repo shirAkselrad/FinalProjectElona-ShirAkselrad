@@ -1,4 +1,3 @@
-
 .row {
   background-color: #fffdfb;
 }
@@ -7,85 +6,38 @@
   background-color: #faf6f2;
 }
 
+.row td:nth-child(2),
+.row td:nth-child(4) {
+  overflow-wrap: anywhere;
+}
+
 .price {
   color: #c28d67;
 }
 
 /* Actions */
+
 .actions {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  width: 100%;
+
+  width: max-content;
+  min-width: 100%;
+}
+
+.actions > * {
+  flex-shrink: 0;
 }
 
 .actions button {
   padding: 8px 10px;
+  box-sizing: border-box;
+
   font-size: 10px;
   letter-spacing: 0.6px;
   white-space: nowrap;
-  flex-shrink: 0;
-}
-.actions > * {
-  flex-shrink: 0;
-}
-/* Inactive products */
-.removed {
-  opacity: 0.45;
-}
-
-.removed td:not(:last-child) {
-  color: #aaa;
-  text-decoration: line-through;
-  text-decoration-thickness: 1px;
-}
-
-/* Low stock */
-.row.lowStock td {
-  background-color: #fff5dc;
-}
-
-.row.lowStock:hover td {
-  background-color: #ffedc2;
-}
-
-/* Out of stock */
-.row.outOfStock td {
-  background-color: #fce8e6;
-}
-
-.row.outOfStock:hover td {
-  background-color: #f9d8d4;
-}
-
-/* Quantity display */
-.quantityCell {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-/* Low stock label */
-.lowStockLabel {
-  color: #9a6700;
-  font-size: 11px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-/* Out of stock label */
-.outOfStockLabel {
-  color: #b42318;
-  font-size: 11px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-
-.table td:nth-child(2),
-.table td:nth-child(4) {
-  overflow-wrap: anywhere;
 }
 
 .actions svg {
@@ -93,7 +45,18 @@
   height: 19px;
 }
 
+/* Inactive products */
+
+.removed td:not(:last-child) {
+  opacity: 0.45;
+  color: #aaa;
+
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
 /* Low stock */
+
 .row.lowStock td {
   background-color: #fff3df;
 }
@@ -103,10 +66,56 @@
 }
 
 /* Out of stock */
+
 .row.outOfStock td {
   background-color: #f8e5e7;
 }
 
 .row.outOfStock:hover td {
   background-color: #f2d8dc;
+}
+
+/* Quantity display */
+
+.quantityCell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Stock labels */
+
+.lowStockLabel,
+.outOfStockLabel {
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lowStockLabel {
+  color: #9a6700;
+}
+
+.outOfStockLabel {
+  color: #b42318;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .actions {
+    gap: 5px;
+  }
+
+  .actions button {
+    min-height: 36px;
+    padding: 8px;
+
+    letter-spacing: 0.3px;
+  }
+
+  .actions svg {
+    width: 18px;
+    height: 18px;
+  }
 }

@@ -1,7 +1,11 @@
+//DateTimePicker.jsx
+//responsible for displaying the date and time picker.
+//also displays the selected date and validation errors.
+
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import styles from "./dateTimePicker.module.css";
-import { useRef } from "react";
+import useDateTimePicker from "./useDateTimePicker.js";
 
 function DateTimePicker({
   label,
@@ -13,72 +17,28 @@ function DateTimePicker({
   placeholder = "Select date and time",
   dateOnly = false,
 }) {
-  const datePickerRef = useRef(null);
-
-
-  //converting date into a string 
-  const formatLocalDateTime = (date) => {
-    if (!date) return "";
-
-    const pad = (num) => String(num).padStart(2, "0");
-
-    const datePart = `${date.getFullYear()}-${pad(
-      date.getMonth() + 1,
-    )}-${pad(date.getDate())}`;
-
-    if (dateOnly) return datePart;
-
-    return `${datePart}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
-  };
-
-  //prasing a value into a Date object 
-  const parseDate = (dateValue) => {
-    if (!dateValue) return null;
-
-    if (dateValue instanceof Date) {
-      return dateValue;
-    }
-
-    if (dateOnly) {
-      const [year, month, day] = dateValue.split("-").map(Number);
-      return new Date(year, month - 1, day);
-    }
-
-    return new Date(dateValue);
-  };
-
-  //range of dates 
-  const min = parseDate(minDate);
-  const max = parseDate(maxDate);
-
-  const handleChange = (date) => {
-    if (date) {
-      if (min && date < min) return;
-      if (max && date > max) return;
-    }
-
-    onChange(formatLocalDateTime(date));
-  };
+  const { datePickerRef, selected, min, max, handleChange, handleSelect } =
+    useDateTimePicker({
+      value,
+      onChange,
+      minDate,
+      maxDate,
+      dateOnly,
+    });
 
   return (
     <div className={styles.field}>
       <label className={styles.label}>{label}</label>
 
+      {/*date and time selection*/}
       <div className={styles.inputWrapper}>
         <div className={styles.inputContent}>
           <DatePicker
             ref={datePickerRef}
-            selected={parseDate(value)}
+            selected={selected}
             onChange={handleChange}
             onChangeRaw={() => {}}
-            onSelect={(date, event) => {
-              if (
-                !dateOnly &&
-                event?.target?.closest(".react-datepicker__time-list-item")
-              ) {
-                datePickerRef.current?.setOpen(false);
-              }
-            }}
+            onSelect={handleSelect}
             showTimeSelect={!dateOnly}
             timeFormat="HH:mm"
             timeIntervals={15}
@@ -92,6 +52,7 @@ function DateTimePicker({
         </div>
       </div>
 
+      {/*validation error*/}
       {error && <span className={styles.errorText}>{error}</span>}
     </div>
   );

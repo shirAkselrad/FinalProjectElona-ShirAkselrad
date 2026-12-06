@@ -4,22 +4,67 @@
   border-bottom: 1px solid #e8ddd3;
 
   color: #6f655e;
-  font-size: 14px;
+  font-size: clamp(12px, 1.4vw, 14px);
 }
 
+/* Row cells */
+
 .row td {
-  padding: 0 18px;
+  padding: 10px clamp(8px, 1.5vw, 18px);
   vertical-align: middle;
 }
 
-.order {
-  color: #99877a;
+/* Customer details and promotion */
+
+.row td:nth-child(2),
+.row td:nth-child(3),
+.row td:nth-child(7) {
+  overflow-wrap: anywhere;
 }
 
-.items {
-  font-size: 13px;
+/* Order ID */
+
+.order {
+  color: #99877a;
+  white-space: nowrap;
 }
+
+/* Total items */
+
+.items {
+  font-size: clamp(12px, 1.3vw, 13px);
+  white-space: nowrap;
+}
+
+/* Order and delivery dates */
+
+.row td:nth-child(5),
+.row td:nth-child(6) {
+  white-space: nowrap;
+}
+
+/* Order total */
 
 .total {
   color: #c9a15f;
+  white-space: nowrap;
+}
+
+/* Status and actions */
+
+.row td:nth-child(9),
+.row td:last-child {
+  white-space: nowrap;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .row {
+    height: 52px;
+  }
+
+  .row td {
+    padding: 8px;
+  }
 }

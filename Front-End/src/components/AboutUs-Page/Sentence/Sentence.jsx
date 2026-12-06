@@ -1,3 +1,6 @@
+//Sentence.jsx
+//responsible for displaying the quote and dedication to Elona.
+
 import styles from "./sentence.module.css";
 
 function Sentence() {

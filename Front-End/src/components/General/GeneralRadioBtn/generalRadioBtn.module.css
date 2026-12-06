@@ -1,24 +1,65 @@
 .container {
   display: flex;
   align-items: center;
-  gap: 10px;
+
+  min-width: 0;
+  gap: clamp(8px, 1vw, 10px);
 
   font-family: "Libre Baskerville", serif;
   font-size: 12px;
-  color: #4b1426;
+  line-height: 1.5;
 
+  color: #4b1426;
   cursor: pointer;
 }
+
+/* Radio button */
 
 .container input {
   width: 15px;
   height: 15px;
+  flex-shrink: 0;
+
   margin: 0;
+
   accent-color: #632638;
   cursor: pointer;
 }
 
+/* Radio label */
+
+.container span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Disabled state */
+
 .container:has(input:disabled) {
   opacity: 0.5;
-  cursor: default;
+  cursor: not-allowed;
+}
+
+.container input:disabled {
+  cursor: not-allowed;
+}
+
+/* Keyboard navigation */
+
+.container input:focus-visible {
+  outline: 2px solid #632638;
+  outline-offset: 3px;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .container {
+    min-height: 32px;
+  }
+
+  .container input {
+    width: 18px;
+    height: 18px;
+  }
 }

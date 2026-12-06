@@ -1,7 +1,15 @@
-
 .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   height: 60px;
+
+  padding: 0 16px;
+  box-sizing: border-box;
 
   border: 1px solid #4b1426;
   background-color: #4b1426;
@@ -9,8 +17,12 @@
   font-family: "Libre Baskerville", serif;
   font-size: 12px;
   font-weight: 400;
-  letter-spacing: 3px;
+  letter-spacing: clamp(1.5px, 0.3vw, 3px);
+  line-height: 1.5;
+
   color: #f6f0e9;
+  text-align: center;
+  overflow-wrap: anywhere;
 
   cursor: pointer;
 
@@ -20,14 +32,43 @@
     color 0.25s ease;
 }
 
+/* Hover */
+
 .button:not(:disabled):hover {
   background-color: #6b2939;
   border-color: #6b2939;
 }
 
+/* Disabled button */
+
 .button:disabled {
   background-color: #d8b8b5;
   border-color: #d8b8b5;
   color: #765563;
+
   cursor: not-allowed;
+}
+
+/* Keyboard navigation */
+
+.button:focus-visible {
+  outline: 2px solid #ad7949;
+  outline-offset: 3px;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .button {
+    height: 48px;
+    padding: 0 12px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
 }

@@ -1,20 +1,31 @@
+.container {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
 .container h2 {
   margin: 0 0 20px;
-  font-size: 28px;
+
+  font-size: clamp(22px, 3vw, 28px);
   color: #8b5e4b;
   font-weight: 600;
 }
 
+/* Form */
+
 .form {
-  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 12px;
+
+  width: 100%;
+  min-width: 0;
 }
 
 .sections {
   display: grid;
-  grid-template-columns: 1fr 1.1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   gap: 14px;
   align-items: start;
 }
@@ -23,32 +34,46 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
+
   min-width: 0;
 }
 
+/* Product sections */
+
 .section {
+  min-width: 0;
+  box-sizing: border-box;
+
+  padding: clamp(12px, 1.5vw, 14px)
+    clamp(12px, 2vw, 16px);
+
   background-color: #fffdfb;
   border: 1px solid #ddc9ba;
   border-radius: 10px;
-  padding: 14px 16px;
-  min-width: 0;
-  box-sizing: border-box;
 }
 
 .sectionTitle {
-  font-size: 16px;
+  margin: 0 0 12px;
+
+  font-size: clamp(14px, 1.8vw, 16px);
   font-weight: 600;
   color: #8b5e4b;
-  margin: 0 0 12px;
 }
 
 .sectionFields {
   display: flex;
   flex-direction: column;
   gap: 10px;
+
+  min-width: 0;
 }
 
-/* Pricing & Quantity */
+.sectionFields > * {
+  min-width: 0;
+}
+
+/* Pricing and quantity */
+
 .pricingGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -61,36 +86,44 @@
 }
 
 /* Automatically calculated price before VAT */
+
 .calculatedPrice {
   min-width: 0;
   opacity: 0.8;
 }
 
 /* Sales monitoring and restock settings */
+
 .monitoringSections {
   display: grid;
-  grid-template-columns: 1fr 1.1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   gap: 14px;
   align-items: stretch;
 }
 
-/* Section 04 - Sales Monitoring */
+/* Sales monitoring */
+
 .salesSection {
   background-color: #f7f0ea;
   border-color: #d8c0ae;
 }
 
 .salesDescription {
-  font-size: 12px;
-  color: #907d70;
   margin: 0 0 14px;
+
+  font-size: 12px;
+  line-height: 1.6;
+  color: #907d70;
 }
 
-/* Section 05 - Restock Settings */
+/* Restock settings */
+
 .restockSection {
   display: flex;
   flex-direction: column;
   gap: 16px;
+
+  min-width: 0;
 }
 
 .checkboxField {
@@ -98,8 +131,11 @@
 }
 
 .minStockField {
+  min-width: 0;
+
   visibility: visible;
   opacity: 1;
+
   transition: opacity 0.2s ease;
 }
 
@@ -110,52 +146,46 @@
 }
 
 /* Product description */
-.description {
-  width: 100%;
-  margin-top: 10px;
 
+.description {
   display: flex;
   flex-direction: column;
   flex: 1;
+
+  width: 100%;
+  min-width: 0;
   min-height: 0;
+
+  margin-top: 10px;
 }
 
 .description > div {
   display: flex;
   flex-direction: column;
   flex: 1;
+
+  min-width: 0;
   min-height: 0;
 }
 
 .description textarea {
   width: 100%;
-  flex: 1;
+  min-width: 0;
   min-height: 90px;
+  flex: 1;
+
   resize: none;
   box-sizing: border-box;
 }
 
+/* Next button */
+
 .addBtn {
   margin-top: 8px;
+  max-width: 100%;
 }
 
-/* Responsive layout */
-@media (max-width: 850px) {
-  .sections {
-    grid-template-columns: 1fr;
-  }
-
-  .description textarea {
-    min-height: 150px;
-  }
-}
-
-@media (max-width: 600px) {
-  .monitoringSections,
-  .pricingGrid {
-    grid-template-columns: 1fr;
-  }
-}
+/* Desktop */
 
 @media (min-width: 851px) {
   .sections {
@@ -167,13 +197,62 @@
   }
 
   .sections > .column:last-child > .section {
-    flex: 1;
     display: flex;
     flex-direction: column;
+    flex: 1;
   }
 
   .sections > .column:last-child > .section > .sectionFields {
     flex: 1;
     min-height: 0;
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 850px) {
+  .sections {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .description textarea {
+    min-height: 150px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .container h2 {
+    margin-bottom: 16px;
+  }
+
+  .form,
+  .sections,
+  .column,
+  .monitoringSections {
+    gap: 12px;
+  }
+
+  .monitoringSections,
+  .pricingGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .restockSection {
+    gap: 12px;
+  }
+
+  .hiddenField {
+    display: none;
+  }
+
+  .description textarea {
+    min-height: 130px;
+  }
+
+  .addBtn {
+    width: 100%;
+    min-height: 42px;
   }
 }
