@@ -7,7 +7,7 @@ import {
   getActiveProducts,
   calculateUpdatedSummary,
   prepareEditedOrder,
-} from "./orderEditCalculations.js";
+} from "./orderEditCalculations";
 
 //save the original quantity of each order item
 function prepareOrderItems(items) {

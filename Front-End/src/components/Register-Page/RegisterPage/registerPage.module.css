@@ -1,9 +1,15 @@
+/* registerPage.module.css */
+/* responsible for styling the user registration page. */
+/* defines the image and registration form layout and responsive design. */
+
 .registerPage {
   width: 100%;
+  min-width: 0;
   flex: 1;
+  box-sizing: border-box;
 
   display: grid;
-  grid-template-columns: 65% 35%;
+  grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
 }
 
 .imageSide {
@@ -25,11 +31,17 @@
   background-color: #fbf8f5;
 }
 
-/* RESPONSIVE */
+/* Responsive */
 
-@media (max-width: 768px) {
+@media (max-width: 1200px) {
+  .formSide {
+    padding: 35px 25px;
+  }
+}
+
+@media (max-width: 900px) {
   .registerPage {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .imageSide {
@@ -38,5 +50,11 @@
 
   .formSide {
     padding: 35px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .formSide {
+    padding: 25px 15px;
   }
 }

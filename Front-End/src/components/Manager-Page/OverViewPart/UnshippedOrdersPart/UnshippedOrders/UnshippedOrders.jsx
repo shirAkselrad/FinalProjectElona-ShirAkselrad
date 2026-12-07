@@ -1,5 +1,7 @@
-import styles from "./unshippedOrders.module.css";
+//UnshippedOrders.jsx
+//responsible for displaying unshipped orders and their actions.
 
+import styles from "./unshippedOrders.module.css";
 import AlertsTitle from "../../AlertsTitle/AlertsTitle.jsx";
 import UnshippedOrdersTable from "../UnshippedOrdersTable/UnshippedOrdersTable.jsx";
 
@@ -10,7 +12,7 @@ function UnshippedOrders({
   setOpenStatusOrderId,
   onView,
   onEdit,
-  isManager=false
+  isManager = false,
 }) {
   return (
     <div className={styles.unshippedOrders}>

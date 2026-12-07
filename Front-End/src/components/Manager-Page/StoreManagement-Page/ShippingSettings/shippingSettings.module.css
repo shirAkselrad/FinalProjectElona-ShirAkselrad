@@ -1,7 +1,13 @@
+/* shippingSettings.module.css */
+/* responsible for styling the shipping settings screen. */
+/* defines the form layout, save button and responsive design. */
+
 .container {
   width: 100%;
+  min-width: 0;
   margin: 0;
   padding: 35px 45px;
+
   background-color: #ffffff;
   border: 1px solid #e4d8ce;
   box-sizing: border-box;
@@ -48,7 +54,11 @@
 .actions button {
   width: 230px;
   max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
+
+/* Responsive */
 
 @media (max-width: 800px) {
   .container {
@@ -60,15 +70,15 @@
     max-width: 400px;
     gap: 25px;
   }
-
-  .actions button {
-    width: 230px;
-  }
 }
 
 @media (max-width: 480px) {
   .container {
     padding: 25px 20px;
+  }
+
+  .header {
+    margin-bottom: 25px;
   }
 
   .header h2 {
@@ -77,6 +87,11 @@
 
   .fields {
     max-width: 100%;
+    gap: 20px;
+  }
+
+  .actions {
+    margin-top: 25px;
   }
 
   .actions button {

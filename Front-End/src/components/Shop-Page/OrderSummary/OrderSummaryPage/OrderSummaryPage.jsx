@@ -1,3 +1,7 @@
+//OrderSummaryPage.jsx
+//responsible for displaying the order summary before payment.
+//manages order details, client details, VAT and estimated delivery dates.
+
 import styles from "./orderSummaryPage.module.css";
 import { useEffect, useState } from "react";
 import OrderSummaryTable from "../OrderSummaryTable/OrderSummaryTable.jsx";
@@ -5,105 +9,38 @@ import OrderSummaryTotal from "../OrderSummaryTotal/OrderSummaryTotal.jsx";
 import OrderSummaryClientDetails from "../OrderSummaryClientDetails/OrderSummaryClientDetails.jsx";
 import { useNavigate } from "react-router-dom";
 
+import { initialOrder, calculateDeliveryDate } from "./orderSummaryPage.js";
+
+import {
+  getOrderReq,
+  getClientDetailsReq,
+  getVatPercentageReq,
+} from "./orderSummaryPageReqs.js";
+
+//displaying and managing the order summary page
 function OrderSummaryPage() {
   const navigate = useNavigate();
+
   const [client, setClient] = useState(null); //client details
-  const [vatPercentage, setVatPercentage] = useState(null); //vat percentage
-  //order details
-  const [order, setOrder] = useState({
-    order_id: null,
-    items: [],
-    total_items: 0,
-    original_total: 0,
-    promotions_discount: 0,
-    total_after_promotions: 0,
-    available_points: 0,
-    points_used: 0,
-    shipping: 0,
-    final_total: 0,
-    min_delivery_days: 0,
-    max_delivery_days: 0,
-  });
+  const [vatPercentage, setVatPercentage] = useState(null); //VAT percentage
+  const [order, setOrder] = useState(initialOrder); //order details
 
-  // Get client's order
-  async function getOrder() {
-    //getting all the order summary including total_price (price before all tbe promotions and extras, final_price and all the order details )
-    try {
-      const response = await fetch("/api/orderSummary/getOrderSummary");
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-
-      const data = await response.json();
-      setOrder(data);
-    } catch (error) {
-      console.error("Error getting order summary:", error);
-    }
-  }
-
-  // Get client details
-  async function getClientDetails() {
-    try {
-      const response = await fetch("/api/client/getDetails");
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-
-      const data = await response.json();
-
-      if (data.success) {
-        setClient(data.client);
-      }
-    } catch (error) {
-      console.error("Error getting client details:", error);
-    }
-  }
-
-  // Get current VAT percentage
-  async function getVatPercentage() {
-    try {
-      const response = await fetch("/api/shop/vatSettings");
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-
-      const data = await response.json();
-
-      if (!data.success) {
-        throw new Error("Couldn't get VAT percentage");
-      }
-
-      setVatPercentage(Number(data.vat_percentage));
-    } catch (error) {
-      console.error("Error getting VAT percentage:", error);
-    }
-  }
-
+  //loading the order summary, client details and VAT percentage
   useEffect(() => {
-    getOrder();
-    getClientDetails();
-    getVatPercentage();
+    getOrderReq(setOrder);
+    getClientDetailsReq(setClient);
+    getVatPercentageReq(setVatPercentage);
   }, []);
 
-  //if the user press on the payment button
+  //redirecting the client to the payment page
   function handleContinueToPayment() {
     navigate("/payment");
   }
 
-  //if the user press on the back to shop button
+  //redirecting the client back to the shop
   function handleBackToShop() {
     navigate("/");
   }
-
-  //according to the shipping settings calculating the dates the order suppost to be sent
-  const calculateDeliveryDate = (days) => {
-    const date = new Date();
-    date.setDate(date.getDate() + Number(days));
-    return date.toLocaleDateString("en-GB");
-  };
 
   return (
     <div className={styles.orderSummaryPage}>

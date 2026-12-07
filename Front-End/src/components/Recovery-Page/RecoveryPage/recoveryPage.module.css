@@ -1,6 +1,10 @@
+/* recoveryPage.module.css */
+/* responsible for styling the password recovery page. */
+/* defines the image and form layout and responsive design. */
+
 .recoveryPage {
   width: 100%;
-  min-height: 100vh;
+  min-width: 0;
   flex: 1;
   box-sizing: border-box;
 
@@ -17,10 +21,6 @@
 }
 
 .imageSide img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
   object-position: center;
 }
 
@@ -33,11 +33,15 @@
   justify-content: center;
 
   padding: 40px 60px;
-
-  background-color: #fbf8f5;
 }
 
-/* RESPONSIVE */
+/* Responsive */
+
+@media (max-width: 1200px) {
+  .formSide {
+    padding: 35px 25px;
+  }
+}
 
 @media (max-width: 900px) {
   .recoveryPage {
@@ -50,5 +54,11 @@
 
   .formSide {
     padding: 35px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .formSide {
+    padding: 25px 15px;
   }
 }

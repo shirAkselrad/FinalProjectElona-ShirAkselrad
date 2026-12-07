@@ -1,46 +1,29 @@
+//PaymentSuccessPage.jsx
+//responsible for displaying the successful payment page.
+//displays the order confirmation and the client's loyalty points summary.
+
 import styles from "./paymentSuccessPage.module.css";
 import GeneralBtn from "../../General/GeneralBtn/GeneralBtn";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
+import { getOrderPointsReq } from "./paymentSuccessPageReqs.js";
 
+//displaying the successful payment page
 function PaymentSuccessPage() {
   const navigate = useNavigate();
   const location = useLocation();
-  //getting the order id by react router
+
+  //getting the order ID through React Router
   const orderId = location.state?.order_id;
-  //user points (earned and total)
+
+  //client loyalty points before and after the purchase
   const [points, setPoints] = useState(null);
 
-  //getting both earned points after a successfull order payment and total points the user has
+  //loading the loyalty points summary after successful payment
   useEffect(() => {
     if (!orderId) return;
 
-    async function getOrderPoints() {
-      try {
-        const response = await fetch(`/api/client/orders/${orderId}/points`, {
-          method: "GET",
-        });
-
-        if (!response.ok) {
-          throw new Error("Couldn't get order points");
-        }
-
-        const data = await response.json();
-
-        if (data.success) {
-          setPoints({
-            before: Number(data.points_before),
-            used: Number(data.points_used),
-            earned: Number(data.points_earned),
-            total: Number(data.total_points),
-          });
-        }
-      } catch (error) {
-        console.error("Couldn't get order points:", error);
-      }
-    }
-
-    getOrderPoints();
+    getOrderPointsReq(orderId, setPoints);
   }, [orderId]);
 
   return (
@@ -109,4 +92,5 @@ function PaymentSuccessPage() {
     </div>
   );
 }
+
 export default PaymentSuccessPage;

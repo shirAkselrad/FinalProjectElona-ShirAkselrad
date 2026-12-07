@@ -6,7 +6,7 @@ import useProductDetails from "./useProductDetails.js";
 import {
   calculatePriceBeforeVat,
   getSalesSettings,
-} from "./productDetailsCalculations.js";
+} from "./productDetailsCalculations";
 
 //get the VAT percentage from the BE
 async function getVatPercentage(setVatPercentage) {

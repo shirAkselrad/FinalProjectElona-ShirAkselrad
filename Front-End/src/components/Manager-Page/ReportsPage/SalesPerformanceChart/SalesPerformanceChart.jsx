@@ -1,7 +1,11 @@
-import { useState, useEffect } from "react";
+//SalesPerformanceChart.jsx
+//responsible for displaying sales performance chart and filters.
+
 import styles from "./salesPerformanceChart.module.css";
+
 import GeneralSelection from "../../../General/GeneralSelection/GeneralSelection.jsx";
 import GeneralRangeSlider from "../../../General/GeneralRangeSlider/GeneralRangeSlider.jsx";
+
 import {
   BarChart,
   Bar,
@@ -13,86 +17,28 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
+import useSalesPerformanceChart from "./useSalesPerformanceChart.js";
+
 function SalesPerformanceChart() {
-  const [performanceData, setPerformanceData] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const {
+    filters,
+    categories,
+    types,
+    maxAvailableDays,
+    maxAvailableQuantity,
+    chartData,
+    performance,
+    loading,
+    error,
+    handleCategoryChange,
+    handleTypeChange,
+    handleDaysChange,
+    handleQuantityChange,
+    resetFilters,
+  } = useSalesPerformanceChart();
 
-  //filters
-  const [category, setCategory] = useState("All Categories");
-  const [type, setType] = useState("All Types");
-  const [minDays, setMinDays] = useState("");
-  const [maxDays, setMaxDays] = useState("");
-  const [minQuantity, setMinQuantity] = useState("");
-  const [maxQuantity, setMaxQuantity] = useState("");
-
-  //filter options and slider limits from the BE
-  const [categories, setCategories] = useState([]);
-  const [types, setTypes] = useState([]);
-  const [maxAvailableDays, setMaxAvailableDays] = useState(0);
-  const [maxAvailableQuantity, setMaxAvailableQuantity] = useState(0);
-
-  //getting sales performance according to filters
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function getPerformanceData() {
-      try {
-        setLoading(true);
-        setError("");
-
-        const response = await fetch(
-          `/api/manager/salesPerformance?category=${category}&type=${type}&minDays=${minDays}&maxDays=${maxDays}&minQuantity=${minQuantity}&maxQuantity=${maxQuantity}`,
-          {
-            method: "GET",
-            signal: controller.signal,
-          },
-        );
-
-        if (!response.ok)
-          throw new Error(`HTTP error! status: ${response.status}`);
-
-        const data = await response.json();
-
-        if (!data.success) throw new Error("Couldn't get sales performance");
-
-        setPerformanceData(data.performance || []);
-        setCategories(data.categories || []);
-        setTypes(data.types || []);
-        setMaxAvailableDays(Number(data.maxAvailableDays || 0));
-        setMaxAvailableQuantity(Number(data.maxAvailableQuantity || 0));
-      } catch (err) {
-        if (err.name === "AbortError") return;
-
-        console.error("Error getting sales performance:", err);
-        setError("Couldn't load sales performance data.");
-      } finally {
-        if (!controller.signal.aborted) setLoading(false);
-      }
-    }
-
-    getPerformanceData();
-
-    return () => controller.abort();
-  }, [category, type, minDays, maxDays, minQuantity, maxQuantity]);
-
-  //preparing results for Recharts
-  const chartData = performanceData.map((product) => ({
-    product_id: product.product_id,
-    name: product.name,
-    sold: Number(product.units_sold),
-    target: Number(product.min_sales),
-  }));
-
-  //resetting all filters
-  function resetFilters() {
-    setCategory("All Categories");
-    setType("All Types");
-    setMinDays("");
-    setMaxDays("");
-    setMinQuantity("");
-    setMaxQuantity("");
-  }
+  const { category, type, minDays, maxDays, minQuantity, maxQuantity } =
+    filters;
 
   return (
     <div className={styles.performanceChart}>
@@ -111,10 +57,7 @@ function SalesPerformanceChart() {
           <GeneralSelection
             value={category}
             options={["All Categories", ...categories]}
-            onChange={(e) => {
-              setCategory(e.target.value);
-              setType("All Types");
-            }}
+            onChange={(e) => handleCategoryChange(e.target.value)}
           />
         </div>
 
@@ -124,7 +67,7 @@ function SalesPerformanceChart() {
           <GeneralSelection
             value={type}
             options={["All Types", ...types]}
-            onChange={(e) => setType(e.target.value)}
+            onChange={(e) => handleTypeChange(e.target.value)}
             disabled={category === "All Categories"}
           />
         </div>
@@ -138,10 +81,7 @@ function SalesPerformanceChart() {
             minValue={minDays}
             maxValue={maxDays}
             unit="days"
-            onChange={({ minValue, maxValue }) => {
-              setMinDays(minValue);
-              setMaxDays(maxValue);
-            }}
+            onChange={handleDaysChange}
           />
         </div>
 
@@ -154,16 +94,13 @@ function SalesPerformanceChart() {
             minValue={minQuantity}
             maxValue={maxQuantity}
             unit="units"
-            onChange={({ minValue, maxValue }) => {
-              setMinQuantity(minValue);
-              setMaxQuantity(maxValue);
-            }}
+            onChange={handleQuantityChange}
           />
         </div>
       </div>
 
       <div className={styles.filterFooter}>
-        <span>{performanceData.length} products</span>
+        <span>{performance.length} products</span>
 
         <button
           type="button"

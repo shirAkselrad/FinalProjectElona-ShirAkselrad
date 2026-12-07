@@ -1,5 +1,11 @@
+/* recoveryCodeInput.module.css */
+/* responsible for styling the verification code input container. */
+/* defines the code boxes layout, label, error message and responsive design. */
+
 .container {
   width: 100%;
+  min-width: 0;
+
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -14,6 +20,8 @@
 
 .codeContainer {
   width: 100%;
+  min-width: 0;
+
   display: flex;
   justify-content: space-between;
   gap: 10px;
@@ -24,10 +32,20 @@
   color: #b64b60;
   font-family: "Libre Baskerville", serif;
   font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
+
+/* Responsive */
 
 @media (max-width: 480px) {
   .codeContainer {
     gap: 6px;
+  }
+}
+
+@media (max-width: 360px) {
+  .codeContainer {
+    gap: 4px;
   }
 }

@@ -1,3 +1,4 @@
+
 .container {
   width: 100%;
   box-sizing: border-box;
@@ -28,12 +29,19 @@
 
 /* Edit Promotion */
 
-.header > h3 {
+.editTitle {
   margin: 20px 0 0;
   font-family: "Playfair Display", serif;
   font-size: 21px;
   font-weight: 500;
   color: #4b1426;
+}
+
+.editNotice {
+  margin: 15px 0 0;
+  color: #987b76;
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 /* Form Fields */
@@ -143,7 +151,7 @@
     font-size: 22px;
   }
 
-  .header > h3 {
+  .editTitle {
     font-size: 19px;
   }
 

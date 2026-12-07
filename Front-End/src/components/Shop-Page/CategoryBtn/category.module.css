@@ -1,6 +1,13 @@
+/* category.module.css */
+/* responsible for styling the category selection button. */
+/* defines design variants, active states and responsive behavior. */
 
 .categoryBtn {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   padding: 12px 26px;
+
   background-color: transparent;
   border: 1px solid;
   border-radius: 30px;
@@ -11,7 +18,8 @@
   letter-spacing: 1.5px;
 
   cursor: pointer;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 
   transition:
     background-color 0.25s ease,
@@ -20,14 +28,10 @@
 }
 
 /* Customer interface - burgundy background */
+
 .dark {
   color: #f6f0e9;
   border-color: #e8d7d2;
-}
-
-.dark:hover {
-  background-color: #e8d7d2;
-  color: #4b1426;
 }
 
 .dark.active {
@@ -36,22 +40,11 @@
   color: #4b1426;
 }
 
-.dark.active:hover {
-  background-color: #e8d7d2;
-  border-color: #e8d7d2;
-}
-
 /* Employee / Manager interface - light background */
+
 .light {
   color: #76503a;
   border-color: #e5d8d2;
-  background-color: transparent;
-}
-
-.light:hover {
-  background-color: #f5ece8;
-  border-color: #d7bdc4;
-  color: #4b1426;
 }
 
 .light.active {
@@ -61,8 +54,61 @@
   font-weight: 600;
 }
 
-.light.active:hover {
-  background-color: #e4cfd7;
-  border-color: #d4aebb;
-  color: #4b1426;
+/* Hover states */
+
+@media (hover: hover) and (pointer: fine) {
+  .dark:hover {
+    background-color: #e8d7d2;
+    color: #4b1426;
+  }
+
+  .dark.active:hover {
+    background-color: #e8d7d2;
+    border-color: #e8d7d2;
+  }
+
+  .light:hover {
+    background-color: #f5ece8;
+    border-color: #d7bdc4;
+    color: #4b1426;
+  }
+
+  .light.active:hover {
+    background-color: #e4cfd7;
+    border-color: #d4aebb;
+    color: #4b1426;
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .categoryBtn {
+    padding: 10px 20px;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+}
+
+@media (max-width: 480px) {
+  .categoryBtn {
+    padding: 10px 16px;
+    letter-spacing: 0.5px;
+  }
+}
+
+/* Touch devices */
+
+@media (pointer: coarse) {
+  .categoryBtn {
+    min-height: 44px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .categoryBtn {
+    transition: none;
+  }
 }

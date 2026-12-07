@@ -1,3 +1,7 @@
+//RecoveryForm.jsx
+//responsible for managing the recovery code verification form.
+//handles code verification, expiration, resend requests and recovery messages.
+
 import styles from "./recoveryForm.module.css";
 import BackLink from "../../General/BackLink/BackLink.jsx";
 import PageIntro from "../../General/PageIntro/PageIntro.jsx";
@@ -8,7 +12,14 @@ import RecoveryTimer from "../RecoveryTimer/RecoveryTimer.jsx";
 import { useNavigate } from "react-router-dom";
 import { useState, useCallback, useEffect } from "react";
 import { validateRecoveryCode } from "./recoveryValidation.js";
+import { recoveryCode } from "./recoveryFormReqs.js";
+import {
+  getRecoveryStatus,
+  handleInvalidRecoveryCode,
+  resendRecoveryCode,
+} from "./recoveryForm.js";
 
+//managing the recovery code verification process
 function RecoveryForm() {
   const navigate = useNavigate();
 
@@ -20,7 +31,7 @@ function RecoveryForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isResending, setIsResending] = useState(false);
 
-  //This state is for the popup message after an attempt to login
+  //This state is for displaying recovery process messages
   const [displayMessagePopup, setDisplayMessagePopup] = useState({
     show: false,
     message: "",
@@ -29,58 +40,20 @@ function RecoveryForm() {
 
   const isFormValid = validateRecoveryCode(code) === "";
 
+  //marking the recovery code as expired
   const handleTimerExpire = useCallback(() => {
     setIsExpired(true);
   }, []);
 
   //gets the expiration time from the server
   useEffect(() => {
-    async function getRecoveryStatus() {
-      try {
-        const response = await fetch("/api/recoveryPage/status");
-        const data = await response.json();
-
-        if (data.success) {
-          setExpiresAt(data.expiresAt);
-          setIsExpired(Date.now() >= data.expiresAt);
-        } else {
-          setDisplayMessagePopup({
-            show: true,
-            message: data.message || "Recovery process not found",
-            type: "error",
-          });
-        }
-      } catch (error) {
-        console.error("Error loading recovery timer:", error);
-
-        setDisplayMessagePopup({
-          show: true,
-          message: "Couldn't load the recovery timer",
-          type: "error",
-        });
-      } finally {
-        setIsLoading(false);
-      }
-    }
-
-    getRecoveryStatus();
+    getRecoveryStatus(
+      setExpiresAt,
+      setIsExpired,
+      setDisplayMessagePopup,
+      setIsLoading,
+    );
   }, []);
-  //The function send to backend the recovery code which has been entered by the user
-  async function recoveryCode(code) {
-    try {
-      const response = await fetch("/api/recoveryPage", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code }),
-      });
-      return await response.json();
-    } catch (error) {
-      return {
-        success: false,
-        message: "Server error",
-      };
-    }
-  }
 
   //updates the recovery code input
   function handleChange(value) {
@@ -88,7 +61,7 @@ function RecoveryForm() {
     setError("");
   }
 
-  //submis the recovery code
+  //submitting the recovery code
   async function handleSubmit(e) {
     e.preventDefault();
     if (!isFormValid || isSubmitting || isLoading || isExpired || !expiresAt)
@@ -98,13 +71,12 @@ function RecoveryForm() {
       const data = await recoveryCode(code);
       if (data.success) navigate("/ResetPasswordPage");
       else {
-        setCode("");
-        setError("");
-        setDisplayMessagePopup({
-          show: true,
-          message: data.message || "Incorrect recovery code",
-          type: "error",
-        });
+        handleInvalidRecoveryCode(
+          data,
+          setCode,
+          setError,
+          setDisplayMessagePopup,
+        );
       }
     } finally {
       setIsSubmitting(false);
@@ -116,29 +88,12 @@ function RecoveryForm() {
     if (!expiresAt || !isExpired || isResending) return;
     setIsResending(true);
     try {
-      const response = await fetch("/api/forgotPassword/resend", {
-        method: "POST",
-      });
-
-      const data = await response.json();
-
-      if (data.success) {
-        setExpiresAt(data.expiresAt);
-        setIsExpired(false);
-        setCode("");
-        setError("");
-      }
-
-      setDisplayMessagePopup({
-        show: true,
-        message: data.message || "Couldn't resend recovery code",
-        type: data.success ? "success" : "error",
-      });
-    } catch (error) {
-      setDisplayMessagePopup({
-        show: true,
-        message: "Couldn't connect to the server",
-        type: "error",
+      await resendRecoveryCode({
+        setExpiresAt,
+        setIsExpired,
+        setCode,
+        setError,
+        setDisplayMessagePopup,
       });
     } finally {
       setIsResending(false);

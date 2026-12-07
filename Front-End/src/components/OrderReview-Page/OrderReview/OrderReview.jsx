@@ -1,3 +1,7 @@
+//OrderReview.jsx
+//responsible for displaying the order review form.
+//checks existing reviews and allows customers to submit their feedback.
+
 import styles from "./orderReview.module.css";
 import { useState, useEffect } from "react";
 import Stars from "../Stars/Stars.jsx";
@@ -5,7 +9,33 @@ import GeneralBtn from "../../General/GeneralBtn/GeneralBtn.jsx";
 import TextAreaField from "../../General/TextAreaField/TextAreaField.jsx";
 import Title from "../../General/Title/Title.jsx";
 import MessagePopup from "../../General/MessagePopup/MessagePopup.jsx";
+import { checkReviewReq, submitReviewReq } from "./orderReviewReqs.js";
 
+//checking the existing review status of the order
+async function checkReview(
+  order_id,
+  setAlreadyReviewed,
+  setDisplayMessagePopup,
+) {
+  try {
+    const response = await checkReviewReq(order_id);
+    const data = await response.json();
+    if (response.ok) {
+      setAlreadyReviewed(data.alreadyReviewed);
+      if (data.alreadyReviewed)
+        setDisplayMessagePopup({
+          show: true,
+          message:
+            "You already reviewed this order. Thank you for your feedback!",
+          type: "success",
+        });
+    }
+  } catch (error) {
+    console.error("Error checking review: ", error);
+  }
+}
+
+//displaying and managing the order review form
 function OrderReview() {
   const [displayMessagePopup, setDisplayMessagePopup] = useState({
     show: false,
@@ -24,56 +54,17 @@ function OrderReview() {
 
   const isFormValid = rating > 0;
 
+  //checking whether the order has already been reviewed
   useEffect(() => {
-    //getting the reviews, the emails and the first and last name of the clients
-    async function checkReview() {
-      try {
-        const response = await fetch(`/api/orderReview/${order_id}`, {
-          method: "GET",
-        });
-        const data = await response.json();
-        if (response.ok) {
-          setAlreadyReviewed(data.alreadyReviewed);
-          if (data.alreadyReviewed)
-            setDisplayMessagePopup({
-              show: true,
-              message:
-                "You already reviewed this order. Thank you for your feedback!",
-              type: "success",
-            });
-        }
-      } catch (error) {
-        console.error("Error checking review: ", error);
-      }
-    }
-    if (Number.isInteger(order_id) && order_id > 0) checkReview();
+    if (Number.isInteger(order_id) && order_id > 0)
+      checkReview(order_id, setAlreadyReviewed, setDisplayMessagePopup);
   }, [order_id]);
 
-
-  //sending a review 
-  async function handleSubmit(e) {
-    e.preventDefault();
-    //checking that the review is valid 
-    if (
-      !isFormValid ||
-      !Number.isInteger(order_id) ||
-      order_id <= 0 ||
-      alreadyReviewed !== false
-    )
-      return;
+  //sending the review and displaying the response message
+  async function submitReview() {
     try {
-      //creating new review 
-      const response = await fetch("/api/orderReview", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          order_id,
-          rating,
-          comment,
-        }),
-      });
+      //creating new review
+      const response = await submitReviewReq(order_id, rating, comment);
       if (response.ok) setAlreadyReviewed(true);
       const data = await response.json();
       setDisplayMessagePopup({
@@ -89,6 +80,21 @@ function OrderReview() {
       });
     }
   }
+
+  //validating and submitting the review form
+  async function handleSubmit(e) {
+    e.preventDefault();
+    //checking that the review is valid
+    if (
+      !isFormValid ||
+      !Number.isInteger(order_id) ||
+      order_id <= 0 ||
+      alreadyReviewed !== false
+    )
+      return;
+    await submitReview();
+  }
+
   return (
     <div className={styles.container}>
       <Title text="RATE YOUR EXPERIENCE" />

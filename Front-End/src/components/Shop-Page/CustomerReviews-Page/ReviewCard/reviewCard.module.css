@@ -1,3 +1,7 @@
+/* reviewCard.module.css */
+/* responsible for styling an individual customer review card. */
+/* defines the rating, comment, customer label and responsive layout. */
+
 .reviewCard {
   display: flex;
   flex-direction: column;
@@ -5,7 +9,6 @@
 
   min-width: 0;
   min-height: 210px;
-  height: 100%;
 
   padding: 22px 20px;
 
@@ -25,6 +28,7 @@
 
 .stars {
   display: flex;
+  flex-shrink: 0;
   gap: 4px;
 
   color: #ad7949;
@@ -34,10 +38,12 @@
 .date {
   color: #96745e;
   font-size: 11px;
+  white-space: nowrap;
 }
 
 .comment {
   flex: 1;
+  min-width: 0;
   margin: 0;
 
   color: #4b1426;
@@ -60,9 +66,26 @@
   text-transform: uppercase;
 }
 
+/* Responsive */
+
 @media (max-width: 600px) {
   .reviewCard {
     min-height: 180px;
     padding: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .reviewCard {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .top {
+    gap: 8px;
+  }
+
+  .footer {
+    padding-top: 10px;
   }
 }

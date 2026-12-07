@@ -1,5 +1,10 @@
+//Description.jsx
+//responsible for displaying the product description and materials.
+//renders the description text and the list of product materials.
+
 import styles from "./description.module.css";
 
+//displaying the product description and materials
 function Description({ text, materials }) {
   return (
     <div className={styles.description}>

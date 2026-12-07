@@ -1,63 +1,22 @@
+/* orderSummaryClientDetails.module.css */
+/* responsible for styling the client details form. */
+/* defines the form fields, action buttons and responsive layout. */
 
 .container {
   width: 100%;
-  height: auto;
+  min-width: 0;
   padding: 28px;
+  box-sizing: border-box;
 
   background-color: #f6f0e9;
   border: 1px solid #e8d7d2;
   border-radius: 8px;
 
   box-shadow: 0 4px 18px rgba(25, 5, 13, 0.1);
-  box-sizing: border-box;
 
   display: flex;
   flex-direction: column;
 }
-
-.fields {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.form {
-  display: flex;
-  flex-direction: column;
-  gap: 26px;
-}
-
-@media (max-width: 650px) {
-  .fields {
-    grid-template-columns: 1fr;
-  }
-}
-
-
-.actions {
-  display: grid;
-  grid-template-columns: 170px minmax(0, 1fr);
-  gap: 12px;
-  width: 100%;
-}
-
-.backButton {
-  background-color: transparent;
-  border: 1px solid #6b2939;
-  color: #4b1426;
-}
-
-.backButton:not(:disabled):hover {
-  background-color: #e8d7d2;
-  color: #4b1426;
-}
-
-.paymentButton {
-  background-color: #4b1426;
-  border: 1px solid #4b1426;
-  color: #f6f0e9;
-}
-
 
 .title {
   margin: 0 0 25px;
@@ -68,4 +27,127 @@
   letter-spacing: 1px;
 
   color: #4b1426;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+
+  min-width: 0;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.field {
+  min-width: 0;
+}
+
+.save {
+  min-width: 0;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 12px;
+
+  width: 100%;
+}
+
+.singleAction {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.backButton,
+.paymentButton {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  white-space: normal;
+}
+
+.backButton {
+  background-color: transparent;
+  border: 1px solid #6b2939;
+  color: #4b1426;
+}
+
+.paymentButton {
+  background-color: #4b1426;
+  border: 1px solid #4b1426;
+  color: #f6f0e9;
+}
+
+/* Hover */
+
+@media (hover: hover) and (pointer: fine) {
+  .backButton:not(:disabled):hover {
+    background-color: #e8d7d2;
+    color: #4b1426;
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 1024px) {
+  .container {
+    padding: 22px;
+  }
+
+  .fields {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 650px) {
+  .container {
+    padding: 20px;
+  }
+
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form {
+    gap: 22px;
+  }
+
+  .backButton,
+  .paymentButton {
+    height: auto;
+    min-height: 44px;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 16px;
+  }
+
+  .title {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+
+  .fields {
+    gap: 14px;
+  }
+
+  .form {
+    gap: 20px;
+  }
+
+  .actions {
+    gap: 10px;
+  }
 }

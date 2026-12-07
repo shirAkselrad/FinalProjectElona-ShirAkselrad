@@ -1,12 +1,20 @@
+//RecoveryTimer.jsx
+//responsible for displaying the recovery code countdown timer.
+//calculates the remaining time and notifies the parent when the code expires.
+
 import { useEffect, useState } from "react";
 import styles from "./recoveryTimer.module.css";
 
+//displaying and managing the recovery code timer
 function RecoveryTimer({ expiresAt, onExpire }) {
   const [remainingSeconds, setRemainingSeconds] = useState(0); //time left
+
+  //starting the countdown and cleaning up the timer
   useEffect(() => {
     if (!expiresAt) return;
     let notified = false; //protecting for starting the time over again
 
+    //updating the remaining time and checking for expiration
     function updateTimer() {
       //calculting the remaining time
       const remaining = Math.max(0, Math.ceil((expiresAt - Date.now()) / 1000));

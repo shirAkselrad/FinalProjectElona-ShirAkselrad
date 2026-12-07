@@ -1,43 +1,55 @@
-
 .overlay {
   position: fixed;
   inset: 0;
-
-  background-color: rgba(0, 0, 0, 0.4);
 
   display: flex;
   justify-content: center;
   align-items: center;
 
-  padding: 30px;
+  padding: clamp(10px, 3vw, 30px);
   box-sizing: border-box;
+
+  background-color: rgba(0, 0, 0, 0.4);
 
   z-index: 1000;
 }
 
+/* Category popup */
+
 .popup {
   position: relative;
 
-  width: 600px;
-  max-width: 95vw;
+  width: 100%;
+  max-width: 600px;
+  min-width: 0;
+
   max-height: calc(100vh - 60px);
+  max-height: calc(100dvh - clamp(20px, 6vw, 60px));
+
+  padding:
+    clamp(40px, 5vw, 50px)
+    clamp(20px, 5vw, 55px)
+    clamp(25px, 4vw, 40px);
+
+  box-sizing: border-box;
 
   background-color: #fbf8f5;
 
-  padding: 50px 55px 40px;
-  box-sizing: border-box;
+  border: 1px solid #c4aa96;
+  outline: 1px solid #c4aa96;
+  outline-offset: -7px;
 
   overflow-y: auto;
   overflow-x: hidden;
-   border: 1px solid #c4aa96;
-  outline: 1px solid #c4aa96;
-  outline-offset: -7px;
 }
+
+/* Close button */
 
 .closeBtn {
   position: absolute;
-  top: 20px;
-  right: 25px;
+
+  top: clamp(12px, 2vw, 20px);
+  right: clamp(12px, 2.5vw, 25px);
 
   width: fit-content;
   height: fit-content;
@@ -45,33 +57,56 @@
   z-index: 10;
 }
 
+/* Popup title */
+
 .title {
+  margin: 0 0 clamp(24px, 3vw, 34px);
+  padding-right: 36px;
+
   color: #2d1e14;
-  font-size: 24px;
+
+  font-size: clamp(20px, 2.5vw, 24px);
   font-weight: 600;
   letter-spacing: 0.5px;
-  margin: 0 0 34px;
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
 }
+
+/* Category form */
 
 .content {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: clamp(20px, 3vw, 28px);
 }
+
+/* Popup footer */
 
 .footer {
   display: flex;
   justify-content: flex-end;
-  margin-top: 30px;
-  padding-top: 20px;
+
+  margin-top: clamp(22px, 3vw, 30px);
+  padding-top: clamp(16px, 2vw, 20px);
+
   border-top: 1px solid #e7dad0;
 }
+
+/* Save button */
 
 .saveBtn {
   width: fit-content;
   min-width: 115px;
+  max-width: 100%;
   height: 38px;
+
   padding: 0 22px;
+  box-sizing: border-box;
 
   font-size: 11px;
   font-weight: 500;
@@ -79,6 +114,7 @@
 
   background-color: #241710;
   color: #fbf8f5;
+
   border: 1px solid #241710;
 
   transition:
@@ -90,4 +126,34 @@
   background-color: #493328;
   border-color: #493328;
   color: #fbf8f5;
+}
+
+.saveBtn:focus-visible {
+  outline: 2px solid #241710;
+  outline-offset: 3px;
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .popup {
+    padding: 50px 20px 25px;
+  }
+
+  .footer {
+    justify-content: center;
+  }
+
+  .saveBtn {
+    width: 100%;
+    height: 44px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .saveBtn {
+    transition: none;
+  }
 }

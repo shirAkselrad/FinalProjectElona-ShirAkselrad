@@ -1,5 +1,10 @@
+/* productsOnSale.module.css */
+/* responsible for styling the products on sale screen. */
+/* defines the header, layout and empty sales message. */
+
 .container {
   width: 100%;
+  min-width: 0;
   box-sizing: border-box;
 }
 
@@ -25,6 +30,7 @@
 .emptySales {
   width: 100%;
   min-height: 190px;
+  box-sizing: border-box;
 
   display: flex;
   flex-direction: column;
@@ -33,6 +39,7 @@
   gap: 10px;
 
   text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .emptyIcon {
@@ -52,4 +59,21 @@
   margin: 0;
   font-size: 12px;
   color: #9a8274;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .header {
+    margin-bottom: 20px;
+  }
+
+  .header h2 {
+    font-size: 22px;
+  }
+
+  .emptySales {
+    min-height: 160px;
+    padding: 16px 10px;
+  }
 }

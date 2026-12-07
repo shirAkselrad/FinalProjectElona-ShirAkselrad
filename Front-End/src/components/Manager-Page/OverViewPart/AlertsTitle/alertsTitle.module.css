@@ -1,32 +1,42 @@
 .alertsTitle {
-  width: 100%;
-
   display: flex;
   align-items: center;
 
-  gap: 12px;
+  width: 100%;
+  min-width: 0;
+
+  gap: clamp(8px, 1.2vw, 12px);
 }
+
+/* Title marker */
 
 .marker {
   width: 3px;
   height: 18px;
+  flex-shrink: 0;
 
   background-color: #c98b35;
-
-  flex-shrink: 0;
 }
+
+/* Title text */
 
 .text {
+  min-width: 0;
+
   color: #2d211a;
 
-  font-size: 13px;
-  letter-spacing: 2px;
+  font-size: clamp(12px, 1.2vw, 13px);
+  letter-spacing: clamp(1px, 0.2vw, 2px);
+  line-height: 1.5;
 
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
+
+/* Decorative line */
 
 .line {
   flex: 1;
+  min-width: 12px;
   height: 1px;
 
   background-color: #e2d8cf;

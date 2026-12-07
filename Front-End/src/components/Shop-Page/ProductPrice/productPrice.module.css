@@ -1,43 +1,93 @@
+/* productPrice.module.css */
+/* responsible for styling product prices and discounted prices. */
+/* defines price typography and responsive layout. */
 
 .container {
+  min-width: 0;
+  max-width: 100%;
+
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 14px;
 }
+
 .label {
   margin: 0;
+
   font-family: "Libre Baskerville", serif;
   font-size: 10px;
   font-weight: 400;
   letter-spacing: 1.5px;
+
   color: #765563;
 }
-.price {
+
+.price,
+.oldPrice,
+.discountPrice {
   margin: 0;
+
   font-family: "Playfair Display", serif;
+  white-space: nowrap;
+}
+
+.price,
+.discountPrice {
   font-size: 22px;
   font-weight: 500;
+}
+
+.price {
   color: #4b1426;
 }
 
 .oldPrice {
-  margin: 0;
-  font-family: "Playfair Display", serif;
   font-size: 17px;
   font-weight: 400;
+
   color: #997783;
 
   text-decoration: line-through;
-  text-decoration-color: #997783;
   text-decoration-thickness: 1px;
 }
 
-
 .discountPrice {
-  margin: 0;
-  font-family: "Playfair Display", serif;
-  font-size: 22px;
-  font-weight: 500;
   color: #6b2939;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .container {
+    gap: 10px;
+  }
+
+  .price,
+  .discountPrice {
+    font-size: 20px;
+  }
+
+  .oldPrice {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    gap: 8px;
+  }
+
+  .label {
+    letter-spacing: 1px;
+  }
+
+  .price,
+  .discountPrice {
+    font-size: 19px;
+  }
+
+  .oldPrice {
+    font-size: 15px;
+  }
 }

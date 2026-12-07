@@ -1,8 +1,11 @@
-
+/* productImg.module.css */
+/* responsible for styling product images and image placeholders. */
+/* defines image overlays, hover effects and responsive image dimensions. */
 
 .imageContainer {
   width: 100%;
   height: 240px;
+  min-width: 0;
 
   position: relative;
   overflow: hidden;
@@ -34,6 +37,9 @@
   align-items: center;
   justify-content: center;
 
+  padding: 10px;
+  box-sizing: border-box;
+
   background-color: rgba(75, 20, 38, 0.45);
   opacity: 0;
 
@@ -41,23 +47,20 @@
 }
 
 .imageOverlay span {
-  color: #f6f0e9;
+  max-width: 100%;
+  padding: 12px 20px;
+  box-sizing: border-box;
+
+  border: 1px solid #e8d7d2;
 
   font-family: "Libre Baskerville", serif;
   font-size: 11px;
   font-weight: 400;
   letter-spacing: 2px;
 
-  padding: 12px 20px;
-  border: 1px solid #e8d7d2;
-}
-
-.imageContainer:hover .imageOverlay {
-  opacity: 1;
-}
-
-.imageContainer:hover .productImage {
-  transform: scale(1.03);
+  color: #f6f0e9;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .emptyImage {
@@ -68,6 +71,7 @@
   align-items: center;
   justify-content: center;
 
+  padding: 12px;
   box-sizing: border-box;
 
   background-color: #f6f0e9;
@@ -77,18 +81,88 @@
 }
 
 .emptyImage span {
-  color: #765563;
-
   font-family: "Libre Baskerville", serif;
   font-size: 11px;
   font-weight: 400;
   letter-spacing: 1.5px;
   line-height: 1.8;
+
+  color: #765563;
+  overflow-wrap: anywhere;
 }
+
+/* Hover */
+
+@media (hover: hover) and (pointer: fine) {
+  .imageContainer:hover .imageOverlay {
+    opacity: 1;
+  }
+
+  .imageContainer:hover .productImage {
+    transform: scale(1.03);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .imageContainer {
+    height: 220px;
+  }
+
+  .imageOverlay span {
+    padding: 10px 14px;
+    letter-spacing: 1.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .imageContainer {
+    height: 200px;
+  }
+
+  .imageOverlay span,
+  .emptyImage span {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+}
+
+@media (max-width: 360px) {
+  .imageContainer {
+    height: 180px;
+  }
+}
+
+/* Touch devices */
+
+@media (hover: none) {
+  .imageOverlay {
+    inset: 0 0 auto;
+    opacity: 1;
+
+    padding: 8px;
+    background-color: rgba(75, 20, 38, 0.65);
+  }
+
+  .imageOverlay span {
+    padding: 5px;
+    border: none;
+
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+}
+
+/* Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
   .productImage,
   .imageOverlay {
     transition: none;
+  }
+
+  .imageContainer:hover .productImage {
+    transform: none;
   }
 }

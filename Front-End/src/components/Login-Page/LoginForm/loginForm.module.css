@@ -1,70 +1,74 @@
-
 .loginForm {
   width: 100%;
   max-width: 460px;
+  min-width: 0;
+
   margin: 0 auto;
-  padding: 25px 0;
+  padding: clamp(15px, 2.5vw, 25px) 0;
+
+  box-sizing: border-box;
 }
+
+/* Back to shop */
 
 .back {
-  margin-bottom: 30px;
+  margin-bottom: clamp(26px, 3vw, 30px);
 }
 
+/* Login form */
+
 .form {
-  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  margin-top: 42px;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: clamp(20px, 2.5vw, 24px);
+  margin-top: clamp(32px, 4vw, 42px);
 }
+
+/* Forgot password */
 
 .forgot {
   display: flex;
   justify-content: flex-end;
+
   margin-top: -12px;
 }
 
+/* Login button */
+
 .signIn {
   width: 100%;
+  min-width: 0;
+
   margin-top: 12px;
 }
+
+/* Registration link */
 
 .account {
   display: flex;
   justify-content: center;
+
+  width: 100%;
+  min-width: 0;
+
   margin-top: 2px;
 }
+
+/* Tablet */
 
 @media (max-width: 768px) {
   .loginForm {
     max-width: 440px;
-    padding: 20px 0;
-  }
-
-  .back {
-    margin-bottom: 28px;
-  }
-
-  .form {
-    margin-top: 36px;
-    gap: 22px;
   }
 }
 
+/* Mobile */
+
 @media (max-width: 480px) {
-  .loginForm {
-    padding: 15px 0;
-  }
-
-  .back {
-    margin-bottom: 26px;
-  }
-
-  .form {
-    margin-top: 32px;
-    gap: 20px;
-  }
-
   .forgot {
     margin-top: -8px;
   }

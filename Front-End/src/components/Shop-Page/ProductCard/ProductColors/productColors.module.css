@@ -1,13 +1,21 @@
+/* productColors.module.css */
+/* responsible for styling the available product colors. */
+/* defines the color label, color indicators and responsive layout. */
 
 .container {
+  min-width: 0;
+
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 14px;
 
   margin-top: 12px;
 }
 
 .label {
+  flex-shrink: 0;
+
   font-family: "Libre Baskerville", serif;
   font-size: 10px;
   font-weight: 400;
@@ -17,6 +25,9 @@
 }
 
 .colors {
+  min-width: 0;
+  max-width: 100%;
+
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -26,6 +37,7 @@
 .color {
   width: 18px;
   height: 18px;
+  flex-shrink: 0;
 
   border-radius: 50%;
   border: 1px solid #c9a9ad;
@@ -33,4 +45,21 @@
   box-sizing: border-box;
 
   box-shadow: 0 0 0 2px #f6f0e9;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .container {
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .label {
+    letter-spacing: 1px;
+  }
+
+  .colors {
+    gap: 7px;
+  }
 }

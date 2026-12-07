@@ -1,17 +1,38 @@
+/* productsGrid.module.css */
+/* responsible for displaying the product cards in a grid layout. */
+/* adjusts the grid columns and spacing according to the available width. */
+
 .productsGrid {
   width: 100%;
   max-width: 960px;
+  min-width: 0;
 
   margin: 0 auto;
+  box-sizing: border-box;
 
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
 
   column-gap: 30px;
   row-gap: 40px;
 }
 
+.productsGrid > * {
+  min-width: 0;
+}
+
+/* Small desktop */
+
+@media (max-width: 1200px) {
+  .productsGrid {
+    column-gap: 24px;
+    row-gap: 32px;
+  }
+}
+
 /* Tablet */
+
 @media (max-width: 900px) {
   .productsGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -20,10 +41,35 @@
 }
 
 /* Mobile */
+
 @media (max-width: 600px) {
   .productsGrid {
-    grid-template-columns: 1fr;
-    gap: 30px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+
     max-width: 340px;
+  }
+}
+
+@media (max-width: 400px) {
+  .productsGrid {
+    gap: 20px;
+  }
+}
+
+/* Available container width */
+
+@container shopProducts (max-width: 780px) {
+  .productsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+@container shopProducts (max-width: 520px) {
+  .productsGrid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 340px;
+    gap: 24px;
   }
 }

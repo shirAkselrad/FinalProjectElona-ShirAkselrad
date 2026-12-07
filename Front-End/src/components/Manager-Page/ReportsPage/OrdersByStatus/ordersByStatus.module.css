@@ -1,8 +1,10 @@
-
 .ordersByStatus {
   width: 100%;
+  min-width: 0;
   box-sizing: border-box;
-  padding: 25px 30px;
+
+  padding: clamp(18px, 2.5vw, 25px) clamp(16px, 3vw, 30px);
+
   background-color: #fffdfb;
   border: 1px solid #e5d8d2;
 }
@@ -12,37 +14,61 @@
 .chartHeader {
   margin-bottom: 20px;
   padding-bottom: 15px;
+
   border-bottom: 1px solid #e5d8d2;
 }
 
 .chartTitle {
   margin: 0;
+
   color: #4b1426;
-  font-size: 16px;
+
+  font-size: clamp(13px, 1.5vw, 16px);
   font-weight: 600;
   letter-spacing: 1.5px;
+  line-height: 1.5;
 }
 
 .chartSubtitle {
   margin: 8px 0 0;
+
   color: #a18b7d;
+
   font-size: 12px;
+  line-height: 1.6;
 }
 
 /* Chart */
 
 .chartContainer {
   width: 100%;
+  min-width: 0;
   height: 400px;
 }
 
+.chartWrapper {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+}
+
 .noResults {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 150px;
+  margin: 0;
+
   text-align: center;
+
   color: #a18b7d;
   font-size: 13px;
 }
 
-/* Status colors */
+/* Status Colors */
 
 .processing {
   --status-color: #c28b77;
@@ -69,13 +95,15 @@
   --status-color: #76503a;
 }
 
+/* Pie Slices */
+
 .statusSlice {
   fill: var(--status-color) !important;
   stroke: #fffdfb;
   stroke-width: 2px;
 }
 
-/* Labels */
+/* Chart Labels */
 
 .ordersByStatus :global(.recharts-pie-label-text) {
   fill: #4b1426;
@@ -87,31 +115,35 @@
   stroke: #b77d85;
 }
 
-/* Total */
-
-/* Total orders inside donut */
+/* Total Orders */
 
 .chartCenter {
   position: absolute;
   top: 50%;
   left: 50%;
+
   transform: translate(-50%, -50%);
+
   display: flex;
   flex-direction: column;
   align-items: center;
+
   gap: 6px;
   text-align: center;
+
   pointer-events: none;
 }
 
 .chartCenter span {
   color: #a18b7d;
+
   font-size: 11px;
   letter-spacing: 1px;
 }
 
 .chartCenter strong {
   color: #4b1426;
+
   font-size: 24px;
   font-weight: 600;
 }
@@ -121,15 +153,20 @@
 .legend {
   display: flex;
   justify-content: center;
+  align-items: center;
   flex-wrap: wrap;
+
   gap: 20px;
 }
 
 .legendItem {
   display: flex;
   align-items: center;
+
   gap: 8px;
+
   color: #59443f;
+
   font-size: 11px;
   letter-spacing: 0.5px;
 }
@@ -141,7 +178,9 @@
 .legendColor {
   width: 11px;
   height: 11px;
+
   flex-shrink: 0;
+
   background-color: var(--status-color);
 }
 
@@ -150,6 +189,7 @@
 .ordersByStatus :global(.recharts-default-tooltip) {
   background-color: #fffdfb !important;
   border: 1px solid #e5d8d2 !important;
+
   box-shadow: 0 4px 15px rgba(75, 20, 38, 0.08);
 }
 
@@ -158,25 +198,69 @@
   font-weight: 600;
 }
 
+/* Tablet */
+
+@media (max-width: 900px) {
+  .chartContainer {
+    height: 420px;
+  }
+
+  .legend {
+    gap: 16px;
+  }
+}
+
+/* Mobile */
+
 @media (max-width: 650px) {
   .ordersByStatus {
     padding: 18px;
   }
 
-.chartContainer {
-  width: 100%;
-  height: 400px;
-  position: relative;
+  .chartHeader {
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+  }
+
+  .chartContainer {
+    height: 400px;
+  }
+
+  .legend {
+    gap: 14px;
+  }
+
+  .legendItem {
+    font-size: 10px;
+    gap: 6px;
+  }
 }
+
+/* Small Mobile */
+
+@media (max-width: 380px) {
+  .ordersByStatus {
+    padding: 14px 10px;
+  }
+
+  .chartContainer {
+    height: 380px;
+  }
+
+  .chartSubtitle {
+    font-size: 11px;
+  }
+
+  .ordersByStatus :global(.recharts-pie-label-text) {
+    font-size: 9px;
+  }
 
   .legend {
     gap: 12px;
   }
-}
 
-
-.chartWrapper {
-  width: 100%;
-  height: 100%;
-  position: relative;
+  .legendColor {
+    width: 9px;
+    height: 9px;
+  }
 }

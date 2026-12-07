@@ -1,11 +1,16 @@
+/* amount.module.css */
+/* responsible for styling the cart header. */
+/* defines the header layout, item count and responsive design. */
 
 .amount {
   width: 100%;
+  min-width: 0;
   box-sizing: border-box;
 
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
 
   padding: 24px;
 
@@ -14,6 +19,7 @@
 }
 
 .title {
+  min-width: 0;
   margin: 0;
 
   font-family: "Libre Baskerville", serif;
@@ -22,10 +28,39 @@
   letter-spacing: 2px;
 
   color: #4b1426;
+  overflow-wrap: anywhere;
 }
 
 .title span {
   margin-left: 5px;
   letter-spacing: 1px;
   color: #997783;
+  white-space: nowrap;
+}
+
+.amount > :last-child {
+  flex-shrink: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .amount {
+    padding: 18px 16px;
+  }
+
+  .title {
+    letter-spacing: 1.5px;
+  }
+}
+
+@media (max-width: 360px) {
+  .amount {
+    padding: 15px 12px;
+    gap: 8px;
+  }
+
+  .title {
+    letter-spacing: 1px;
+  }
 }

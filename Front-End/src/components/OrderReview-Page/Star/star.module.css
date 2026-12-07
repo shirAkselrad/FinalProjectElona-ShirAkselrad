@@ -1,17 +1,54 @@
+/* star.module.css */
+/* responsible for styling an individual rating star. */
+/* defines the star appearance, alignment, hover animation and responsive design. */
+
 .star {
   border: none;
   background: transparent;
   color: #c29a58;
+
   font-size: 38px;
   cursor: pointer;
   padding: 4px;
-  transition: transform 0.2s ease;
-    display: flex;
+
+  display: flex;
   justify-content: center;
   gap: 10px;
   margin: 5px 0 0;
+
+  transition: transform 0.2s ease;
 }
 
-.star:hover {
-  transform: scale(1.15);
+/* Hover animation */
+
+@media (hover: hover) and (pointer: fine) {
+  .star:hover {
+    transform: scale(1.15);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .star {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .star {
+    font-size: 28px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .star {
+    transition: none;
+  }
+
+  .star:hover {
+    transform: none;
+  }
 }

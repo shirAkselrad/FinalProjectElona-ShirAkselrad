@@ -1,9 +1,17 @@
+/* recoveryTimer.module.css */
+/* responsible for styling the recovery code countdown timer. */
+/* defines the timer alignment, remaining time and expiration message. */
 
 .timer {
+  width: 100%;
+  min-width: 0;
+
   display: flex;
   justify-content: center;
   align-items: center;
   margin-top: 8px;
+
+  text-align: center;
 }
 
 .timer p {
@@ -11,6 +19,8 @@
   color: #80606b;
   font-family: "Libre Baskerville", serif;
   font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 .timer span {
@@ -19,6 +29,7 @@
   font-size: 15px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .timer .expired {

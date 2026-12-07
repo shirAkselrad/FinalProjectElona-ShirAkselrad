@@ -1,7 +1,13 @@
+//RecoveryCodeInput.jsx
+//responsible for managing the six-digit verification code input.
+//handles digit changes, keyboard navigation, paste events and input focus.
+
 import { useRef, useState, useEffect } from "react";
 import styles from "./recoveryCodeInput.module.css";
 import RecoveryCodeBox from "../RecoveryCodeBox/RecoveryCodeBox.jsx";
+import { handleKeyDown, handlePaste } from "./recoveryCodeInput.js";
 
+//managing the verification code input
 function RecoveryCodeInput({ value, onChange, onBlur, error }) {
   const inputRefs = useRef([]);
 
@@ -50,61 +56,6 @@ function RecoveryCodeInput({ value, onChange, onBlur, error }) {
     }
   }
 
-  //handling keyboard actions
-  function handleKeyDown(e, index) {
-    if (e.key === "Backspace" || e.key === "Delete") {
-      e.preventDefault();
-
-      const updatedDigits = [...digits];
-
-      if (digits[index]) {
-        updatedDigits[index] = "";
-        updateDigits(updatedDigits);
-      } else if (e.key === "Backspace" && index > 0) {
-        updatedDigits[index - 1] = "";
-        updateDigits(updatedDigits);
-        focusBox(index - 1);
-      }
-    }
-
-    if (e.key === "ArrowLeft") {
-      e.preventDefault();
-      focusBox(index - 1);
-    }
-
-    if (e.key === "ArrowRight") {
-      e.preventDefault();
-      focusBox(index + 1);
-    }
-  }
-
-  //pasting a verification code
-  function handlePaste(e, index) {
-    e.preventDefault();
-
-    const pastedCode = e.clipboardData
-      .getData("text")
-      .replace(/\D/g, "")
-      .slice(0, 6);
-
-    if (!pastedCode) return;
-
-    const updatedDigits =
-      pastedCode.length === 6 ? Array(6).fill("") : [...digits];
-
-    const startIndex = pastedCode.length === 6 ? 0 : index;
-
-    pastedCode.split("").forEach((digit, i) => {
-      if (startIndex + i < 6) {
-        updatedDigits[startIndex + i] = digit;
-      }
-    });
-
-    updateDigits(updatedDigits);
-
-    focusBox(Math.min(startIndex + pastedCode.length, 5));
-  }
-
   //checking blur only when leaving the entire code container
   function handleBlur(e) {
     if (!e.currentTarget.contains(e.relatedTarget)) {
@@ -126,8 +77,12 @@ function RecoveryCodeInput({ value, onChange, onBlur, error }) {
               inputRefs.current[index] = element;
             }}
             onChange={(e) => handleChange(e, index)}
-            onKeyDown={(e) => handleKeyDown(e, index)}
-            onPaste={(e) => handlePaste(e, index)}
+            onKeyDown={(e) =>
+              handleKeyDown(e, index, digits, updateDigits, focusBox)
+            }
+            onPaste={(e) =>
+              handlePaste(e, index, digits, updateDigits, focusBox)
+            }
             error={error}
           />
         ))}

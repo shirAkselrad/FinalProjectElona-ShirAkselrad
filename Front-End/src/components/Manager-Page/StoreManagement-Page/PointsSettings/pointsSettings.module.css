@@ -1,6 +1,12 @@
+/* pointsSettings.module.css */
+/* responsible for styling the loyalty points settings screen. */
+/* defines the form layout, save button, informational note and responsive design. */
+
 .container {
   width: 100%;
+  min-width: 0;
   padding: 28px;
+
   background-color: #ffffff;
   border: 1px solid #e4d8ce;
   box-sizing: border-box;
@@ -46,17 +52,12 @@
   padding: 12px 24px;
 }
 
-@media (max-width: 800px) {
-  .fields {
-    grid-template-columns: 1fr;
-  }
-}
-
-
 .pointsNote {
   display: inline-block;
   width: fit-content;
   max-width: 100%;
+  box-sizing: border-box;
+
   margin-top: 16px;
   padding: 10px 16px;
 
@@ -67,9 +68,48 @@
   color: #76503a;
   font-size: 13px;
   line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 .pointsNote strong {
   color: #4b1426;
   font-weight: 600;
+}
+
+/* Responsive */
+
+@media (max-width: 800px) {
+  .container {
+    padding: 22px;
+  }
+
+  .fields {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 16px;
+  }
+
+  .header {
+    margin-bottom: 20px;
+  }
+
+  .header h2 {
+    font-size: 21px;
+  }
+
+  .actions button {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .pointsNote {
+    width: 100%;
+    padding: 10px 12px;
+  }
 }

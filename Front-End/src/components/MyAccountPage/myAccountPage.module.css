@@ -1,6 +1,12 @@
+/* myAccountPage.module.css */
+/* responsible for styling the user's account page. */
+/* defines the page layout, background, content alignment and responsive design. */
+
 .container {
   min-height: 80vh;
+  min-width: 0;
   padding: 60px 24px 90px;
+
   background-color: #f6f0e9;
 
   display: flex;
@@ -12,4 +18,19 @@
 .content {
   width: 100%;
   max-width: 850px;
+  min-width: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .container {
+    padding: 40px 20px 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 30px 15px 40px;
+  }
 }

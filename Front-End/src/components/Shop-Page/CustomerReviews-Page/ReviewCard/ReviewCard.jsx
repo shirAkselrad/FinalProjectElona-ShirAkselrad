@@ -1,6 +1,11 @@
+//ReviewCard.jsx
+//responsible for displaying an individual customer review.
+//displays the star rating, review date, comment and customer label.
+
 import styles from "./reviewCard.module.css";
 import { FaStar, FaRegStar } from "react-icons/fa";
 
+//displaying an individual customer review
 function ReviewCard({ review }) {
   const stars = [1, 2, 3, 4, 5];
 

@@ -1,23 +1,22 @@
-import { useState } from "react";
+//ReportPreviewPopup.jsx
+//responsible for displaying the PDF report preview.
+
 import styles from "./reportPreviewPopup.module.css";
+
 import Remove from "../../../General/Remove/Remove";
 import GeneralBtn from "../../../General/GeneralBtn/GeneralBtn";
 
+import useReportPreviewPopup from "./useReportPreviewPopup.js";
 
 function ReportPreviewPopup({ url, onClose }) {
-  const [loading, setLoading] = useState(true);
-
-  //downloading the report
-  function handleDownload() {
-    const separator = url.includes("?") ? "&" : "?";
-    window.location.href = `${url}${separator}download=true`;
-  }
+  const { loading, handleDownload, handleLoad } = useReportPreviewPopup(url);
 
   return (
     <div className={styles.overlay}>
       <div className={styles.popup}>
         <div className={styles.header}>
           <h2 className={styles.title}>Report Preview</h2>
+
           <Remove onClick={onClose} />
         </div>
 
@@ -33,8 +32,10 @@ function ReportPreviewPopup({ url, onClose }) {
             src={url}
             title="PDF Report Preview"
             className={styles.pdfPreview}
-            onLoad={() => setLoading(false)}
-            style={{ visibility: loading ? "hidden" : "visible" }}
+            onLoad={handleLoad}
+            style={{
+              visibility: loading ? "hidden" : "visible",
+            }}
           />
         </div>
 

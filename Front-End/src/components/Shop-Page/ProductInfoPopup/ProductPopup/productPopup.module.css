@@ -1,3 +1,6 @@
+/* productPopup.module.css */
+/* responsible for styling the product popup and its preview mode. */
+/* defines the popup layout, purchase section and responsive design. */
 
 .overlay {
   position: fixed;
@@ -13,20 +16,27 @@
 }
 
 /* Preview mode - without additional overlay */
+
 .previewWrapper {
   position: relative;
   width: 100%;
+  min-width: 0;
 }
 
 /* Shared popup design */
+
 .popup,
 .previewPopup {
   position: relative;
 
   width: 85%;
   max-width: 1100px;
+  min-width: 0;
   max-height: 90vh;
+  max-height: 90dvh;
+
   overflow-y: auto;
+  overscroll-behavior-y: contain;
 
   background-color: #f6f0e9;
   border-radius: 6px;
@@ -38,6 +48,7 @@
 }
 
 /* Decorative inner border */
+
 .popup::before {
   content: "";
   position: absolute;
@@ -49,10 +60,12 @@
   pointer-events: none;
 }
 
-Decorative star
+/* Decorative star */
+
 .popup::after {
   content: "✦";
   position: absolute;
+
   top: 3px;
   left: 50%;
   transform: translateX(-50%);
@@ -68,10 +81,13 @@ Decorative star
 
 .closeBtn {
   position: absolute;
+
   top: 19px;
   right: 22px;
   z-index: 2;
 }
+
+/* Product content */
 
 .content {
   display: grid;
@@ -79,18 +95,24 @@ Decorative star
   gap: 20px;
 }
 
+.content > * {
+  min-width: 0;
+}
+
 .productInfo {
   position: relative;
+
   display: flex;
   flex-direction: column;
-  flex: 1;
   min-width: 0;
+
   padding-left: 28px;
 }
 
 .productInfo::before {
   content: "";
   position: absolute;
+
   left: 0;
   top: 10%;
 
@@ -104,20 +126,28 @@ Decorative star
     #c9a9ad 80%,
     transparent
   );
+
+  pointer-events: none;
 }
+
+/* Purchase section */
 
 .purchaseSection {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 20px;
+
+  min-width: 0;
 }
 
 .quantityRow {
   display: grid;
-  grid-template-columns: 90px 1fr;
+  grid-template-columns: 90px minmax(0, 1fr);
   align-items: center;
   gap: 12px;
+
+  max-width: 100%;
 }
 
 .quantityLabel {
@@ -125,24 +155,18 @@ Decorative star
   font-size: 10px;
   font-weight: 400;
   letter-spacing: 1.5px;
+
   color: #765563;
 }
 
-.outOfStock {
-  width: 100%;
-  padding: 14px 20px;
-  text-align: center;
-
-  background-color: #e8d7d2;
-  color: #4b1426;
-  border: 1px solid #c9a9ad;
-
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 1.5px;
+.addToCartBtn {
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
 }
 
 /* Preview mode - preserve staff layout */
+
 .previewPopup {
   width: 100%;
   max-width: none;
@@ -155,36 +179,97 @@ Decorative star
   padding: 15px 0;
 }
 
-.previewPopup::before,
-.previewPopup::after {
-  display: none;
+/* Responsive */
+
+@media (max-width: 1024px) {
+  .popup {
+    width: 90%;
+    padding: 40px 32px;
+  }
+
+  .content {
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  }
+
+  .productInfo {
+    padding-left: 20px;
+  }
 }
 
 @media (max-width: 768px) {
   .popup {
     width: 95%;
-    padding: 35px 24px;
+    padding: 48px 24px 28px;
   }
 
-.content {
-  display: grid;
-  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
-  gap: 20px;
-}
+  .content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
 
-
-.productInfo {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-width: 0;
-
-  padding-left: 20px;
-}
-
+  .productInfo {
+    padding-left: 0;
+  }
 
   .productInfo::before {
     display: none;
+  }
+
+  .purchaseSection {
+    gap: 16px;
+  }
+
+  .addToCartBtn {
+    width: 100%;
+  }
+
+  .previewPopup {
+    padding-top: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .overlay {
+    padding: 12px;
+    box-sizing: border-box;
+  }
+
+  .popup {
+    width: 100%;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+
+    padding: 42px 18px 22px;
+  }
+
+  .popup::before {
+    inset: 8px;
+  }
+
+  .closeBtn {
+    top: 14px;
+    right: 16px;
+  }
+
+  .content {
+    gap: 20px;
+  }
+
+  .purchaseSection {
+    gap: 14px;
+  }
+
+  .quantityRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+
+/* Touch devices */
+
+@media (pointer: coarse) {
+  .addToCartBtn {
+    height: auto;
+    min-height: 44px;
   }
 }

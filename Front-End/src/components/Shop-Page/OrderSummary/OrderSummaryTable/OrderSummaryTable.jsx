@@ -1,6 +1,11 @@
+//OrderSummaryTable.jsx
+//responsible for displaying the order summary table.
+//renders order items, prices, quantities and calculated totals.
+
 import styles from "./orderSummaryTable.module.css";
 import OrderSummaryRow from "../OrderSummaryRow/OrderSummaryRow.jsx";
 
+//displaying the order summary table and its items
 function OrderSummaryTable({ items, isEditable = false, onQuantityChange }) {
   return (
     <div className={styles.orderSummaryTable}>
@@ -31,4 +36,5 @@ function OrderSummaryTable({ items, isEditable = false, onQuantityChange }) {
     </div>
   );
 }
+
 export default OrderSummaryTable;

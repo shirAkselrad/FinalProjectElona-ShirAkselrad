@@ -1,3 +1,6 @@
+//WelcomeRegisterLogin.jsx
+//responsible for displaying the welcome titles and decoration.
+
 import styles from "./welcomeRegisterLogin.module.css";
 
 function WelcomeRegisterLogin({ smallTitle, title, italicText }) {
@@ -10,9 +13,9 @@ function WelcomeRegisterLogin({ smallTitle, title, italicText }) {
       </h1>
 
       <div className={styles.decoration}>
-        <span className={styles.line}></span>
-        <span className={styles.diamond}></span>
-        <span className={styles.line}></span>
+        <span className={styles.line} />
+        <span className={styles.diamond} />
+        <span className={styles.line} />
       </div>
     </div>
   );

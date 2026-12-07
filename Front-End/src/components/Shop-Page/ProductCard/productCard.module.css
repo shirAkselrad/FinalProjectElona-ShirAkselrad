@@ -1,8 +1,15 @@
+/* productCard.module.css */
+/* responsible for styling the product card. */
+/* defines the card layout, stock indicator and responsive design. */
+
 .productCard {
+  min-width: 0;
+  box-sizing: border-box;
+
   background-color: #f6f0e9;
   border: 1px solid #d8b8b5;
-  outline: none;
   box-shadow: 0 6px 20px rgba(25, 5, 13, 0.12);
+
   overflow: hidden;
 
   display: flex;
@@ -13,17 +20,14 @@
     border-color 0.3s ease,
     box-shadow 0.3s ease;
 }
-.productCard:hover {
-  transform: translateY(-3px);
-  border-color: #a47783;
-  box-shadow: 0 12px 28px rgba(25, 5, 13, 0.2);
-}
 
 .imageContainer {
   position: relative;
+  min-width: 0;
 }
 
 .content {
+  min-width: 0;
   padding: 16px 16px 18px;
 
   display: flex;
@@ -33,9 +37,13 @@
 }
 
 .bottom {
+  min-width: 0;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
 
   margin-top: auto;
   padding-top: 14px;
@@ -50,15 +58,84 @@
   transform: translateX(-50%);
   z-index: 2;
 
+  max-width: calc(100% - 20px);
+  padding: 9px 18px;
+  box-sizing: border-box;
+
   background-color: rgba(246, 240, 233, 0.94);
   color: #4b1426;
-
-  padding: 9px 18px;
 
   font-family: "Libre Baskerville", serif;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 1.5px;
-  white-space: nowrap;
+
+  text-align: center;
+  overflow-wrap: anywhere;
   pointer-events: none;
+}
+
+/* Hover */
+
+@media (hover: hover) and (pointer: fine) {
+  .productCard:hover {
+    transform: translateY(-3px);
+    border-color: #a47783;
+    box-shadow: 0 12px 28px rgba(25, 5, 13, 0.2);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .content {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .bottom {
+    padding-top: 12px;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .content {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .bottom {
+    padding-top: 10px;
+  }
+
+  .outOfStock {
+    bottom: 10px;
+    padding: 7px 10px;
+
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+}
+
+@media (max-width: 360px) {
+  .content {
+    padding: 10px;
+  }
+
+  .bottom {
+    gap: 6px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .productCard {
+    transition: none;
+  }
+
+  .productCard:hover {
+    transform: none;
+  }
 }

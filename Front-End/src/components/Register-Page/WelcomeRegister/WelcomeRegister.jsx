@@ -1,5 +1,10 @@
+//WelcomeRegister.jsx
+//responsible for displaying the registration welcome section.
+//displays the welcome title and decorative elements.
+
 import styles from "./welcomeRegister.module.css";
 
+//displaying the registration welcome section
 function WelcomeRegister() {
   return (
     <div className={styles.container}>

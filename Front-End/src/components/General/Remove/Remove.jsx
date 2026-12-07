@@ -1,3 +1,6 @@
+//Remove.jsx
+//responsible for displaying a close button.
+
 import styles from "./remove.module.css";
 
 function Remove({ onClick, className = "" }) {

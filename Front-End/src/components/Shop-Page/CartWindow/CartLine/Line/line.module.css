@@ -1,6 +1,10 @@
+/* line.module.css */
+/* responsible for styling an individual shopping cart product row. */
+/* defines the product layout, quantity controls and responsive design. */
 
 .line {
   width: 100%;
+  min-width: 0;
   box-sizing: border-box;
 
   display: flex;
@@ -31,6 +35,11 @@
   margin-left: 0;
 }
 
+.quantity > *,
+.line > :last-child {
+  flex-shrink: 0;
+}
+
 .number {
   min-width: 16px;
   text-align: center;
@@ -40,4 +49,32 @@
   font-weight: 400;
 
   color: #4b1426;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .line {
+    padding: 20px 16px;
+    gap: 10px;
+  }
+
+  .product {
+    gap: 12px;
+  }
+
+  .quantity {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .line {
+    padding: 16px 12px;
+    gap: 8px;
+  }
+
+  .quantity {
+    gap: 8px;
+  }
 }

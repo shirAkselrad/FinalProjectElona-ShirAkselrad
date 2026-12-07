@@ -1,58 +1,20 @@
+//SalesByCategory.jsx
+//responsible for displaying sales by category chart.
+
 import styles from "./salesByCategory.module.css";
-import { useState, useEffect } from "react";
+
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
 
+import useSalesByCategory from "./useSalesByCategory.js";
+
 function SalesByCategory({ dateRange }) {
-  const [salesData, setSalesData] = useState([]);
-  const { from, to } = dateRange;
+  const { categories, types, totalSales } = useSalesByCategory(dateRange);
 
-  //getting for each category and category type the total price that has been paid for
-  async function getSalesByCategory() {
-    try {
-      const response = await fetch(
-        `/api/manager/salesByCategory?from=${from}&to=${to}`,
-        {
-          method: "GET",
-        },
-      );
-      if (!response.ok)
-        throw new Error(`HTTP error! status:${response.status}`);
-      const data = await response.json();
-      if (data.success) setSalesData(data.sales);
-    } catch (error) {
-      console.error("Error getting sales by category:", error);
-    }
-  }
-  useEffect(() => {
-    getSalesByCategory();
-  }, [from, to]);
-
-  //main categories
-  const categories = salesData.map((item) => ({
-    name: item.category,
-    value: Number(item.sales),
-  }));
-
-  //category types-outer ring
-  //category types - outer ring
-  const types = salesData.flatMap((category, categoryIndex) =>
-    category.types.map((type, typeIndex) => ({
-      name: type.type,
-      value: Number(type.sales),
-      categoryIndex,
-      typeIndex,
-    })),
-  );
-
-  //total sales price
-  const totalSales = categories.reduce(
-    (sum, category) => sum + category.value,
-    0,
-  );
   return (
     <div className={styles.salesByCategory}>
       <div className={styles.chartHeader}>
         <h3 className={styles.chartTitle}>SALES BY CATEGORY</h3>
+
         <p className={styles.chartSubtitle}>
           Sales distribution by category and type over the selected period
         </p>
@@ -111,6 +73,7 @@ function SalesByCategory({ dateRange }) {
         ) : (
           <p className={styles.noResults}>No sales data available.</p>
         )}
+
         {categories.length > 0 && (
           <div className={styles.chartCenter}>
             <span>TOTAL SALES</span>
@@ -127,6 +90,7 @@ function SalesByCategory({ dateRange }) {
                 styles[`palette${index % 12}`]
               }`}
             />
+
             <span>{category.name.toUpperCase()}</span>
           </div>
         ))}
@@ -134,4 +98,5 @@ function SalesByCategory({ dateRange }) {
     </div>
   );
 }
+
 export default SalesByCategory;

@@ -1,3 +1,7 @@
+//InfoPopup.jsx
+//responsible for displaying the product information popup.
+//combines the product image, description, materials and price.
+
 import styles from "./infoPopup.module.css";
 
 import Remove from "../../../General/CartWindow/CartLine/Remove/Remove.jsx";
@@ -6,6 +10,7 @@ import Description from "../Description/Description.jsx";
 import ProductPrice from "../../ProductPrice/ProductPrice.jsx";
 import Plus from "../../Plus/Plus.jsx";
 
+//displaying the product information popup
 function InfoPopup({ product, onClose }) {
   if (!product) return null;
 

@@ -1,5 +1,9 @@
+//StoreManagement.jsx
+//responsible for displaying the store management screen.
+//allows the manager to navigate between the different store settings.
+
 import styles from "./storeManagement.module.css";
-import SectionTitle from "../../../Employee-Page/SectionTitle/SectionTitle";
+
 import ShippingSettings from "../ShippingSettings/ShippingSettings.jsx";
 import PointsSettings from "../PointsSettings/PointsSettings.jsx";
 import GeneralPromotions from "../GeneralPromotions/GeneralPromotions.jsx";
@@ -9,6 +13,7 @@ import { useState } from "react";
 import CategoryBtn from "../../../Shop-Page/CategoryBtn/CategoryBtn.jsx";
 import VatSettings from "../VatSettings/VatSettings.jsx";
 
+//displaying the selected store management section
 function StoreManagement() {
   const { inventory, onSave, onRemove } = useOutletContext();
   const [selectedSection, setSelectedSection] = useState("shipping");

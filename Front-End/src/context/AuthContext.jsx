@@ -1,3 +1,7 @@
+//AuthContext.jsx
+//responsible for managing and sharing the authenticated user's information.
+//provides login, logout and user update functions through React Context.
+
 import { createContext, useContext, useEffect, useState } from "react";
 
 //creating a context which will be responsible of saving info and sharing info of the connected user
@@ -5,6 +9,7 @@ const AuthContext = createContext(null);
 
 //this component let other components get information of the current connected user
 //children- the components which gets the information
+//providing the authentication state and functions to all child components
 export function AuthProvider({ children }) {
   //user details
   const [user, setUser] = useState(null);
@@ -13,6 +18,7 @@ export function AuthProvider({ children }) {
 
   // Check if a user is already logged in (also gets user session info)
   useEffect(() => {
+    //checking the current user's login session
     async function checkUser() {
       try {
         const response = await fetch("/api/login/user");
@@ -37,11 +43,13 @@ export function AuthProvider({ children }) {
   }, []);
 
   // Save logged in user
+  //saving the logged-in user's details in the context
   function login(userData) {
     setUser(userData);
   }
 
   // Update logged in user details
+  //updating the current user's details without replacing the entire user object
   function updateUser(updatedDetails) {
     setUser((prevUser) =>
       prevUser ? { ...prevUser, ...updatedDetails } : null,
@@ -49,6 +57,7 @@ export function AuthProvider({ children }) {
   }
 
   // Log out user
+  //logging out the user through the server and clearing the context
   async function logout() {
     try {
       const response = await fetch("/api/header/logout", {
@@ -88,6 +97,7 @@ export function AuthProvider({ children }) {
   );
 }
 
+//providing access to the authentication context for other components
 export function useAuth() {
   return useContext(AuthContext);
 }

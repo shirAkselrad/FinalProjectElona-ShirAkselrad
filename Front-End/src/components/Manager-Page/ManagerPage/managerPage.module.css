@@ -1,23 +1,58 @@
-
 .managerPage {
   width: 100%;
+  min-width: 0;
   min-height: 100vh;
-  padding: 36px 0;
+
+  padding: clamp(20px, 3vw, 36px) 0;
   box-sizing: border-box;
+
   background-color: #fbf8f5;
 }
 
-.content {
-  width: 96%;
-  margin: 0 auto;
+/* Manager layout */
 
+.content {
   display: flex;
   align-items: flex-start;
-  gap: 20px;
+
+  width: 96%;
+  min-width: 0;
+  margin: 0 auto;
+
+  gap: clamp(14px, 2vw, 20px);
 }
+
+/* Management page content */
 
 .pageContent {
   flex: 1;
   min-width: 0;
   min-height: calc(100vh - 72px);
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 900px) {
+  .content {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .pageContent {
+    width: 100%;
+    min-height: 0;
+  }
+}
+
+/* Small mobile */
+
+@media (max-width: 480px) {
+  .managerPage {
+    padding: 16px 0;
+  }
+
+  .content {
+    width: 94%;
+    gap: 12px;
+  }
 }

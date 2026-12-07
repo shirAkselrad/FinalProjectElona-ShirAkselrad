@@ -1,6 +1,11 @@
+//GeneralPromotionsTable.jsx
+//responsible for displaying the general promotions table.
+//supports management and read-only display modes.
+
 import GeneralPromotionsRow from "../GeneralPromotionsRow/GeneralPromotionsRow.jsx";
 import styles from "./generalPromotionsTable.module.css";
 
+//displaying the general promotions table
 function GeneralPromotionsTable({
   promotions,
   onEdit,

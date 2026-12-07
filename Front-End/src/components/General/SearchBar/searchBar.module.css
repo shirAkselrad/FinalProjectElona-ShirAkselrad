@@ -1,13 +1,13 @@
-
 .searchBar {
-  width: 620px;
-  max-width: 100%;
-  height: 54px;
-
   display: flex;
   align-items: center;
 
-  padding: 0 20px;
+  width: 620px;
+  min-width: 0;
+  max-width: 100%;
+  height: 54px;
+
+  padding: 0 clamp(12px, 2vw, 20px);
   box-sizing: border-box;
 
   background-color: #f6f0e9;
@@ -21,22 +21,32 @@
     box-shadow 0.25s ease;
 }
 
+/* Focus */
+
 .searchBar:focus-within {
   border-color: #a47783;
   box-shadow: 0 0 0 3px rgba(232, 215, 210, 0.2);
 }
 
+/* Search icon */
+
 .searchIcon {
   font-size: 18px;
   color: #6b2939;
 
-  margin-right: 16px;
+  margin-right: clamp(8px, 1.5vw, 16px);
   flex-shrink: 0;
 }
 
+/* Search input */
+
 .searchInput {
+  flex: 1;
   width: 100%;
   min-width: 0;
+
+  padding: 0;
+  box-sizing: border-box;
 
   border: none;
   outline: none;
@@ -49,4 +59,29 @@
 
 .searchInput::placeholder {
   color: #997783;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .searchBar {
+    width: 100%;
+    height: 46px;
+  }
+
+  .searchInput {
+    font-size: 16px;
+  }
+
+  .searchIcon {
+    font-size: 16px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .searchBar {
+    transition: none;
+  }
 }

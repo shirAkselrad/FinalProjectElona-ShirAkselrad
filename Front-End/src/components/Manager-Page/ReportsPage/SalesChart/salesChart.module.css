@@ -1,8 +1,11 @@
 
 .salesChart {
   width: 100%;
+  min-width: 0;
   box-sizing: border-box;
+
   padding: 25px 30px;
+
   background-color: #fffdfb;
   border: 1px solid #e5d8d2;
 }
@@ -17,22 +20,29 @@
 
 .chartTitle {
   margin: 0;
+
   color: #4b1426;
+
   font-size: 16px;
   font-weight: 600;
   letter-spacing: 1.5px;
+  line-height: 1.5;
 }
 
 .chartSubtitle {
   margin: 8px 0 0;
+
   color: #a18b7d;
+
   font-size: 12px;
+  line-height: 1.6;
 }
 
 /* Chart */
 
 .chartContainer {
   width: 100%;
+  min-width: 0;
   height: 350px;
 }
 
@@ -87,7 +97,19 @@
   font-weight: 600;
 }
 
-/* Responsive */
+/* Tablet */
+
+@media (max-width: 900px) {
+  .salesChart {
+    padding: 22px;
+  }
+
+  .chartContainer {
+    height: 330px;
+  }
+}
+
+/* Mobile */
 
 @media (max-width: 650px) {
   .salesChart {
@@ -98,7 +120,40 @@
     height: 300px;
   }
 
+  .chartHeader {
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+  }
+
   .chartTitle {
     font-size: 14px;
+  }
+
+  .chartSubtitle {
+    font-size: 11px;
+  }
+
+  .chartAxis :global(.recharts-cartesian-axis-tick-value) {
+    font-size: 10px;
+  }
+}
+
+/* Small Mobile */
+
+@media (max-width: 380px) {
+  .salesChart {
+    padding: 14px;
+  }
+
+  .chartContainer {
+    height: 280px;
+  }
+
+  .chartTitle {
+    font-size: 13px;
+  }
+
+  .chartSubtitle {
+    font-size: 10px;
   }
 }

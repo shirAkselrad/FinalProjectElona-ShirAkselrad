@@ -1,8 +1,30 @@
+/* stars.module.css */
+/* responsible for styling the rating stars container. */
+/* defines the alignment, spacing and responsive layout of the stars. */
+
 .stars {
   display: flex;
   justify-content: center;
   align-items: center;
+  flex-wrap: wrap;
+
+  max-width: 100%;
+  min-width: 0;
   gap: 12px;
   margin: 0;
   padding: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .stars {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stars {
+    gap: 4px;
+  }
 }

@@ -1,13 +1,19 @@
+/* registerForm.module.css */
+/* responsible for styling the user registration form. */
+/* defines the input rows, button layout and responsive design. */
 
 .registerForm {
   width: 100%;
   max-width: 500px;
+  min-width: 0;
   margin: 0 auto;
   padding: 25px 0;
   box-sizing: border-box;
 
   display: flex;
   flex-direction: column;
+
+  container-type: inline-size;
 }
 
 .back {
@@ -16,9 +22,12 @@
 
 .form {
   width: 100%;
+  min-width: 0;
+
   display: flex;
   flex-direction: column;
   gap: 24px;
+
   margin-top: 42px;
 }
 
@@ -30,12 +39,17 @@
   align-items: start;
 }
 
+.row > * {
+  min-width: 0;
+}
+
 .row > :only-child {
   grid-column: 1 / -1;
 }
 
 .verifyPassword {
   width: calc(50% - 9px);
+  min-width: 0;
 }
 
 .createAccount {
@@ -45,23 +59,24 @@
 
 .createAccount button {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  white-space: normal;
 }
 
 .account {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   margin-top: 2px;
+
+  text-align: center;
 }
 
-@media (max-width: 480px) {
-  .registerForm {
-    max-width: 100%;
-  }
+/* Container responsive layout */
 
-  .form {
-    margin-top: 32px;
-  }
-
+@container (max-width: 360px) {
   .row {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -69,5 +84,35 @@
 
   .verifyPassword {
     width: 100%;
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .registerForm {
+    padding: 20px 0;
+  }
+
+  .back {
+    margin-bottom: 24px;
+  }
+
+  .form {
+    margin-top: 32px;
+    gap: 20px;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .verifyPassword {
+    width: 100%;
+  }
+
+  .createAccount {
+    margin-top: 8px;
   }
 }

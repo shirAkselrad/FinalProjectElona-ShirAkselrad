@@ -1,5 +1,8 @@
+//SalesChart.jsx
+//responsible for displaying sales chart.
+
 import styles from "./salesChart.module.css";
-import { useState, useEffect } from "react";
+
 import {
   LineChart,
   Line,
@@ -10,45 +13,16 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
+import useSalesChart from "./useSalesChart.js";
+
 function SalesChart({ dateRange }) {
-  const [salesData, setSalesData] = useState([]);
-  const { from, to } = dateRange;
-
-  //getting sales total prices order by month (only those which their status is PAID/SHIPPED/COMPLETED)
-  async function getSalesData() {
-    try {
-      const response = await fetch(
-        `/api/manager/salesChart?from=${from}&to=${to}`,
-        {
-          method: "GET",
-        },
-      );
-
-      if (!response.ok)
-        throw new Error(`HTTP error! status: ${response.status}`);
-
-      const data = await response.json();
-
-      if (data.success)
-        setSalesData(
-          data.sales.map((item) => ({
-            month: item.month,
-            sales: Number(item.sales),
-          })),
-        );
-    } catch (error) {
-      console.error("Error getting sales data:", error);
-    }
-  }
-
-  useEffect(() => {
-    getSalesData();
-  }, [from, to]);
+  const { salesData } = useSalesChart(dateRange);
 
   return (
     <div className={styles.salesChart}>
       <div className={styles.chartHeader}>
         <h3 className={styles.chartTitle}>SALES OVER TIME</h3>
+
         <p className={styles.chartSubtitle}>
           Sales performance over the selected period
         </p>

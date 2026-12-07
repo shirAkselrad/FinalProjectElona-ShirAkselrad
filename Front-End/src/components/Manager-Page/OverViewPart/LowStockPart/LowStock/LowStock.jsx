@@ -1,5 +1,7 @@
-import styles from "./lowStock.module.css";
+//LowStock.jsx
+//responsible for displaying stock alerts and the low stock table.
 
+import styles from "./lowStock.module.css";
 import AlertsTitle from "../../AlertsTitle/AlertsTitle.jsx";
 import LowStockTable from "../LowStockTable/LowStockTable.jsx";
 

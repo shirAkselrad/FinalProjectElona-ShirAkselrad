@@ -1,11 +1,18 @@
+//Cart.jsx
+//responsible for displaying and managing the shopping cart.
+//handles cart state, product operations and cart information refresh.
+
 import styles from "./cart.module.css";
 import { useEffect, useState } from "react";
 import Amount from "../Amount/Amount.jsx";
 import Line from "../CartLine/Line/Line.jsx";
 import CartTotal from "../CartTotal/CartTotal.jsx";
 import { useCart } from "../../../../context/CartContext.jsx";
+import { getCartReq, updateQuantityReq, removeProductReq } from "./cartReqs.js";
+
+//managing and displaying the shopping cart
 function Cart({ onClose }) {
-  // all cart info
+  //all cart info
   const [cart, setCart] = useState({
     order_id: null,
     items: [],
@@ -13,46 +20,29 @@ function Cart({ onClose }) {
     total_price: 0,
   });
 
-  const { getCartAmount } = useCart(); //getting cart amount from useCart (cart items- including the front imgs, total items count and total price of all the items in the cart)
+  //getting the total number of items from the cart context
+  const { getCartAmount } = useCart();
 
-  //order id
-  // all the cart items info including front img
-  //total amount of items in the cart
-  //total price of all items in the cart
+  //getting all cart information
   async function getCart() {
     try {
-      const response = await fetch("/api/cart/getCart", {
-        method: "GET",
-      });
-      if (!response.ok)
-        throw new Error(`HTTP error! status: ${response.status}`);
-
-      const data = await response.json();
+      const data = await getCartReq();
       setCart(data);
     } catch (error) {
       console.error("Error getting cart:", error);
     }
   }
 
+  //loading the cart when the component mounts
   useEffect(() => {
     getCart();
   }, []);
 
-  //updates the new quantity of the requested products, returns the count of all items in the cart and the total price of all cart (just the products)
+  //updates the product quantity and refreshes the cart information
   async function updateQuantity(product_id, newQuantity) {
     try {
-      const response = await fetch("/api/cart/updateQuantity", {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          product_id: product_id,
-          quantity: newQuantity,
-        }),
-      });
-      if (!response.ok)
-        throw new Error(`HTTP error! status: ${response.status}`);
+      await updateQuantityReq(product_id, newQuantity);
+
       //refreshing the FE
       await getCart();
       await getCartAmount();
@@ -61,26 +51,19 @@ function Cart({ onClose }) {
     }
   }
 
-  //removing the unwanted product from the cart (if there is no single product in the cart, the cart gets deleted in BE )
+  //removes a product from the cart and refreshes the cart information
   async function removeProduct(product_id) {
     try {
-      const response = await fetch("/api/cart/removeProduct", {
-        method: "DELETE",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ product_id }),
-      });
+      await removeProductReq(product_id);
 
-      if (!response.ok)
-        throw new Error(`HTTP error! status: ${response.status}`);
-      //refreshing FE
+      //refreshing the FE
       await getCart();
       await getCartAmount();
     } catch (error) {
       console.error("Error removing product from cart: ", error);
     }
   }
+
   return (
     <div className={styles.cart}>
       <Amount amount={cart.total_items} onClose={onClose} />

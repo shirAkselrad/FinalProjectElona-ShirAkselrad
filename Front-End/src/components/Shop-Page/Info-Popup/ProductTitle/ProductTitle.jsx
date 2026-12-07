@@ -1,5 +1,10 @@
+//ProductTitle.jsx
+//responsible for displaying the product title section.
+//displays the category, product name, description and decorative elements.
+
 import styles from "./productTitle.module.css";
 
+//displaying the product title section
 function ProductTitle({ category, name, description }) {
   return (
     <div className={styles.productTitle}>

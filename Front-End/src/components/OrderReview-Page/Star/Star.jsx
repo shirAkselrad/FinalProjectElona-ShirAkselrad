@@ -1,4 +1,10 @@
+//Star.jsx
+//responsible for displaying an individual rating star.
+//supports interactive rating and read-only display modes.
+
 import styles from "./star.module.css";
+
+//displaying an individual rating star
 function Star({ value, filled, onClick, readOnly = false }) {
   return (
     <button

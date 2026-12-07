@@ -1,7 +1,11 @@
+/* paymentSuccessPage.module.css */
+/* responsible for styling the successful payment page. */
+/* defines the success card, loyalty points summary and responsive layout. */
 
 .container {
-  min-height: 80vh;
   width: 100%;
+  min-width: 0;
+  flex: 1;
 
   display: flex;
   justify-content: center;
@@ -18,9 +22,12 @@
 }
 
 /* Success Card */
+
 .successCard {
   width: 100%;
   max-width: 520px;
+  min-width: 0;
+
   padding: 35px 38px;
   box-sizing: border-box;
 
@@ -38,16 +45,18 @@
 }
 
 /* Success Icon */
+
 .successIcon {
   position: relative;
+
   width: 68px;
   height: 68px;
+  flex-shrink: 0;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  flex-shrink: 0;
   margin-bottom: 8px;
 }
 
@@ -69,16 +78,19 @@
   font-family: Arial, sans-serif;
   font-size: 32px;
   font-weight: 500;
+
   color: #6b2939;
 }
 
 /* Main Text */
+
 .successCard h1 {
   margin: 0;
 
   font-family: "Playfair Display", serif;
   font-size: 28px;
   font-weight: 400;
+
   color: #4b1426;
 }
 
@@ -88,7 +100,9 @@
   font-family: "Libre Baskerville", serif;
   font-size: 12px;
   line-height: 1.7;
+
   color: #765563;
+  overflow-wrap: anywhere;
 }
 
 .successCard strong {
@@ -97,9 +111,12 @@
 }
 
 /* Loyalty Points Section */
+
 .pointsSection {
   width: 100%;
-  margin: 16px 0 0;
+  min-width: 0;
+
+  margin-top: 16px;
   padding: 18px 0;
   box-sizing: border-box;
 
@@ -108,6 +125,7 @@
 }
 
 /* Points Heading */
+
 .pointsHeading {
   text-align: center;
   margin-bottom: 18px;
@@ -119,19 +137,19 @@
   font-family: "Playfair Display", serif;
   font-size: 21px;
   font-weight: 400;
+
   color: #4b1426;
 }
 
 .pointsHeading p {
-  margin: 0;
-
-  font-family: "Libre Baskerville", serif;
   font-size: 10px;
   letter-spacing: 1.2px;
+
   color: #987b76;
 }
 
 /* Points Details */
+
 .pointsDetails {
   display: flex;
   flex-direction: column;
@@ -139,6 +157,7 @@
 
   width: 100%;
   padding-bottom: 17px;
+
   border-bottom: 1px solid #d8afa6;
 }
 
@@ -150,22 +169,29 @@
 }
 
 .pointsRow span {
+  min-width: 0;
+
   font-family: "Libre Baskerville", serif;
   font-size: 12px;
+
   color: #765563;
   text-align: left;
+  overflow-wrap: anywhere;
 }
 
 .pointsRow strong {
+  flex-shrink: 0;
+
   font-family: "Playfair Display", serif;
   font-size: 17px;
   font-weight: 500;
-  color: #4b1426;
+
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
 /* Current Points Balance */
+
 .pointsTotal {
   display: flex;
   justify-content: space-between;
@@ -183,7 +209,9 @@
 }
 
 .totalLabel {
+  min-width: 0;
   text-align: left;
+  overflow-wrap: anywhere;
 }
 
 .totalLabel span {
@@ -191,6 +219,7 @@
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.5px;
+
   color: #4b1426;
 }
 
@@ -198,10 +227,13 @@
 .totalValue small {
   font-family: "Libre Baskerville", serif;
   font-size: 10px;
+
   color: #987b76;
 }
 
 .totalValue {
+  flex-shrink: 0;
+
   text-align: right;
   align-items: flex-end;
 }
@@ -210,16 +242,21 @@
   font-family: "Playfair Display", serif;
   font-size: 24px;
   font-weight: 500;
-  color: #4b1426;
+
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
 /* Back to Shop Button */
+
 .backButton {
-  margin-top: 12px;
   min-width: 190px;
+  max-width: 100%;
   min-height: 42px;
+
+  margin-top: 12px;
   padding: 12px 20px;
+  box-sizing: border-box;
 
   background-color: #4b1426;
   border: 1px solid #4b1426;
@@ -228,6 +265,8 @@
   font-family: "Libre Baskerville", serif;
   font-size: 11px;
   letter-spacing: 1.5px;
+  white-space: normal;
+
   cursor: pointer;
 
   transition:
@@ -235,13 +274,18 @@
     border-color 0.25s ease;
 }
 
-.backButton:not(:disabled):hover {
-  background-color: #6b2939;
-  border-color: #6b2939;
-  color: #f6f0e9;
+/* Hover */
+
+@media (hover: hover) and (pointer: fine) {
+  .backButton:not(:disabled):hover {
+    background-color: #6b2939;
+    border-color: #6b2939;
+    color: #f6f0e9;
+  }
 }
 
 /* Responsive */
+
 @media (max-width: 600px) {
   .container {
     padding: 25px 15px;
@@ -249,7 +293,6 @@
 
   .successCard {
     padding: 30px 24px;
-    gap: 12px;
   }
 
   .successCard h1 {
@@ -260,22 +303,8 @@
     font-size: 20px;
   }
 
-  .pointsHeading p {
-    font-size: 9px;
-  }
-
-  .pointsRow span,
-  .totalLabel span {
-    font-size: 11px;
-  }
-
   .pointsRow strong {
     font-size: 16px;
-  }
-
-  .totalLabel small,
-  .totalValue small {
-    font-size: 9px;
   }
 
   .totalValue strong {
@@ -284,8 +313,12 @@
 }
 
 @media (max-width: 400px) {
+  .container {
+    padding: 20px 12px;
+  }
+
   .successCard {
-    padding: 28px 18px;
+    padding: 25px 16px;
   }
 
   .successCard h1 {
@@ -296,24 +329,58 @@
     padding: 15px 0;
   }
 
-  .pointsDetails {
-    gap: 11px;
+  .pointsHeading {
+    margin-bottom: 15px;
   }
 
-  .pointsRow span,
-  .totalLabel span {
-    font-size: 10px;
+  .pointsDetails {
+    gap: 10px;
+  }
+
+  .pointsRow,
+  .pointsTotal {
+    gap: 8px;
   }
 
   .pointsRow strong {
     font-size: 15px;
   }
 
-  .totalLabel small {
-    font-size: 8px;
-  }
-
   .totalValue strong {
     font-size: 21px;
+  }
+
+  .backButton {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .pointsTotal {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .totalValue {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+/* Touch devices */
+
+@media (pointer: coarse) {
+  .backButton {
+    height: auto;
+    min-height: 44px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .backButton {
+    transition: none;
   }
 }

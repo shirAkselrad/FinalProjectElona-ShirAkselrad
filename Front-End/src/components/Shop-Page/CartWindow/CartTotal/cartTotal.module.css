@@ -1,6 +1,10 @@
+/* cartTotal.module.css */
+/* responsible for styling the shopping cart total and checkout button. */
+/* defines the total price, button states and responsive design. */
 
 .cartTotal {
   width: 100%;
+  min-width: 0;
   box-sizing: border-box;
 
   padding: 28px 24px 24px;
@@ -13,6 +17,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
 
   margin-bottom: 24px;
 }
@@ -32,11 +38,13 @@
   font-weight: 500;
 
   color: #4b1426;
+  white-space: nowrap;
 }
 
 .cartTotal button {
   width: 100%;
-  height: 54px;
+  min-height: 54px;
+  box-sizing: border-box;
 
   background-color: #4b1426;
   border: 1px solid #4b1426;
@@ -62,4 +70,50 @@
   border-color: #d8b8b5;
   color: #765563;
   cursor: not-allowed;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .cartTotal {
+    padding: 20px 16px;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .totalRow {
+    margin-bottom: 18px;
+  }
+
+  .price {
+    font-size: 22px;
+  }
+
+  .cartTotal button {
+    letter-spacing: 2px;
+  }
+}
+
+@media (max-width: 360px) {
+  .cartTotal {
+    padding: 16px 12px;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .totalRow {
+    margin-bottom: 14px;
+  }
+
+  .price {
+    font-size: 20px;
+  }
+}
+
+@media (max-height: 500px) {
+  .cartTotal {
+    padding-top: 12px;
+  }
+
+  .totalRow {
+    margin-bottom: 12px;
+  }
 }

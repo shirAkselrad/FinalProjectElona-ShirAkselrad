@@ -1,3 +1,7 @@
+/* mainLayout.module.css */
+/* responsible for styling the main application layout. */
+/* defines the page structure and content area sizing. */
+
 .layout {
   display: flex;
   flex-direction: column;
@@ -6,7 +10,6 @@
 
 .content {
   flex: 1;
-  
- background: transparent;
 
+  background: transparent;
 }

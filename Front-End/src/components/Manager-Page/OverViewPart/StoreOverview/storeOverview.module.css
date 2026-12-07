@@ -1,15 +1,25 @@
+.storeOverview {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Store statistics */
+
 .overview {
-  margin-bottom: 40px;
+  width: 100%;
+  min-width: 0;
+
+  margin-bottom: clamp(24px, 3.5vw, 40px);
 }
 
-.unshippedOrders {
-  margin-bottom: 45px;
-}
+/* Store alerts */
 
-.pendingRefunds {
-  margin-bottom: 45px;
-}
-
+.unshippedOrders,
+.pendingRefunds,
 .lowStock {
-  margin-bottom: 45px;
+  width: 100%;
+  min-width: 0;
+
+  margin-bottom: clamp(28px, 4vw, 45px);
 }

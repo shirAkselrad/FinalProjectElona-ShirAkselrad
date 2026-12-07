@@ -1,7 +1,9 @@
-import styles from "./loginPage.module.css";
+//LoginPage.jsx
+//responsible for displaying the login page with its image and form.
 
-import LoginRegisterImg from "../../General/LoginRegisterImg/LoginRegisterImg.jsx"
-import LoginForm from "../LoginForm/LoginForm.jsx"
+import styles from "./loginPage.module.css";
+import LoginRegisterImg from "../../General/LoginRegisterImg/LoginRegisterImg.jsx";
+import LoginForm from "../LoginForm/LoginForm.jsx";
 
 function LoginPage() {
   return (

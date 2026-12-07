@@ -5,6 +5,10 @@
 
   width: 36px;
   height: 36px;
+  flex-shrink: 0;
+
+  padding: 0;
+  box-sizing: border-box;
 
   border: none;
   background: transparent;
@@ -14,11 +18,39 @@
   transition: color 0.2s ease;
 }
 
+/* Hover */
+
 .removeBtn:hover:not(:disabled) {
   color: #b34d4d;
 }
 
+/* Disabled button */
+
 .removeBtn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
+}
+
+/* Keyboard navigation */
+
+.removeBtn:focus-visible {
+  outline: 1px solid #8b7770;
+  outline-offset: 2px;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .removeBtn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .removeBtn {
+    transition: none;
+  }
 }

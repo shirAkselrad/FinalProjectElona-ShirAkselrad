@@ -1,7 +1,12 @@
+/* priceRangeSlider.module.css */
+/* responsible for styling the product price range slider. */
+/* defines the price labels, slider tracks, handles and responsive design. */
 
 .container {
   width: 100%;
+  min-width: 0;
   padding: 12px 4px;
+  box-sizing: border-box;
 }
 
 .prices,
@@ -9,6 +14,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .prices {
@@ -27,6 +34,7 @@
 .slider {
   position: relative;
   height: 20px;
+
   display: flex;
   align-items: center;
 }
@@ -53,6 +61,9 @@
   width: 100%;
   height: 20px;
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+
   background: transparent;
   appearance: none;
   -webkit-appearance: none;
@@ -70,24 +81,31 @@
 .rangeInput::-webkit-slider-thumb {
   appearance: none;
   -webkit-appearance: none;
+
   width: 16px;
   height: 16px;
   border-radius: 50%;
+
   background: #752d46;
   border: 2px solid #f6f0e9;
   box-shadow: 0 1px 5px rgba(0, 0, 0, 0.18);
+
   cursor: grab;
   pointer-events: auto;
+  touch-action: none;
 }
 
 .rangeInput::-moz-range-thumb {
   width: 13px;
   height: 13px;
   border-radius: 50%;
+
   background: #752d46;
   border: 2px solid #f6f0e9;
+
   cursor: grab;
   pointer-events: auto;
+  touch-action: none;
 }
 
 .minRange {
@@ -98,10 +116,7 @@
   z-index: 3;
 }
 
-.minRange:focus {
-  z-index: 5;
-}
-
+.minRange:focus,
 .maxRange:focus {
   z-index: 5;
 }
@@ -109,4 +124,40 @@
 .rangeInput:focus-visible::-webkit-slider-thumb {
   outline: 2px solid #752d46;
   outline-offset: 3px;
+}
+
+.rangeInput:focus-visible::-moz-range-thumb {
+  outline: 2px solid #752d46;
+  outline-offset: 3px;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .prices {
+    margin-bottom: 16px;
+  }
+
+  .limits {
+    margin-top: 10px;
+  }
+}
+
+/* Touch devices */
+
+@media (pointer: coarse) {
+  .slider,
+  .rangeInput {
+    height: 32px;
+  }
+
+  .rangeInput::-webkit-slider-thumb {
+    width: 28px;
+    height: 28px;
+  }
+
+  .rangeInput::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+  }
 }

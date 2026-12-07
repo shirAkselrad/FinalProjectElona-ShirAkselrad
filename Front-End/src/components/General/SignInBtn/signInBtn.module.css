@@ -1,18 +1,23 @@
-
 .signIn {
-  display: inline-block;
-  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
+  padding: clamp(8px, 1vw, 11px) clamp(12px, 2vw, 22px);
+  box-sizing: border-box;
+
+  background: transparent;
   border: 1px solid #e8d7d2;
+
   color: #f6f0e9;
 
   font-family: "Libre Baskerville", serif;
-  font-size: 14px;
+  font-size: clamp(11px, 1.3vw, 14px);
   font-weight: 400;
-  letter-spacing: 2px;
-  text-decoration: none;
+  letter-spacing: clamp(1px, 0.2vw, 2px);
 
-  padding: 11px 22px;
+  text-decoration: none;
+  white-space: nowrap;
 
   cursor: pointer;
 
@@ -22,8 +27,25 @@
     border-color 0.3s ease;
 }
 
+/* Hover */
+
 .signIn:hover {
   background-color: #e8d7d2;
   border-color: #e8d7d2;
   color: #4b1426;
+}
+
+/* Keyboard navigation */
+
+.signIn:focus-visible {
+  outline: 1px solid #e8d7d2;
+  outline-offset: 3px;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .signIn {
+    transition: none;
+  }
 }

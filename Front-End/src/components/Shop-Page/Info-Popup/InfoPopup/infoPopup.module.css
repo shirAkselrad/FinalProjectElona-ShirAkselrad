@@ -1,3 +1,7 @@
+/* infoPopup.module.css */
+/* responsible for styling the product information popup. */
+/* defines the image, content layout, internal scrolling and responsive design. */
+
 .overlay {
   position: fixed;
   inset: 0;
@@ -5,6 +9,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
+
+  padding: 20px;
+  box-sizing: border-box;
 
   background-color: rgba(35, 27, 22, 0.35);
 
@@ -17,9 +24,13 @@
 
   height: 645px;
   max-height: 90vh;
+  max-height: 90dvh;
 
   display: grid;
-  grid-template-columns: 42% 58%;
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+
+  position: relative;
+  box-sizing: border-box;
 
   background-color: #ffffff;
 
@@ -29,6 +40,10 @@
 .imageSide {
   width: 100%;
   height: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
 }
 
 .image {
@@ -41,11 +56,17 @@
 
 .contentSide {
   position: relative;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
 
   display: flex;
   flex-direction: column;
 
   padding: 45px 40px 35px;
+
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
 }
 
 .close {
@@ -53,6 +74,8 @@
 
   top: 40px;
   right: 40px;
+
+  z-index: 1;
 }
 
 .bottom {
@@ -61,6 +84,78 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  gap: 12px;
 
   padding-top: 25px;
+}
+
+/* Responsive */
+
+@media (max-width: 1024px) {
+  .contentSide {
+    padding: 35px 25px 25px;
+  }
+
+  .close {
+    top: 25px;
+    right: 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .infoPopup {
+    width: 100%;
+    max-width: 550px;
+    height: auto;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+
+  .imageSide {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .contentSide {
+    padding: 55px 25px 25px;
+    overflow: visible;
+  }
+
+  .close {
+    top: 15px;
+    right: 20px;
+  }
+
+  .bottom {
+    padding-top: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .overlay {
+    padding: 12px;
+  }
+
+  .infoPopup {
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+  }
+
+  .contentSide {
+    padding: 50px 18px 20px;
+  }
+
+  .close {
+    top: 12px;
+    right: 15px;
+  }
+
+  .bottom {
+    padding-top: 18px;
+  }
 }

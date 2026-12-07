@@ -1,8 +1,11 @@
 
 .salesByCategory {
   width: 100%;
+  min-width: 0;
   box-sizing: border-box;
+
   padding: 25px 30px;
+
   background-color: #fffdfb;
   border: 1px solid #e5d8d2;
 }
@@ -17,24 +20,32 @@
 
 .chartTitle {
   margin: 0;
+
   color: #4b1426;
+
   font-size: 16px;
   font-weight: 600;
   letter-spacing: 1.5px;
+  line-height: 1.5;
 }
 
 .chartSubtitle {
   margin: 8px 0 0;
+
   color: #a18b7d;
+
   font-size: 12px;
+  line-height: 1.6;
 }
 
 /* Chart */
 
 .chartContainer {
-  width: 100%;
-  height: 420px;
   position: relative;
+
+  width: 100%;
+  min-width: 0;
+  height: 420px;
 }
 
 .noResults {
@@ -146,10 +157,14 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
+
+  max-width: 45%;
+  text-align: center;
   pointer-events: none;
 }
 
@@ -163,6 +178,7 @@
   color: #4b1426;
   font-size: 20px;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 /* Legend */
@@ -171,6 +187,7 @@
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
+
   gap: 22px;
   margin-top: 15px;
 }
@@ -179,16 +196,19 @@
   display: flex;
   align-items: center;
   gap: 8px;
+
   color: #59443f;
   font-size: 11px;
   letter-spacing: 1px;
 }
 
 .legendColor {
+  display: inline-block;
+
   width: 11px;
   height: 11px;
-  display: inline-block;
   flex-shrink: 0;
+
   background-color: var(--category-color);
 }
 
@@ -205,7 +225,19 @@
   font-weight: 600;
 }
 
-/* Responsive */
+/* Tablet */
+
+@media (max-width: 900px) {
+  .salesByCategory {
+    padding: 22px;
+  }
+
+  .legend {
+    gap: 16px;
+  }
+}
+
+/* Mobile */
 
 @media (max-width: 650px) {
   .salesByCategory {
@@ -213,11 +245,19 @@
   }
 
   .chartContainer {
-    height: 320px;
+    height: 360px;
   }
 
   .chartTitle {
     font-size: 14px;
+  }
+
+  .chartSubtitle {
+    font-size: 11px;
+  }
+
+  .chartCenter span {
+    font-size: 9px;
   }
 
   .chartCenter strong {
@@ -226,5 +266,29 @@
 
   .legend {
     gap: 12px;
+  }
+
+  .legendItem {
+    font-size: 10px;
+  }
+}
+
+/* Small Mobile */
+
+@media (max-width: 380px) {
+  .salesByCategory {
+    padding: 14px;
+  }
+
+  .chartContainer {
+    height: 340px;
+  }
+
+  .chartTitle {
+    font-size: 13px;
+  }
+
+  .legend {
+    gap: 10px;
   }
 }

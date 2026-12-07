@@ -1,5 +1,11 @@
-import styles from "./orderSummaryTotal.module.css";
+//OrderSummaryTotal.jsx
+//responsible for displaying the order totals and estimated delivery dates.
+//displays the VAT breakdown, discounts, points and shipping costs.
 
+import styles from "./orderSummaryTotal.module.css";
+import { calculateOrderVat } from "./orderSummaryTotal.js";
+
+//displaying the order totals and delivery information
 function OrderSummaryTotal({
   order,
   minDeliveryDate,
@@ -8,27 +14,9 @@ function OrderSummaryTotal({
   title = "ORDER TOTAL",
   vatPercentage,
 }) {
-  const finalTotal = Number(order.final_total || 0);
+  const { finalTotal, vatRate, hasVat, totalBeforeVat, vatAmount } =
+    calculateOrderVat(order, vatPercentage);
 
-  const vatValue = vatPercentage ?? order.vat_percentage;
-
-  const vatRate = Number(vatValue);
-
-  const hasVat =
-    vatValue !== null &&
-    vatValue !== undefined &&
-    vatValue !== "" &&
-    Number.isFinite(vatRate) &&
-    vatRate >= 0 &&
-    vatRate <= 100;
-
-  const totalBeforeVat = hasVat
-    ? Number((finalTotal / (1 + vatRate / 100)).toFixed(2))
-    : 0;
-
-  const vatAmount = hasVat
-    ? Number((finalTotal - totalBeforeVat).toFixed(2))
-    : 0;
   return (
     <div
       className={`${styles.orderSummaryTotal} ${

@@ -8,7 +8,7 @@ import {
   calculateRefundPoints,
   calculateCanceledSummary,
   calculateCanceledRefundPoints,
-} from "./orderRefundCalculations.js";
+} from "./orderRefundCalculations";
 
 //get the order summary from the BE
 async function getOrderSummary(orderId, isManager, setSummary) {

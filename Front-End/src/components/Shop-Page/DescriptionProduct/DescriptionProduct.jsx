@@ -1,30 +1,24 @@
+//DescriptionProduct.jsx
+//responsible for displaying the product category, name and description.
+//adjusts the product name font size according to the available width.
+
 import { useRef, useLayoutEffect } from "react";
 import styles from "./descriptionProduct.module.css";
+import { adjustFontSize } from "./descriptionProduct.js";
 
+//displaying the product description and adjusting the product name
 function DescriptionProduct({ category, name, description }) {
   const nameRef = useRef(null);
 
+  //adjusting the product name when its available width changes
   useLayoutEffect(() => {
     const element = nameRef.current;
     if (!element) return;
 
-    const adjustFontSize = () => {
-      const maxSize = 24;
-      const minSize = 14;
+    adjustFontSize(element);
 
-      let size = maxSize;
-      element.style.fontSize = `${size}px`;
-
-      while (element.scrollWidth > element.clientWidth && size > minSize) {
-        size--;
-        element.style.fontSize = `${size}px`;
-      }
-    };
-
-    adjustFontSize();
-
-    const observer = new ResizeObserver(adjustFontSize);
-    observer.observe(nameRef.current);
+    const observer = new ResizeObserver(() => adjustFontSize(element));
+    observer.observe(element);
 
     return () => observer.disconnect();
   }, [name]);

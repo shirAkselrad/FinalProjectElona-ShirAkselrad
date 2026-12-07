@@ -1,3 +1,7 @@
+//inputValidation.js
+//responsible for validating and formatting user input.
+//includes validation for personal details, passwords and Israeli addresses.
+
 import addressData from "../data/israelAddressesEnglish_NIQQUD_FINAL.json";
 
 //The function gets str and check that the str includes ONLY letters or spaces
@@ -85,6 +89,7 @@ export function checkCity(city) {
   );
 }
 
+//The function checks if the street exists in the selected city
 export function checkStreet(city, street) {
   const currentCity = Object.values(addressData.cities).find((cityData) =>
     cityData.aliases.some(
@@ -105,6 +110,7 @@ export function checkStreet(city, street) {
   );
 }
 
+//The function removes Gmail aliases from an email address
 export function formatEmail(email) {
   if (!email) return "";
 

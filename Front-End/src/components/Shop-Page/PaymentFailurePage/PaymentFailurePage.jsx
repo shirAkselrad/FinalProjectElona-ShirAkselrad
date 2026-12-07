@@ -1,11 +1,17 @@
+//PaymentFailurePage.jsx
+//responsible for displaying the payment failure page.
+//displays the failure message and allows returning to the order summary.
+
 import styles from "./paymentFailurePage.module.css";
 import GeneralBtn from "../../General/GeneralBtn/GeneralBtn";
 import { useNavigate, useLocation } from "react-router-dom";
 
+//displaying the payment failure page
 function PaymentFailurePage() {
   const navigate = useNavigate();
   const location = useLocation();
 
+  //getting the payment failure message or the default message
   const message =
     location.state?.message || "We couldn't complete your payment.";
 

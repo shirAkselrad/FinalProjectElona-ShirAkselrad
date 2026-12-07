@@ -1,24 +1,32 @@
+/* promotionBanner.module.css */
+/* responsible for styling the active promotion banner. */
+/* defines the promotion typography, decorative separator and responsive layout. */
+
 .banner {
   width: 100%;
+  min-width: 0;
   padding: 22px 20px 10px;
   box-sizing: border-box;
 
   display: flex;
   justify-content: center;
+
   background: transparent;
 }
 
 .promotionBox {
   width: fit-content;
   max-width: 100%;
+  min-width: 0;
   min-height: 60px;
+
   padding: 12px 35px;
   box-sizing: border-box;
 
   display: flex;
-  flex-direction: row;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 20px;
 
   background-color: rgba(55, 12, 28, 0.65);
@@ -26,7 +34,13 @@
 
   font-family: Georgia, "Times New Roman", serif;
   text-align: center;
-  white-space: nowrap;
+}
+
+.promotionName,
+.discount,
+.condition {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .promotionName {
@@ -34,10 +48,13 @@
   font-weight: 600;
   letter-spacing: 2px;
   text-transform: uppercase;
+
   color: #e8c4a3;
 }
 
 .separator {
+  flex-shrink: 0;
+
   font-size: 13px;
   color: #d8afa6;
 }
@@ -46,21 +63,27 @@
   font-size: 19px;
   font-weight: 600;
   letter-spacing: 1.5px;
+
   color: #f6f0e9;
 }
 
 .condition {
   font-size: 14px;
   letter-spacing: 1px;
+
   color: #e8c4a3;
 }
 
+/* Responsive */
+
 @media (max-width: 768px) {
+  .banner {
+    padding: 18px 16px 10px;
+  }
+
   .promotionBox {
     gap: 10px;
     padding: 12px 18px;
-    white-space: normal;
-    flex-wrap: wrap;
   }
 
   .promotionName {
@@ -68,10 +91,41 @@
   }
 
   .discount {
-    font-size: 16px;
+    font-size: 17px;
   }
 
   .condition {
     font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .banner {
+    padding: 14px 12px 8px;
+  }
+
+  .promotionBox {
+    width: 100%;
+    flex-direction: column;
+    gap: 8px;
+
+    padding: 14px 12px;
+  }
+
+  .promotionName {
+    letter-spacing: 1.5px;
+  }
+
+  .separator {
+    font-size: 11px;
+  }
+
+  .discount {
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+
+  .condition {
+    letter-spacing: 0.5px;
   }
 }

@@ -1,3 +1,8 @@
+//resetPasswordValidation.js
+//responsible for validating the password reset form.
+//handles password requirements, password matching and input validation.
+
+//validating a single password field
 export const validateResetPasswordField = (field, value, password) => {
   if (field === "password")
     if (
@@ -13,6 +18,7 @@ export const validateResetPasswordField = (field, value, password) => {
   return "";
 };
 
+//checking the complete password reset form
 export const checkResetPasswordValidation = (password, verification) => {
   return (
     validateResetPasswordField("password", password) === "" &&
@@ -20,6 +26,7 @@ export const checkResetPasswordValidation = (password, verification) => {
   );
 };
 
+//updating validation errors while changing the password fields
 export const validatePasswordChange = (field, value, passwords, errors) => {
   const updatedPasswords = {
     ...passwords,
@@ -38,6 +45,7 @@ export const validatePasswordChange = (field, value, passwords, errors) => {
   };
 };
 
+//validating the password fields when leaving an input
 export const validatePasswordBlur = (field, value, passwords, errors) => {
   const updatedErrors = {
     ...errors,

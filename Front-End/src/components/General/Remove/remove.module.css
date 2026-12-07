@@ -1,23 +1,59 @@
-
 .remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+  padding: 0;
+  box-sizing: border-box;
+
   background: transparent;
   border: none;
 
   color: #997783;
 
-  font-size: 48px;
+  font-size: clamp(36px, 4vw, 48px);
   font-weight: 300;
   line-height: 1;
 
   cursor: pointer;
-  padding: 0;
 
   transition:
     color 0.25s ease,
     transform 0.25s ease;
 }
 
+/* Hover */
+
 .remove:hover {
   color: #4b1426;
   transform: scale(1.05);
+}
+
+/* Keyboard navigation */
+
+.remove:focus-visible {
+  outline: 1px solid #4b1426;
+  outline-offset: 3px;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .remove {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .remove {
+    transition: none;
+  }
+
+  .remove:hover {
+    transform: none;
+  }
 }

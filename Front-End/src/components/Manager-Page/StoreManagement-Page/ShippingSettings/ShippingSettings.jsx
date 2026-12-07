@@ -1,33 +1,37 @@
+//ShippingSettings.jsx
+//responsible for displaying and managing shipping settings.
+//handles loading, validation and updating of shipping prices and delivery times.
+
 import styles from "./shippingSettings.module.css";
 import InputField from "../../../General/InputField/InputField.jsx";
 import GeneralBtn from "../../../General/GeneralBtn/GeneralBtn";
 import { useState, useEffect } from "react";
 import { validateShippingSettings } from "./shippingSettings.js";
 import MessagePopup from "../../../General/MessagePopup/MessagePopup.jsx";
+import {
+  getShippingSettingsReq,
+  updateShippingSettingsReq,
+} from "./shippingSettingsReqs.js";
+
+//managing the shipping settings
 function ShippingSettings() {
   const [popup, setPopup] = useState(null);
-  //all the shipping settings- starts empty 
+  //all the shipping settings- starts empty
   const [settings, setSettings] = useState({
     shipping_price: "",
     min_delivery_days: "",
     max_delivery_days: "",
   });
-  //orginal settings which are given from the BE 
+  //orginal settings which are given from the BE
   const [originalSettings, setOriginalSettings] = useState(null);
 
+  //loading the shipping settings when the component mounts
   useEffect(() => {
-    //getting all shipping settings 
+    //getting all shipping settings
     const getShippingSettings = async () => {
       try {
-        const response = await fetch("/api/manager/shippingSettings", {
-          method: "GET",
-        });
-
-        if (!response.ok)
-          throw new Error(`HTTP error! status: ${response.status}`);
-
-        const data = await response.json();
-        //setting in the original shipping settings state variable 
+        const data = await getShippingSettingsReq();
+        //setting in the original shipping settings state variable
         if (data.success && data.settings) {
           setSettings(data.settings);
           setOriginalSettings({ ...data.settings });
@@ -43,8 +47,7 @@ function ShippingSettings() {
     getShippingSettings();
   }, []);
 
-
-  //in case one of the fields gets change 
+  //in case one of the fields gets change
   const handleChange = (field, value) => {
     setSettings((prev) => ({
       ...prev,
@@ -52,22 +55,12 @@ function ShippingSettings() {
     }));
   };
 
-
-  //saving the new updated shipping settings 
+  //saving the new updated shipping settings
   const handleSave = async () => {
     if (!isFormValid || !hasChanges) return;
     try {
-      const response = await fetch("/api/manager/updateShippingSettings", {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(settings),
-      });
-      if (!response.ok)
-        throw new Error(`HTTP error! status: ${response.status}`);
-      const data = await response.json();
-      //now the original settings are the new updated settings 
+      const data = await updateShippingSettingsReq(settings);
+      //now the original settings are the new updated settings
       if (data.success) {
         setOriginalSettings({ ...settings });
         setPopup({
@@ -84,7 +77,7 @@ function ShippingSettings() {
     }
   };
 
-  //no errors 
+  //no errors
   const validationErrors =
     originalSettings !== null ? validateShippingSettings(settings) : {};
   const isFormValid =

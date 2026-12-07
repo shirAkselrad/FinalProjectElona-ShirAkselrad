@@ -15,6 +15,9 @@
 /* Authentication image */
 
 .image {
+  position: absolute;
+  inset: 0;
+
   display: block;
 
   width: 100%;

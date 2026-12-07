@@ -1,3 +1,6 @@
+/* productInfo.module.css */
+/* responsible for styling product information in the shopping cart. */
+/* defines the product image, details, name and responsive layout. */
 
 .productInfo {
   display: flex;
@@ -17,8 +20,7 @@
 .image {
   width: 75px;
   height: 75px;
-  min-width: 75px;
-  flex: 0 0 75px;
+  flex-shrink: 0;
 
   object-fit: cover;
 
@@ -30,7 +32,7 @@
   margin: 0;
 
   white-space: normal;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   word-break: normal;
 
   font-family: "Playfair Display", serif;
@@ -39,4 +41,40 @@
   line-height: 1.4;
 
   color: #4b1426;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .productInfo {
+    gap: 12px;
+  }
+
+  .details {
+    gap: 8px;
+  }
+
+  .image {
+    width: 65px;
+    height: 65px;
+  }
+
+  .name {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .productInfo {
+    gap: 10px;
+  }
+
+  .image {
+    width: 55px;
+    height: 55px;
+  }
+
+  .name {
+    font-size: 15px;
+  }
 }

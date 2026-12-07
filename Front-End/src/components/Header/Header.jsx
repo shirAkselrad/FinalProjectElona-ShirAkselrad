@@ -1,3 +1,7 @@
+//Header.jsx
+//responsible for displaying the website header.
+//displays navigation options according to the user's role.
+
 import styles from "./header.module.css";
 import AboutUs from "../General/aboutUs/AboutUs.jsx";
 import Welcome from "../Login-Page/Welcome/Welcome.jsx";
@@ -9,49 +13,32 @@ import Logo from "../General/Logo/Logo.jsx";
 import ShopBtn from "../General/ShopBtn/ShopBtn.jsx";
 import UserBtn from "../General/UserBtn/UserBtn.jsx";
 import CustomerReviewsBtn from "../General/CustomerReviewsBtn/CustomerReviewsBtn.jsx";
-import { useLocation, useNavigate } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext.jsx";
+import useHeader from "./useHeader.js";
 
 function Header() {
-  const { user, logout } = useAuth();
-  const location = useLocation();
-  const navigate = useNavigate();
-
-  const isShopPage = location.pathname === "/";
-  const isCustomerOrGuest = !user || user.role === "Client";
-
-  //letting the manager/employee go back to their interface
-  const showBackToSystem =
-    isShopPage && (user?.role === "Manager" || user?.role === "Employee");
-
-  function backToSystem() {
-    if (user?.role === "Manager") navigate("/managerPage");
-    else if (user?.role === "Employee") navigate("/employeePage");
-  }
-
-  //in case the user is not logged in, going to the login page
-  function openMyAccount() {
-    if (!user) {
-      navigate("/loginPage");
-      return;
-    }
-
-    navigate("/myAccount");
-  }
+  const {
+    user,
+    logout,
+    isCustomerOrGuest,
+    showBackToSystem,
+    backToSystem,
+    openMyAccount,
+  } = useHeader();
 
   return (
     <div>
       <header className={styles.header}>
+        {/*left navigation area*/}
         <div className={styles.left}>
           <AboutUs />
 
-          <span className={styles.diamond}></span>
+          <span className={styles.diamond} />
 
           <ShopBtn />
 
           {isCustomerOrGuest && (
             <div className={styles.navigationGroup}>
-              <span className={styles.diamond}></span>
+              <span className={styles.diamond} />
 
               <CustomerReviewsBtn />
             </div>
@@ -59,7 +46,7 @@ function Header() {
 
           {showBackToSystem && (
             <div>
-              <span className={styles.diamond}></span>
+              <span className={styles.diamond} />
 
               <button
                 type="button"
@@ -72,18 +59,20 @@ function Header() {
           )}
         </div>
 
+        {/*store logo*/}
         <div className={styles.center}>
           <Logo />
         </div>
 
+        {/*right navigation area*/}
         <div className={styles.right}>
           {isCustomerOrGuest && <CartBtn />}
 
-          <span className={styles.diamond}></span>
+          <span className={styles.diamond} />
 
           <Welcome name={user?.firstName} />
 
-          <span className={styles.diamond}></span>
+          <span className={styles.diamond} />
 
           {user && <UserBtn onClick={openMyAccount} />}
 
@@ -91,7 +80,7 @@ function Header() {
             <div>
               <Login />
 
-              <span className={styles.diamond}></span>
+              <span className={styles.diamond} />
 
               <SignIn />
             </div>

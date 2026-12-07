@@ -1,15 +1,17 @@
-
 .userBtn {
-  width: 36px;
-  height: 36px;
-
   display: flex;
   align-items: center;
   justify-content: center;
 
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  padding: 0;
+  box-sizing: border-box;
+
   border: none;
   background: transparent;
-  padding: 0;
 
   color: #f6f0e9;
   cursor: pointer;
@@ -17,11 +19,41 @@
   transition: color 0.25s ease;
 }
 
+/* User icon */
+
 .userBtn svg {
-  width: 26px;
-  height: 26px;
+  width: clamp(22px, 2.5vw, 26px);
+  height: clamp(22px, 2.5vw, 26px);
+
+  flex-shrink: 0;
 }
+
+/* Hover */
 
 .userBtn:hover {
   color: #e8d7d2;
+}
+
+/* Keyboard navigation */
+
+.userBtn:focus-visible {
+  outline: 1px solid #e8d7d2;
+  outline-offset: 3px;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .userBtn {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .userBtn {
+    transition: none;
+  }
 }

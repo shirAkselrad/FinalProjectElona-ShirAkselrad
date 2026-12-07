@@ -1,5 +1,11 @@
+//ProtectedRoute.jsx
+//responsible for protecting application routes from unauthorized access.
+//checks user authentication and role permissions before displaying a page.
+
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+
+//checking the user's authentication status and role before allowing access to a route
 function ProtectedRoute({ children, allowedRoles }) {
   const { user, isAuthenticated, loading } = useAuth();
   const location = useLocation();

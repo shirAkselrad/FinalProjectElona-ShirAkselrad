@@ -1,4 +1,11 @@
+/* welcomeRegister.module.css */
+/* responsible for styling the registration welcome section. */
+/* defines the welcome titles, decorative elements and responsive design. */
+
 .container {
+  width: 100%;
+  min-width: 0;
+
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -24,10 +31,7 @@
   line-height: 1.2;
 
   color: #2f2723;
-}
-
-.italic {
-  font-style: italic;
+  overflow-wrap: anywhere;
 }
 
 .decoration {
@@ -51,4 +55,21 @@
 
   background-color: #d0a65f;
   transform: rotate(45deg);
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .smallTitle {
+    margin-bottom: 10px;
+    letter-spacing: 3px;
+  }
+
+  .title {
+    font-size: 23px;
+  }
+
+  .decoration {
+    margin-top: 14px;
+  }
 }

@@ -1,15 +1,17 @@
+/* orderSummaryRow.module.css */
+/* responsible for styling individual order summary rows. */
+/* defines item statuses, quantity inputs and responsive table styling. */
+
 .OrderSummaryRow {
   transition: background-color 0.25s ease;
-}
-
-.OrderSummaryRow:hover {
-  background-color: #f0e4e1;
 }
 
 .OrderSummaryRow td:nth-child(2) {
   font-weight: 500;
   text-align: left;
   color: #4b1426;
+
+  overflow-wrap: anywhere;
 }
 
 .OrderSummaryRow td:last-child {
@@ -25,9 +27,14 @@
   text-decoration: line-through;
 }
 
-
+.refunded {
+  background-color: #d6d6d6;
+  outline: 2px solid #888888;
+  outline-offset: -2px;
+}
 
 /* Order table inside management popup */
+
 .summary table {
   width: 100%;
   min-width: 0;
@@ -67,13 +74,17 @@
   width: 10%;
 }
 
+/* Quantity input */
+
 .quantityInput {
   width: 50px;
+  max-width: 100%;
   margin: 0 auto;
 }
 
 .quantityInput input {
   width: 100%;
+  min-width: 0;
   height: 28px;
   padding: 4px;
 
@@ -82,11 +93,48 @@
 
   font-size: 12px;
   color: #4b1426;
+
   border: 1px solid #b89589;
   background-color: white;
 }
-.refunded {
-  background-color: #d6d6d6;
-  outline: 2px solid #888888;
-  outline-offset: -2px;
+
+/* Hover */
+
+@media (hover: hover) and (pointer: fine) {
+  .OrderSummaryRow:hover {
+    background-color: #f0e4e1;
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .summary th,
+  .summary td {
+    padding: 12px 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .summary th,
+  .summary td {
+    padding: 10px 5px;
+  }
+}
+
+/* Touch devices */
+
+@media (pointer: coarse) {
+  .quantityInput input {
+    height: 44px;
+    font-size: 16px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .OrderSummaryRow {
+    transition: none;
+  }
 }

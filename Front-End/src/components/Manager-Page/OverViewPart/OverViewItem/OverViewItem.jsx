@@ -1,3 +1,6 @@
+//OverviewItem.jsx
+//responsible for displaying a single store overview item.
+
 import styles from "./overViewItem.module.css";
 
 function OverviewItem({ title, number, type }) {

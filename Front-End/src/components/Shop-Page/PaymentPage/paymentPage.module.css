@@ -1,6 +1,11 @@
+/* paymentPage.module.css */
+/* responsible for styling the PayPal payment page. */
+/* defines the payment card, error message and responsive layout. */
+
 .container {
   width: 100%;
-  min-height: 75vh;
+  min-width: 0;
+  flex: 1;
 
   display: flex;
   justify-content: center;
@@ -19,6 +24,7 @@
 .paymentCard {
   width: 100%;
   max-width: 520px;
+  min-width: 0;
 
   padding: 45px 45px 35px;
   box-sizing: border-box;
@@ -76,8 +82,17 @@
 
 .paymentButtons {
   width: 100%;
+  min-width: 0;
+
   position: relative;
   z-index: 0;
+}
+
+.paymentError {
+  margin-top: 16px;
+
+  color: #a94442;
+  overflow-wrap: anywhere;
 }
 
 .secureMessage {
@@ -92,6 +107,8 @@
 }
 
 .secureMessage span {
+  flex-shrink: 0;
+
   font-size: 18px;
   color: #997783;
 }
@@ -103,12 +120,21 @@
   font-size: 10px;
   letter-spacing: 0.3px;
   line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .container {
+    padding: 45px 20px;
+  }
 }
 
 @media (max-width: 600px) {
   .container {
-    min-height: 70vh;
-    padding: 45px 15px;
+    padding: 35px 15px;
   }
 
   .paymentCard {
@@ -122,5 +148,35 @@
   .subtitle {
     font-size: 9px;
     letter-spacing: 1.5px;
+  }
+
+  .divider {
+    margin: 24px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 25px 12px;
+  }
+
+  .paymentCard {
+    padding: 25px 16px;
+  }
+
+  .heading h1 {
+    font-size: 24px;
+  }
+
+  .subtitle {
+    margin-bottom: 12px;
+  }
+
+  .divider {
+    margin: 20px 0;
+  }
+
+  .secureMessage {
+    margin-top: 20px;
   }
 }

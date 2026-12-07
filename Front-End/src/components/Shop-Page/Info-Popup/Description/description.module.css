@@ -1,5 +1,11 @@
+/* description.module.css */
+/* responsible for styling the product description and materials. */
+/* defines the typography, materials list and responsive layout. */
+
 .description {
   width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 
   padding-bottom: 32px;
 
@@ -12,18 +18,18 @@
   font-family: Arial, sans-serif;
   font-size: 15px;
   font-weight: 300;
-
   line-height: 1.6;
 
   color: #8a756a;
+  overflow-wrap: anywhere;
 }
+
 .title {
   margin: 0 0 16px;
 
   font-family: Arial, sans-serif;
   font-size: 12px;
   font-weight: 600;
-
   letter-spacing: 3px;
 
   color: #8a756a;
@@ -37,7 +43,6 @@
 
   display: flex;
   flex-direction: column;
-
   gap: 12px;
 }
 
@@ -51,6 +56,7 @@
   font-weight: 300;
 
   color: #8a756a;
+  overflow-wrap: anywhere;
 }
 
 .materials li::before {
@@ -63,4 +69,29 @@
   font-size: 6px;
 
   color: #c9a15f;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .description {
+    padding-bottom: 24px;
+  }
+
+  .text {
+    margin-bottom: 24px;
+  }
+
+  .title {
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+  }
+
+  .materials {
+    gap: 10px;
+  }
+
+  .materials li {
+    padding-left: 16px;
+  }
 }

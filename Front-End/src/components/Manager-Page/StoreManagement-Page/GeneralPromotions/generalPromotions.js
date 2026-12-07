@@ -1,3 +1,8 @@
+// generalPromotions.js
+// Stores default promotion data and formatting helpers.
+// Validates promotion details, dates, and scheduling conflicts.
+
+// Default promotion values
 export const emptyPromotion = {
   name: "",
   discount_percentage: "",
@@ -6,7 +11,7 @@ export const emptyPromotion = {
   end_date: "",
 };
 
-//capitalizing the first letter of each word
+// Capitalize the first letter of each word
 export const formatPromotionName = (name) => {
   return name.replace(
     /\S+/g,
@@ -14,68 +19,118 @@ export const formatPromotionName = (name) => {
   );
 };
 
-export const validatePromotion = (promotion, promotions = []) => {
-  const errors = {};
+// Validate promotion name
+function validateName(name) {
+  if (!name.trim()) return "Promotion name is required.";
+  if (name.trim().length > 100) return "Maximum 100 characters.";
+  return "";
+}
 
-  //empty promotion name
-  if (!promotion.name.trim()) errors.name = "Promotion name is required.";
-  //too much long promotion name
-  else if (promotion.name.trim().length > 100)
-    errors.name = "Maximum 100 characters.";
+// Validate discount percentage
+function validateDiscount(value) {
+  const discount = Number(value);
 
-  const discount = Number(promotion.discount_percentage);
-
-  //invalid discount_percentage
   if (
-    promotion.discount_percentage === "" ||
+    value === "" ||
     !Number.isInteger(discount) ||
     discount < 1 ||
     discount > 100
   )
-    errors.discount_percentage = "Invalid discount value";
+    return "Invalid discount value";
 
-  const price = Number(promotion.min_order_price);
+  return "";
+}
 
-  //invalid min_order_price
+// Validate minimum order price
+function validateMinOrderPrice(value) {
+  const price = Number(value);
+
   if (
-    promotion.min_order_price === "" ||
+    value === "" ||
     !Number.isFinite(price) ||
     price < 0 ||
-    !/^\d+(\.\d{1,2})?$/.test(String(promotion.min_order_price))
+    !/^\d+(\.\d{1,2})?$/.test(String(value))
   )
-    errors.min_order_price = "Enter a valid price.";
+    return "Enter a valid price.";
 
-  //promotion start date
+  return "";
+}
+
+// Validate promotion start date
+function validateStartDate(value, startDate, now) {
+  if (!value || Number.isNaN(startDate.getTime()))
+    return "Enter a valid start date.";
+
+  if (startDate < now) return "Start date cannot be in the past.";
+
+  return "";
+}
+
+// Validate promotion end date
+function validateEndDate(value, endDate, now, startDate, startError) {
+  if (!value || Number.isNaN(endDate.getTime()))
+    return "Enter a valid end date.";
+
+  if (endDate <= now) return "End date cannot be in the past.";
+
+  if (!startError && endDate <= startDate)
+    return "End date must be after start date.";
+
+  return "";
+}
+
+// Check if promotion dates overlap
+function hasOverlappingPromotion(promotions, startDate, endDate) {
+  return promotions.some(
+    (item) =>
+      new Date(item.start_date) < endDate &&
+      new Date(item.end_date) > startDate,
+  );
+}
+
+// Validate promotion dates and overlapping promotions
+function validatePromotionDates(promotion, promotions) {
+  const errors = {};
   const startDate = new Date(promotion.start_date);
-
-  //promotion end date
   const endDate = new Date(promotion.end_date);
-
   const now = new Date();
 
-  //invalid start and end date
-  if (!promotion.start_date || Number.isNaN(startDate.getTime()))
-    errors.start_date = "Enter a valid start date.";
-  else if (startDate < now)
-    errors.start_date = "Start date cannot be in the past.";
+  const startError = validateStartDate(promotion.start_date, startDate, now);
+  const endError = validateEndDate(
+    promotion.end_date,
+    endDate,
+    now,
+    startDate,
+    startError,
+  );
 
-  if (!promotion.end_date || Number.isNaN(endDate.getTime()))
-    errors.end_date = "Enter a valid end date.";
-  else if (endDate <= now) errors.end_date = "End date cannot be in the past.";
-  else if (!errors.start_date && endDate <= startDate)
-    errors.end_date = "End date must be after start date.";
+  if (startError) errors.start_date = startError;
+  if (endError) errors.end_date = endError;
 
-  //checking overlapping promotions
-  if (!errors.start_date && !errors.end_date) {
-    const isOverlapping = promotions.some(
-      (item) =>
-        new Date(item.start_date) < endDate &&
-        new Date(item.end_date) > startDate,
-    );
-
-    if (isOverlapping)
-      errors.end_date = "The selected dates overlap another promotion.";
-  }
+  if (
+    !startError &&
+    !endError &&
+    hasOverlappingPromotion(promotions, startDate, endDate)
+  )
+    errors.end_date = "The selected dates overlap another promotion.";
 
   return errors;
+}
+
+// Validate all promotion fields
+export const validatePromotion = (promotion, promotions = []) => {
+  const errors = {};
+
+  const nameError = validateName(promotion.name);
+  const discountError = validateDiscount(promotion.discount_percentage);
+  const priceError = validateMinOrderPrice(promotion.min_order_price);
+
+  if (nameError) errors.name = nameError;
+  if (discountError) errors.discount_percentage = discountError;
+  if (priceError) errors.min_order_price = priceError;
+
+  return {
+    ...errors,
+    ...validatePromotionDates(promotion, promotions),
+  };
 };

@@ -1,7 +1,12 @@
+//ProductInfo.jsx
+//responsible for displaying product information in the shopping cart.
+//displays the product image, name and price, including discounts.
+
 import styles from "./productInfo.module.css";
 
 import ProductPrice from "../../../../Shop-Page/ProductPrice/ProductPrice";
 
+//displaying the cart product information
 function ProductInfo({ image, name, price, discount }) {
   return (
     <div className={styles.productInfo}>

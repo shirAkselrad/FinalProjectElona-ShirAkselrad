@@ -1,9 +1,15 @@
 
+/* shopPage.module.css */
+/* responsible for styling the main shop screen. */
+/* defines the shop layout, controls, filter panel and responsive behavior. */
+
 .shopPage {
+  position: relative;
+
   width: 100%;
   min-height: 100vh;
   box-sizing: border-box;
-position: relative;
+
   background-color: #4b1426;
   background-image:
     linear-gradient(rgba(75, 20, 38, 0.35), rgba(75, 20, 38, 0.35)),
@@ -29,6 +35,7 @@ position: relative;
 
 .searchRow {
   position: relative;
+
   width: fit-content;
   max-width: 100%;
 
@@ -99,6 +106,7 @@ position: relative;
 
 .productsSection {
   position: relative;
+
   width: 100%;
   min-height: 500px;
 }
@@ -109,18 +117,23 @@ position: relative;
   min-height: 500px;
   margin: 0 auto;
 }
+
+/* positioning the filter panel beside the products */
+
 .filterPanelWrapper {
   position: absolute;
   top: 55px;
-  left: 55px; /* במקום 35px */
+  left: 55px;
   z-index: 10;
 }
+
 /* NO MATCHING PRODUCTS */
 
 .noResults {
   width: 100%;
   min-height: 220px;
   box-sizing: border-box;
+
   margin: 0;
   padding: 45px 30px;
 
@@ -133,11 +146,13 @@ position: relative;
   background-color: #f6f0e9;
   border: 1px solid #dfd1cc;
   border-radius: 6px;
+
   text-align: center;
 }
 
 .noResults h3 {
   margin: 0;
+
   color: #4b1426;
   font-size: 18px;
   letter-spacing: 2px;
@@ -146,6 +161,7 @@ position: relative;
 
 .noResults p {
   margin: 0;
+
   color: #76503a;
   font-size: 13px;
 }
@@ -158,6 +174,7 @@ position: relative;
   }
 
   .filterPanelWrapper {
+    left: auto;
     right: calc(50% + 445px);
   }
 }
@@ -175,6 +192,7 @@ position: relative;
 @media (max-width: 1050px) {
   .filterPanelWrapper {
     position: relative;
+
     top: auto;
     right: auto;
     left: auto;
@@ -205,6 +223,7 @@ position: relative;
 
   .filterBtn {
     position: static;
+
     width: 130px !important;
     align-self: flex-start;
   }
@@ -212,10 +231,6 @@ position: relative;
   .categories {
     gap: 10px;
     margin-top: 22px;
-  }
-
-  .productsSection {
-    width: 100%;
   }
 
   .productsArea {
@@ -239,5 +254,13 @@ position: relative;
 
   .noResults p {
     font-size: 12px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .subcategories {
+    animation: none;
   }
 }

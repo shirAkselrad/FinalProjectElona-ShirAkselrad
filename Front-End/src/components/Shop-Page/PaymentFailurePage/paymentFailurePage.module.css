@@ -1,6 +1,12 @@
+/* paymentFailurePage.module.css */
+/* responsible for styling the payment failure page. */
+/* defines the failure card, error icon and responsive layout. */
+
 .container {
   width: 100%;
-  min-height: 75vh;
+  min-width: 0;
+  flex: 1;
+
   padding: 50px 20px;
   box-sizing: border-box;
 
@@ -14,6 +20,8 @@
 .failureCard {
   width: 100%;
   max-width: 520px;
+  min-width: 0;
+
   padding: 45px 35px;
   box-sizing: border-box;
 
@@ -30,6 +38,8 @@
 .failureIcon {
   width: 76px;
   height: 76px;
+  flex-shrink: 0;
+
   margin-bottom: 22px;
 
   display: flex;
@@ -50,31 +60,87 @@
 
 .failureCard h1 {
   margin: 0 0 18px;
-  color: #4b1426;
+
   font-family: "Playfair Display", serif;
   font-size: 32px;
   font-weight: 500;
+
+  color: #4b1426;
+  overflow-wrap: anywhere;
 }
 
 .failureCard p {
   margin: 0 0 12px;
+
   color: #76503a;
   font-size: 14px;
   line-height: 1.7;
+
+  overflow-wrap: anywhere;
 }
 
 .backButton {
   width: 100%;
   max-width: 280px;
+  min-width: 0;
+  box-sizing: border-box;
+
   margin-top: 24px;
+  white-space: normal;
 }
 
+/* Responsive */
+
 @media (max-width: 600px) {
+  .container {
+    padding: 35px 20px;
+  }
+
   .failureCard {
     padding: 30px 20px;
   }
 
   .failureCard h1 {
     font-size: 26px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 25px 12px;
+  }
+
+  .failureCard {
+    padding: 25px 16px;
+  }
+
+  .failureIcon {
+    width: 64px;
+    height: 64px;
+
+    margin-bottom: 18px;
+  }
+
+  .cross {
+    font-size: 40px;
+  }
+
+  .failureCard h1 {
+    font-size: 24px;
+    margin-bottom: 14px;
+  }
+
+  .backButton {
+    margin-top: 18px;
+  }
+}
+
+/* Touch devices */
+
+@media (pointer: coarse) {
+  .backButton {
+    height: auto;
+    min-height: 44px;
+    padding: 12px;
   }
 }

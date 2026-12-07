@@ -1,9 +1,13 @@
-
 .textarea {
+  display: block;
+
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   min-height: 100px;
-  box-sizing: border-box;
+
   padding: 10px 12px;
+  box-sizing: border-box;
 
   border: 1px solid #ddc9ba;
   border-radius: 5px;
@@ -13,39 +17,89 @@
   color: #5f4638;
   font-size: 13px;
   font-family: inherit;
+  line-height: 1.5;
 
   resize: vertical;
   outline: none;
 
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
+
+/* Placeholder */
 
 .textarea::placeholder {
   color: #a38e81;
 }
 
+/* Hover */
+
 .textarea:hover {
   border-color: #b99b88;
 }
+
+/* Focus */
 
 .textarea:focus {
   border-color: #8b5e4b;
   box-shadow: 0 0 0 2px rgba(139, 94, 75, 0.1);
 }
 
+/* Error and counter row */
+
 .bottomRow {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
+
+  min-width: 0;
+  gap: 8px;
   margin-top: 4px;
 }
 
+/* Validation error */
+
 .error {
+  min-width: 0;
+
   font-size: 12px;
+  line-height: 1.5;
   color: #c0392b;
+
+  overflow-wrap: anywhere;
 }
+
+/* Character counter */
 
 .counter {
   margin-left: auto;
+  flex-shrink: 0;
+
   font-size: 12px;
+  line-height: 1.5;
   color: #7a6d67;
+
+  white-space: nowrap;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .textarea {
+    padding: 10px;
+    font-size: 16px;
+  }
+
+  .bottomRow {
+    flex-wrap: wrap;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .textarea {
+    transition: none;
+  }
 }

@@ -1,6 +1,12 @@
+//ProductsOnSale.jsx
+//responsible for displaying products with individual discounts.
+//allows the manager to view and manage discounted products.
+
 import styles from "./productsOnSale.module.css";
 import InventoryTable from "../../../Employee-Page/InventoryPage/InventoryTable/InventoryTable";
 import { FiTag } from "react-icons/fi";
+
+//displaying and managing products on sale
 function ProductsOnSale({ inventory, onSave, onRemove }) {
   const productsOnSale = inventory.filter(
     (product) => Number(product.discount) > 0,

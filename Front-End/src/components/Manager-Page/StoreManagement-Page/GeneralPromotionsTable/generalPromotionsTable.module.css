@@ -1,7 +1,15 @@
+/* generalPromotionsTable.module.css */
+/* Defines the styles for the promotions table. */
+/* Handles the default table, overview variant, and responsive layout. */
+
 /* General Promotions Table */
 
 .tableContainer {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
   overflow-x: auto;
   border: 1px solid #e4d8ce;
 }
@@ -52,7 +60,6 @@
 }
 
 .table.overview {
-  width: 100%;
   min-width: 850px;
   table-layout: fixed;
   background-color: transparent;
@@ -66,6 +73,7 @@
   padding: 14px 10px;
   text-align: left;
   vertical-align: middle;
+  white-space: normal;
 
   background-color: transparent;
   border-bottom: 1px solid #e5d8cf;
@@ -81,6 +89,7 @@
   padding: 12px 10px;
   text-align: left;
   vertical-align: middle;
+  overflow-wrap: anywhere;
 
   border-bottom: 1px solid #e5d8cf;
 
@@ -135,6 +144,11 @@
 @media (max-width: 768px) {
   .table {
     min-width: 850px;
+  }
+
+  .table th,
+  .table td {
+    padding: 12px 10px;
   }
 
   .table.overview th,

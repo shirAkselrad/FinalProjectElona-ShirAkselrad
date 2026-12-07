@@ -1,3 +1,7 @@
+/* recoveryCodeBox.module.css */
+/* responsible for styling the recovery code input field. */
+/* defines input states, focus effects, error indication and responsive design. */
+
 .box {
   flex: 1;
   width: 100%;
@@ -50,9 +54,26 @@
   box-shadow: 0 0 0 1px #b64b60;
 }
 
+/* Responsive */
+
 @media (max-width: 480px) {
   .box {
     height: 49px;
     font-size: 21px;
+  }
+}
+
+@media (max-width: 360px) {
+  .box {
+    height: 44px;
+    font-size: 18px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .box {
+    transition: none;
   }
 }

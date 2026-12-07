@@ -1,3 +1,7 @@
+//ResetPasswordForm.jsx
+//responsible for displaying and managing the password reset form.
+//handles user inputs, validation and password reset operations.
+
 import styles from "./resetPasswordForm.module.css";
 import BackLink from "../../General/BackLink/BackLink.jsx";
 import PageIntro from "../../General/PageIntro/PageIntro.jsx";
@@ -11,9 +15,15 @@ import {
   validatePasswordBlur,
   checkResetPasswordValidation,
 } from "./resetPasswordValidation.js";
+import {
+  submitResetPassword,
+  closeResetPasswordPopup,
+} from "./resetPasswordForm.js";
 
+//managing the password reset process
 function ResetPasswordForm() {
   const navigate = useNavigate();
+
   //current passwords (starts empty)
   const [passwords, setPasswords] = useState({
     password: "",
@@ -33,30 +43,11 @@ function ResetPasswordForm() {
     type: "",
   });
 
-  //as long as there is no errors the form is valid 
+  //as long as there is no errors the form is valid
   const isFormValid = checkResetPasswordValidation(
     passwords.password,
     passwords.verification,
   );
-
-  async function resetPassword(password) {
-    try {
-      //adding a the new password 
-      const response = await fetch("/api/resetPassword", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ password }),
-      });
-      return await response.json();
-    } catch (error) {
-      return {
-        success: false,
-        message: "Couldn't connect to the server. Please try again.",
-      };
-    }
-  }
 
   //updates input values
   function handleChange(field, value) {
@@ -76,29 +67,20 @@ function ResetPasswordForm() {
   async function handleSubmit(e) {
     e.preventDefault();
     if (!isFormValid || isSubmitting) return;
-    setIsSubmitting(true);
-    try {
-      const data = await resetPassword(passwords.password);
-      setDisplayMessagePopup({
-        show: true,
-        message: data.message || "Couldn't reset password",
-        type: data.success ? "success" : "error",
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
+    await submitResetPassword(
+      passwords,
+      setIsSubmitting,
+      setDisplayMessagePopup,
+    );
   }
 
-  //hanldes popup closing
+  //handles popup closing
   function handlePopupClose() {
-    if (displayMessagePopup.type === "success")
-      navigate("/loginPage", { replace: true });
-    else
-      setDisplayMessagePopup({
-        show: false,
-        message: "",
-        type: "",
-      });
+    closeResetPasswordPopup(
+      displayMessagePopup,
+      navigate,
+      setDisplayMessagePopup,
+    );
   }
 
   return (

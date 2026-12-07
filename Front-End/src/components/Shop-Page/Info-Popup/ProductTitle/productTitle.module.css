@@ -1,4 +1,11 @@
+/* productTitle.module.css */
+/* responsible for styling the product title section. */
+/* defines the category, product name, description and responsive design. */
+
 .productTitle {
+  width: 100%;
+  min-width: 0;
+
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -9,10 +16,10 @@
 
   font-family: Arial, sans-serif;
   font-size: 12px;
-
   letter-spacing: 3px;
 
   color: #c49a5a;
+  overflow-wrap: anywhere;
 }
 
 .name {
@@ -23,6 +30,7 @@
   font-weight: 400;
 
   color: #3f332d;
+  overflow-wrap: anywhere;
 }
 
 .description {
@@ -30,16 +38,15 @@
 
   font-family: Arial, sans-serif;
   font-size: 14px;
-
   letter-spacing: 0.5px;
 
   color: #b59a89;
+  overflow-wrap: anywhere;
 }
 
 .decoration {
   display: flex;
   align-items: center;
-
   gap: 12px;
 
   margin-top: 26px;
@@ -59,4 +66,41 @@
   background-color: #c9a15f;
 
   transform: rotate(45deg);
+}
+
+/* Responsive */
+
+@media (max-width: 1024px) {
+  .category {
+    margin-bottom: 22px;
+  }
+
+  .name {
+    font-size: 28px;
+  }
+
+  .decoration {
+    margin-top: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .category {
+    margin-bottom: 16px;
+    letter-spacing: 2px;
+  }
+
+  .name {
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+
+  .decoration {
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .line {
+    width: 32px;
+  }
 }

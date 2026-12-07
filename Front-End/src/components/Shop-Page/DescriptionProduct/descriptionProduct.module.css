@@ -1,6 +1,10 @@
+/* descriptionProduct.module.css */
+/* responsible for styling the product category, name and description. */
+/* defines the typography, decorative line and responsive layout. */
 
 .descriptionProduct {
   width: 100%;
+  min-width: 0;
 }
 
 .category {
@@ -13,10 +17,12 @@
   text-transform: uppercase;
 
   color: #997783;
+  overflow-wrap: anywhere;
 }
 
 .name {
   width: 100%;
+  min-width: 0;
   margin: 0 0 8px;
 
   font-family: "Playfair Display", serif;
@@ -28,6 +34,7 @@
 
   white-space: nowrap;
   overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .description {
@@ -39,6 +46,7 @@
   line-height: 1.7;
 
   color: #765563;
+  overflow-wrap: anywhere;
 }
 
 .line {
@@ -46,4 +54,17 @@
   height: 1px;
 
   background-color: #e8d7d2;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .category {
+    margin-bottom: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .description {
+    margin-bottom: 14px;
+  }
 }

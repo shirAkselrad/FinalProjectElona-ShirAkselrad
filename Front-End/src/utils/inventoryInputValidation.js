@@ -1,3 +1,7 @@
+//productValidation.js
+//responsible for validating and formatting product-related input.
+//includes validation for text, prices, quantities and discount percentages.
+
 //The function gets str, returns true if all the chars in it are only letters, else false
 export function checkStr(str) {
   if (str.length === 0) return false;

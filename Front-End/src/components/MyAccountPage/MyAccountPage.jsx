@@ -1,11 +1,17 @@
+//MyAccountPage.jsx
+//responsible for displaying and managing the user's account details.
+//loads the user details and updates the account state after saving.
+
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import OrderSummaryClientDetails from "../Shop-Page/OrderSummary/OrderSummaryClientDetails/OrderSummaryClientDetails";
 import MessagePopup from "../General/MessagePopup/MessagePopup";
 import styles from "./myAccountPage.module.css";
+
+//displaying and managing the user's account details
 function MyAccountPage() {
-  const { updateUser } = useAuth(); //getting the function which update the user info to BE 
+  const { updateUser } = useAuth(); //getting the function which update the user info to BE
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
   const [displayMessagePopup, setDisplayMessagePopup] = useState({
@@ -29,14 +35,14 @@ function MyAccountPage() {
     }
   }
 
+  //loading the user details when the component mounts
   useEffect(() => {
     getUserDetails();
   }, []);
 
-
-  //
+  //updating the user details and displaying a success message
   function handleSave(updatedUser) {
-    //updating the fields which needs to be updated 
+    //updating the fields which needs to be updated
     setUser((prevUser) => ({
       ...prevUser,
       ...updatedUser,

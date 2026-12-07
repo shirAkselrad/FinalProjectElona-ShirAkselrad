@@ -1,5 +1,11 @@
+/* quantitySelector.module.css */
+/* responsible for styling the product quantity selector. */
+/* defines the quantity display, button spacing and responsive layout. */
 
 .container {
+  min-width: 0;
+  max-width: 100%;
+
   display: flex;
   align-items: center;
   gap: 15px;
@@ -7,12 +13,33 @@
 
 .quantity {
   min-width: 24px;
+  flex-shrink: 0;
 
   text-align: center;
+  white-space: nowrap;
 
   font-family: "Libre Baskerville", serif;
   font-size: 16px;
   font-weight: 400;
+  font-variant-numeric: tabular-nums;
 
   color: #4b1426;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .container {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .container {
+    gap: 8px;
+  }
+
+  .quantity {
+    font-size: 14px;
+  }
 }

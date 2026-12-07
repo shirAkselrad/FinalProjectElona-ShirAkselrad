@@ -1,30 +1,86 @@
-
 .refunds {
-  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 25px;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: clamp(20px, 2.5vw, 25px);
 }
+
+/* Main title */
 
 .refunds h2 {
   margin: 0;
 
   font-family: "Playfair Display", serif;
-  font-size: 28px;
+  font-size: clamp(24px, 2.5vw, 28px);
   font-weight: 500;
+  line-height: 1.3;
 
   color: #4b1426;
 }
 
+/* Refund sections */
+
+.refunds section {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: 14px;
+}
+
+/* Section titles */
+
+.refunds h3 {
+  margin: 0;
+
+  font-family: "Playfair Display", serif;
+  font-size: clamp(17px, 2vw, 20px);
+  font-weight: 500;
+  line-height: 1.4;
+
+  color: #4b1426;
+}
+
+/* Empty states */
+
 .refunds p {
   margin: 0;
-  padding: 35px 20px;
+  padding: clamp(22px, 3vw, 35px) 20px;
+
+  box-sizing: border-box;
 
   text-align: center;
+
   font-family: "Libre Baskerville", serif;
   font-size: 14px;
+  line-height: 1.6;
 
   color: #8e7771;
+
   background-color: #f7f2ed;
   border: 1px solid #e5d8cd;
+
+  overflow-wrap: anywhere;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .refunds {
+    gap: 22px;
+  }
+
+  .refunds section {
+    gap: 12px;
+  }
+
+  .refunds p {
+    padding: 25px 14px;
+    font-size: 13px;
+  }
 }

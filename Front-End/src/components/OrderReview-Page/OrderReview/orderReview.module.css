@@ -1,7 +1,11 @@
+/* orderReview.module.css */
+/* responsible for styling the order review screen. */
+/* defines the review form, rating section, comment field and responsive design. */
 
 .container {
   width: 90%;
   max-width: 600px;
+  min-width: 0;
   margin: 55px auto 80px;
   padding: 45px 50px 50px;
   box-sizing: border-box;
@@ -16,32 +20,22 @@
 }
 
 /* Main title */
+.container h1 {
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Decorative element under the title */
 .container h1::after {
   content: "✦";
   display: block;
   width: 100%;
   margin: 14px 0 0;
-  text-align: center;
   color: #b99563;
   font-size: 17px;
   font-weight: 400;
 }
-/* Decorative line under the title */
-.container h1::after {
-  content: "✦";
-  display: block;
-  width: 100%;
-  text-align: center;
-  margin-top: 14px;
-  color: #b99563;
-  font-size: 17px;
-}
 
-.container h1 {
-  width: 100%;
-  text-align: center;
-  margin: 0 auto;
-}
 /* Introductory text */
 .description {
   margin: 12px auto 30px;
@@ -49,7 +43,6 @@
   color: #8c7565;
   font-size: 14px;
   line-height: 1.9;
-  text-align: center;
 }
 
 /* Review form */
@@ -75,23 +68,27 @@
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 1.8px;
-  text-align: center;
 }
 
 /* Comment section */
 .commentSection {
   width: 100%;
+  min-width: 0;
   text-align: left;
 }
 
 .commentSection textarea {
   width: 100%;
+  max-width: 100%;
   min-height: 115px;
   box-sizing: border-box;
+
   background-color: #fffdfb;
   border: 1px solid #d9c8b8;
   color: #49372f;
   line-height: 1.6;
+
+  resize: vertical;
 }
 
 .commentSection textarea:focus {
@@ -107,9 +104,14 @@
 
 .buttonContainer button {
   width: 100%;
+  min-width: 0;
   min-height: 52px;
+  box-sizing: border-box;
+
   letter-spacing: 2px;
 }
+
+/* Responsive */
 
 @media (max-width: 600px) {
   .container {
@@ -128,5 +130,39 @@
 
   .form {
     gap: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: calc(100% - 32px);
+    margin: 25px auto 40px;
+    padding: 25px 16px;
+    outline-offset: 4px;
+  }
+
+  .container h1 {
+    font-size: 21px;
+  }
+
+  .description {
+    margin-bottom: 24px;
+  }
+
+  .form {
+    gap: 20px;
+  }
+
+  .ratingSection {
+    padding-bottom: 20px;
+  }
+
+  .commentSection textarea {
+    font-size: 16px;
+  }
+
+  .buttonContainer button {
+    letter-spacing: 1px;
+    white-space: normal;
   }
 }

@@ -1,6 +1,9 @@
-import styles from "./overViewLine.module.css";
+//OverviewLine.jsx
+//responsible for displaying the store overview statistics.
 
+import styles from "./overViewLine.module.css";
 import OverviewItem from "../OverViewItem/OverViewItem.jsx";
+
 function OverviewLine({
   unshippedOrders,
   outOfStock,

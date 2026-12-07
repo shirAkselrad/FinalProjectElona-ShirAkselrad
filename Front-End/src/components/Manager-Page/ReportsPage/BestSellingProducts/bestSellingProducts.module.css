@@ -1,47 +1,79 @@
-
 .bestSellingProducts {
   width: 100%;
+  min-width: 0;
   box-sizing: border-box;
-  padding: 25px 30px;
+
+  padding: clamp(18px, 2.5vw, 25px) clamp(16px, 3vw, 30px);
+
   background-color: #fffdfb;
   border: 1px solid #e5d8d2;
 }
 
+/* Chart Header */
+
 .chartHeader {
   margin-bottom: 20px;
   padding-bottom: 15px;
+
   border-bottom: 1px solid #e5d8d2;
 }
 
 .chartTitle {
   margin: 0;
+
   color: #4b1426;
-  font-size: 16px;
+
+  font-size: clamp(13px, 1.5vw, 16px);
   font-weight: 600;
   letter-spacing: 1.5px;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
 }
 
 .chartSubtitle {
   margin: 8px 0 0;
+
   color: #a18b7d;
+
   font-size: 12px;
+  line-height: 1.6;
 }
+
+/* Chart Container */
 
 .chartContainer {
   width: 100%;
+  min-width: 0;
   height: 430px;
+  position: relative;
 }
 
+/* Empty State */
+
 .noResults {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 150px;
+  box-sizing: border-box;
+
   text-align: center;
+
   color: #a18b7d;
   font-size: 13px;
 }
+
+/* Chart Grid */
 
 .chartGrid :global(line) {
   stroke: #eee4df;
   stroke-dasharray: 3 3;
 }
+
+/* Chart Axis */
 
 .bestSellingProducts :global(.recharts-cartesian-axis-tick-value) {
   fill: #876c6a;
@@ -53,9 +85,13 @@
   stroke: none;
 }
 
+/* Sales Bars */
+
 .salesBar :global(.recharts-rectangle) {
   fill: #4b1426;
 }
+
+/* Tooltip */
 
 .bestSellingProducts :global(.recharts-default-tooltip) {
   background-color: #fffdfb !important;
@@ -63,12 +99,51 @@
   box-shadow: 0 4px 15px rgba(75, 20, 38, 0.08);
 }
 
+/* Tablet */
+
+@media (max-width: 900px) {
+  .chartContainer {
+    height: 450px;
+  }
+
+  .bestSellingProducts :global(.recharts-cartesian-axis-tick-value) {
+    font-size: 10px;
+  }
+}
+
+/* Mobile */
+
 @media (max-width: 650px) {
   .bestSellingProducts {
     padding: 18px;
   }
 
+  .chartHeader {
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+  }
+
   .chartContainer {
     height: 480px;
+  }
+}
+
+/* Small Mobile */
+
+@media (max-width: 380px) {
+  .bestSellingProducts {
+    padding: 14px 10px;
+  }
+
+  .chartContainer {
+    height: 500px;
+  }
+
+  .chartSubtitle {
+    font-size: 11px;
+  }
+
+  .bestSellingProducts :global(.recharts-cartesian-axis-tick-value) {
+    font-size: 9px;
   }
 }

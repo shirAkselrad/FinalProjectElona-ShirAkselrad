@@ -4,7 +4,7 @@
 
 import { useEffect } from "react";
 import useAddProduct from "../AddProductPopup/AddProduct/useAddProduct.js";
-import { getProductImgs, updateProduct } from "./editInventoryReqs.js";
+import { getProductImgs, updateProduct } from "./editInventoryReqs";
 
 //prepare the existing product details
 function getInitialProduct(product) {

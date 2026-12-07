@@ -1,49 +1,19 @@
+//OrderByStatus.jsx
+//responsible for displaying the orders by status chart.
+
 import styles from "./ordersByStatus.module.css";
-import { useState, useEffect } from "react";
+import useOrdersByStatus from "./useOrdersByStatus.js";
+
 import { PieChart, Cell, Pie, Tooltip, ResponsiveContainer } from "recharts";
 
 function OrderByStatus({ dateRange }) {
-  const [ordersData, setOrdersData] = useState([]);
-  const { from, to } = dateRange;
-
-  //getting orders grouped by status
-  async function getOrdersByStatus() {
-    try {
-      const response = await fetch(
-        `/api/manager/ordersByStatus?from=${from}&to=${to}`,
-        {
-          method: "GET",
-        },
-      );
-
-      if (!response.ok)
-        throw new Error(`HTTP error! status: ${response.status}`);
-
-      const data = await response.json();
-
-      if (data.success)
-        setOrdersData(
-          data.orders.map((item) => ({
-            status: item.status,
-            orders: Number(item.orders),
-          })),
-        );
-    } catch (error) {
-      console.error("Error getting orders by status:", error);
-    }
-  }
-
-  useEffect(() => {
-    getOrdersByStatus();
-  }, [from, to]);
-
-  //total amount of all orders within the selected period
-  const totalOrders = ordersData.reduce((sum, item) => sum + item.orders, 0);
+  const { ordersData, totalOrders } = useOrdersByStatus(dateRange);
 
   return (
     <div className={styles.ordersByStatus}>
       <div className={styles.chartHeader}>
         <h3 className={styles.chartTitle}>ORDERS BY STATUS</h3>
+
         <p className={styles.chartSubtitle}>
           Order distribution by current status over the selected period
         </p>
@@ -96,7 +66,9 @@ function OrderByStatus({ dateRange }) {
                 styles[item.status.toLowerCase()] || styles.other
               }`}
             />
+
             <span>{item.status}</span>
+
             <strong>{item.orders}</strong>
           </div>
         ))}

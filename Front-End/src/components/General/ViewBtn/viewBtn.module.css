@@ -1,18 +1,54 @@
 .view {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
   width: 58px;
   height: 30px;
+  flex-shrink: 0;
+
+  padding: 0 8px;
+  box-sizing: border-box;
 
   border: 1px solid #dfd1c6;
   background-color: #fff;
 
   color: #8c7c70;
-
   font-size: 13px;
 
   cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
+
+/* Hover */
 
 .view:hover {
   background-color: #f7f1ec;
   color: #5f5147;
+}
+
+/* Keyboard navigation */
+
+.view:focus-visible {
+  outline: 1px solid #8c7c70;
+  outline-offset: 2px;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .view {
+    height: 36px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .view {
+    transition: none;
+  }
 }

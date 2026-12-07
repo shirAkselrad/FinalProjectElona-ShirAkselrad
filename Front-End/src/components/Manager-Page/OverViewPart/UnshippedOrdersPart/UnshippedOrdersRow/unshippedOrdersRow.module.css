@@ -1,21 +1,49 @@
-
 .row {
   height: 52px;
+
   border-bottom: 1px solid #eee4dc;
 }
 
 .row td {
-  padding: 0 12px;
-  font-size: 14px;
+  padding: 8px clamp(8px, 1.2vw, 12px);
+
+  font-size: clamp(12px, 1.2vw, 14px);
+  line-height: 1.5;
+
   color: #786c64;
+  vertical-align: middle;
 }
+
+/* Order details */
+
+.order,
+.total {
+  white-space: nowrap;
+}
+
+/* Customer name */
+
+.row td:nth-child(2) {
+  overflow-wrap: anywhere;
+}
+
+/* Order date and quantity */
+
+.row td:nth-child(3),
+.row td:nth-child(5) {
+  white-space: nowrap;
+}
+
+/* Order actions */
 
 .actions {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 16px;
-  min-height: 52px;
+
+  gap: clamp(10px, 1.5vw, 16px);
+  min-height: 36px;
+
   white-space: nowrap;
 }
 
@@ -23,8 +51,17 @@
   flex-shrink: 0;
 }
 
+/* View button */
+
 .viewBtn {
-  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 32px;
+  padding: 6px clamp(8px, 1.2vw, 12px);
+  box-sizing: border-box;
+
   border: 1px solid #e3cfc5;
   background-color: transparent;
 
@@ -34,7 +71,11 @@
   color: #987b76;
 
   cursor: pointer;
-  transition: all 0.2s ease;
+
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .viewBtn:hover {
@@ -43,8 +84,27 @@
   background-color: #f6f0e9;
 }
 
-@media (max-width: 850px) {
-  .actions {
-    gap: 10px;
+.viewBtn:focus-visible {
+  outline: 1px solid #4b1426;
+  outline-offset: 2px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .row td {
+    padding: 8px;
+  }
+
+  .viewBtn {
+    min-height: 36px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .viewBtn {
+    transition: none;
   }
 }

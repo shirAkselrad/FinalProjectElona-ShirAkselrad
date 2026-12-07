@@ -1,5 +1,13 @@
+//UnshippedOrdersRow.jsx
+//responsible for displaying an unshipped order and its actions.
+
 import styles from "./unshippedOrdersRow.module.css";
 import Status from "../../../../Employee-Page/Status/Status.jsx";
+
+//format the order date
+function formatOrderDate(date) {
+  return new Date(date).toLocaleDateString("en-GB");
+}
 
 function UnshippedOrdersRow({
   order,
@@ -15,7 +23,7 @@ function UnshippedOrdersRow({
 
       <td>{`${order.first_name} ${order.last_name}`}</td>
 
-      <td>{new Date(order.created_at).toLocaleDateString("en-GB")}</td>
+      <td>{formatOrderDate(order.created_at)}</td>
 
       <td className={styles.total}>{order.final_price}₪</td>
 
@@ -23,6 +31,7 @@ function UnshippedOrdersRow({
 
       <td>
         <div className={styles.actions}>
+          {/*order status*/}
           <Status
             status={order.status}
             order_id={order.order_id}
@@ -33,6 +42,7 @@ function UnshippedOrdersRow({
             hasPendingRefund={Number(order.has_pending_refund) === 1}
           />
 
+          {/*view order details*/}
           <button
             type="button"
             className={styles.viewBtn}

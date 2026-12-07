@@ -1,7 +1,12 @@
+/* plus.module.css */
+/* responsible for styling the reusable plus and minus buttons. */
+/* defines button states, accessibility and touch device adjustments. */
 
 .plusBtn {
   width: 34px;
   height: 34px;
+  padding: 0;
+  box-sizing: border-box;
 
   border: 1px solid #6b2939;
   border-radius: 50%;
@@ -15,8 +20,9 @@
 
   font-size: 18px;
   font-weight: 300;
-  color: #4b1426;
+  line-height: 1;
 
+  color: #4b1426;
   cursor: pointer;
 
   transition:
@@ -25,13 +31,44 @@
     border-color 0.25s ease;
 }
 
-.plusBtn:hover:not(:disabled) {
-  background-color: #4b1426;
-  color: #f6f0e9;
-  border-color: #4b1426;
+/* Hover */
+
+@media (hover: hover) and (pointer: fine) {
+  .plusBtn:hover:not(:disabled) {
+    background-color: #4b1426;
+    color: #f6f0e9;
+    border-color: #4b1426;
+  }
 }
+
+/* Focus */
+
+.plusBtn:focus-visible {
+  outline: 2px solid #6b2939;
+  outline-offset: 3px;
+}
+
+/* Disabled */
 
 .plusBtn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
+}
+
+/* Touch devices */
+
+@media (pointer: coarse) {
+  .plusBtn {
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .plusBtn {
+    transition: none;
+  }
 }

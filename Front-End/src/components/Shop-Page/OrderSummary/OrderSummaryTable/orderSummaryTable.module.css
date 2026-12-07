@@ -1,7 +1,15 @@
+/* orderSummaryTable.module.css */
+/* responsible for styling the order summary table. */
+/* defines the table layout, management variant and responsive scrolling. */
 
 .orderSummaryTable {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
   overflow-x: auto;
+  overscroll-behavior-x: contain;
 
   background-color: #f6f0e9;
   border: 1px solid #e8d7d2;
@@ -12,6 +20,8 @@
 
 .orderSummaryTable table {
   width: 100%;
+  min-width: 760px;
+
   border-collapse: collapse;
   text-align: center;
 }
@@ -34,48 +44,52 @@
   border-bottom: 1px solid #d8b8b5;
 }
 
-
 .orderSummaryTable td {
   padding: 20px 12px;
+
   font-family: "Libre Baskerville", serif;
   font-size: 13px;
+
   color: #4b1426;
   border-bottom: 1px solid #e8d7d2;
+}
+
+.orderSummaryTable td:nth-child(2) {
+  overflow-wrap: anywhere;
 }
 
 .orderSummaryTable tbody tr:last-child td {
   border-bottom: none;
 }
 
-.orderSummaryTable tbody tr:hover {
-  background-color: #f0e4e1;
-}
-
-@media (max-width: 768px) {
-  .orderSummaryTable th,
-  .orderSummaryTable td {
-    padding: 16px 12px;
-  }
-}
-
-
-
 /* Management order summary table */
+
+.summary {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .summary > :first-child {
   width: 100%;
   min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+
   overflow-x: auto;
+  overscroll-behavior-x: contain;
 }
 
 .summary table {
   width: 100%;
   min-width: 0;
+
   table-layout: fixed;
 }
 
 .summary th,
 .summary td {
   padding: 16px 6px;
+
   font-size: 11px;
   text-align: center;
   overflow-wrap: anywhere;
@@ -108,4 +122,44 @@
 
 .summary td:nth-child(2) {
   text-align: left;
+}
+
+/* Responsive */
+
+@media (max-width: 1024px) {
+  .orderSummaryTable th {
+    padding: 18px 12px;
+  }
+
+  .orderSummaryTable td {
+    padding: 16px 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .orderSummaryTable th,
+  .orderSummaryTable td {
+    padding: 16px 12px;
+  }
+
+  .summary table {
+    min-width: 640px;
+  }
+
+  .summary th,
+  .summary td {
+    padding: 12px 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .orderSummaryTable th,
+  .orderSummaryTable td {
+    padding: 12px 10px;
+  }
+
+  .summary th,
+  .summary td {
+    padding: 10px 6px;
+  }
 }

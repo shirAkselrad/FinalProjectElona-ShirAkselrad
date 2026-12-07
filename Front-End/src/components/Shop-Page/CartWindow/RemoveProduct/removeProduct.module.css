@@ -1,3 +1,6 @@
+/* removeProduct.module.css */
+/* responsible for styling the product removal button. */
+/* defines the button appearance, hover animation and responsive design. */
 
 .removeProduct {
   background: transparent;
@@ -10,13 +13,47 @@
 
   cursor: pointer;
   padding: 4px;
+  flex-shrink: 0;
+  box-sizing: border-box;
 
   transition:
     color 0.25s ease,
     transform 0.25s ease;
 }
 
-.removeProduct:hover {
-  color: #4b1426;
-  transform: scale(1.1);
+/* Hover animation */
+
+@media (hover: hover) and (pointer: fine) {
+  .removeProduct:hover {
+    color: #4b1426;
+    transform: scale(1.1);
+  }
+}
+
+/* Keyboard accessibility */
+
+.removeProduct:focus-visible {
+  outline: 1px solid #4b1426;
+  outline-offset: 3px;
+}
+
+/* Touch devices */
+
+@media (pointer: coarse) {
+  .removeProduct {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .removeProduct {
+    transition: none;
+  }
+
+  .removeProduct:hover {
+    transform: none;
+  }
 }

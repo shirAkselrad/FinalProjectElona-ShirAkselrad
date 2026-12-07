@@ -1,6 +1,11 @@
+//ReviewsSummary.jsx
+//responsible for displaying the customer reviews rating summary.
+//displays the average rating, rating stars and total number of reviews.
+
 import styles from "./reviewsSummary.module.css";
 import { FaStar, FaStarHalfAlt, FaRegStar } from "react-icons/fa";
 
+//displaying the customer reviews rating summary
 function ReviewsSummary({ avgRating, totalReviews }) {
   const stars = [1, 2, 3, 4, 5];
 

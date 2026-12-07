@@ -1,10 +1,46 @@
 .overviewLine {
-  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 
-  display: flex;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 
   border-top: 1px solid #e2d8cf;
   border-bottom: 1px solid #e2d8cf;
 
   background-color: #fbf8f5;
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 900px) {
+  .overviewLine {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .overviewLine > div:nth-child(2n) {
+    border-right: none;
+  }
+
+  .overviewLine > div:nth-child(-n + 2) {
+    border-bottom: 1px solid #e2d8cf;
+  }
+}
+
+/* Small mobile */
+
+@media (max-width: 360px) {
+  .overviewLine {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .overviewLine > div {
+    border-right: none;
+    border-bottom: 1px solid #e2d8cf;
+  }
+
+  .overviewLine > div:last-child {
+    border-bottom: none;
+  }
 }

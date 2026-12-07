@@ -1,17 +1,32 @@
 .customerReviews {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: clamp(16px, 2vw, 24px);
 }
+
+/* Reviews statistics */
 
 .summary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: clamp(12px, 1.5vw, 20px);
 }
 
+/* Statistics cards */
+
 .summary > div {
-  padding: 22px;
+  min-width: 0;
+  padding: clamp(16px, 2vw, 22px);
+  box-sizing: border-box;
+
   background-color: #f6f0e9;
   border: 1px solid #d8afa6;
   border-radius: 8px;
@@ -19,17 +34,26 @@
 
 .summary span {
   font-size: 14px;
+  line-height: 1.5;
   color: #76503a;
+
+  overflow-wrap: anywhere;
 }
 
 .summary h2 {
   margin: 10px 0 0;
-  font-size: 28px;
+
+  font-size: clamp(24px, 2.5vw, 28px);
+  line-height: 1.3;
   color: #382116;
+
+  overflow-wrap: anywhere;
 }
+
+/* Mobile */
 
 @media (max-width: 700px) {
   .summary {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

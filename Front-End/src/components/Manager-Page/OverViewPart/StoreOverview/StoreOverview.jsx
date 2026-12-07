@@ -1,6 +1,8 @@
+//StoreOverview.jsx
+//responsible for displaying the store overview and alerts.
+//also displays order and product popups.
+
 import styles from "./storeOverview.module.css";
-import { useState } from "react";
-import { useOutletContext } from "react-router-dom";
 
 import Title from "../../../General/Title/Title.jsx";
 import OverviewLine from "../OverViewLine/OverViewLine.jsx";
@@ -13,85 +15,35 @@ import EditInventoryPopup from "../../../Employee-Page/InventoryPage/EditInvento
 import OrderPopupEdit from "../../../Employee-Page/OrdersPage/OrderPopupEdit-Window/OrderPopupEdit/OrderPopupEdit.jsx";
 import OrderPopupView from "../../../Employee-Page/OrdersPage/OrderPopupView-Window/OrderPopupView/OrderPopupView.jsx";
 
+import useStoreOverview from "./useStoreOverview.js";
+
 function StoreOverview() {
-  const { inventory, onSave, managerOrders, setManagerOrders } =
-    useOutletContext();
+  const {
+    totalProducts,
+    outOfStock,
+    lowStock,
+    stockAlerts,
+    unshippedOrders,
+    openStatusOrderId,
+    setOpenStatusOrderId,
+    selectedOrder,
+    setSelectedOrder,
+    viewOrder,
+    setViewOrder,
+    selectedProduct,
+    setSelectedProduct,
+    refundRefresh,
+    onStatusChange,
+    onSaveOrder,
+    editViewedOrder,
+    onSave,
+  } = useStoreOverview();
 
-  const [openStatusOrderId, setOpenStatusOrderId] = useState(null);
-  const [selectedOrder, setSelectedOrder] = useState(null);
-  const [viewOrder, setViewOrder] = useState(null);
-  const [selectedProduct, setSelectedProduct] = useState(null);
-  const [refundRefresh, setRefundRefresh] = useState(0);
-
-  const totalProducts = inventory.length;
-
-  const onStatusChange = (order_id, newStatus) => {
-    setManagerOrders((prevOrders) =>
-      prevOrders.map((order) =>
-        order.order_id === order_id ? { ...order, status: newStatus } : order,
-      ),
-    );
-
-    if (newStatus === "CANCELED") {
-      setRefundRefresh((prev) => prev + 1);
-    }
-  };
-
-  const outOfStock = inventory.filter(
-    (product) =>
-      Number(product.restock_required) === 1 && Number(product.quantity) === 0,
-  );
-
-  const lowStock = inventory.filter(
-    (product) =>
-      Number(product.restock_required) === 1 &&
-      Number(product.quantity) > 0 &&
-      Number(product.quantity) <= Number(product.min_stock),
-  );
-
-  const stockAlerts = [...outOfStock, ...lowStock];
-
-  const unshippedOrders = managerOrders.filter(
-    (order) => order.status === "PAID",
-  );
-
-  //submitting order changes
-  const onSaveOrder = async (editedOrder) => {
-    try {
-      const response = await fetch(
-        `/api/manager/orders/${editedOrder.order_id}/edit`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            products: editedOrder.products,
-          }),
-        },
-      );
-
-      const data = await response.json();
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || "Couldn't edit order");
-      }
-      const ordersResponse = await fetch("/api/manager/orders");
-      const ordersData = await ordersResponse.json();
-
-      if (!ordersResponse.ok || !ordersData.success)
-        throw new Error("Couldn't refresh orders");
-
-      setManagerOrders(ordersData.orders);
-      setRefundRefresh((prev) => prev + 1);
-    } catch (error) {
-      console.error("Error saving order:", error);
-    }
-  };
   return (
     <div className={styles.storeOverview}>
       <Title text="Store Overview" />
 
+      {/*store statistics*/}
       <div className={styles.overview}>
         <OverviewLine
           unshippedOrders={unshippedOrders.length}
@@ -101,6 +53,7 @@ function StoreOverview() {
         />
       </div>
 
+      {/*unshipped orders*/}
       <div className={styles.unshippedOrders}>
         <UnshippedOrders
           orders={unshippedOrders}
@@ -113,19 +66,22 @@ function StoreOverview() {
         />
       </div>
 
+      {/*pending refunds*/}
       <div className={styles.pendingRefunds}>
         <PendingRefunds refundRefresh={refundRefresh} />
       </div>
 
+      {/*stock alerts*/}
       <div className={styles.lowStock}>
         <LowStock products={stockAlerts} onEdit={setSelectedProduct} />
       </div>
 
+      {/*promotion alerts*/}
       <div>
         <PromotionAlerts />
       </div>
 
-      {/* Edit product */}
+      {/*edit product popup*/}
       {selectedProduct && (
         <EditInventoryPopup
           product={selectedProduct}
@@ -135,20 +91,17 @@ function StoreOverview() {
         />
       )}
 
-      {/* View order */}
+      {/*view order popup*/}
       {viewOrder && (
         <OrderPopupView
           order={viewOrder}
           isManager={true}
           onClose={() => setViewOrder(null)}
-          onEdit={() => {
-            setSelectedOrder(viewOrder);
-            setViewOrder(null);
-          }}
+          onEdit={editViewedOrder}
         />
       )}
 
-      {/* Edit order */}
+      {/*edit order popup*/}
       {selectedOrder && (
         <OrderPopupEdit
           order={selectedOrder}

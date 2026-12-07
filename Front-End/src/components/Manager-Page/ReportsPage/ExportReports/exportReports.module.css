@@ -1,19 +1,23 @@
 .exportReports {
   width: 100%;
-  padding: 26px;
+  min-width: 0;
+
+  padding: clamp(18px, 2.5vw, 26px);
   margin-top: 30px;
+
+  box-sizing: border-box;
 
   background-color: #f6f0e9;
   border: 1px solid #e8d7d2;
   box-shadow: 0 4px 16px rgba(25, 5, 13, 0.06);
-
-  box-sizing: border-box;
 }
 
 /* Header */
+
 .header {
   margin-bottom: 26px;
   padding-bottom: 18px;
+
   border-bottom: 1px solid #e8d7d2;
 }
 
@@ -21,8 +25,10 @@
   margin: 0 0 8px;
 
   font-family: "Playfair Display", serif;
-  font-size: 23px;
+  font-size: clamp(20px, 2.2vw, 23px);
   font-weight: 400;
+  line-height: 1.4;
+
   color: #4b1426;
 }
 
@@ -31,83 +37,115 @@
 
   font-family: "Libre Baskerville", serif;
   font-size: 11px;
+  line-height: 1.6;
+
   color: #997783;
 }
 
 /* Form */
+
 .form {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)) 180px;
+  grid-template-columns:
+    minmax(0, 1.4fr)
+    repeat(2, minmax(0, 1fr))
+    180px;
+
   align-items: end;
+
+  width: 100%;
+  min-width: 0;
+
   gap: 18px;
 }
 
 /* Report Selection */
+
 .field {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+
   min-width: 0;
+
+  gap: 10px;
 }
 
 .label {
   font-family: "Libre Baskerville", serif;
   font-size: 10px;
   letter-spacing: 1.5px;
+
   color: #765563;
 }
 
 /* Dates */
+
 .dateFields {
   display: contents;
+}
+
+.dateFields > * {
+  min-width: 0;
 }
 
 .emptyDates {
   grid-column: span 2;
 }
 
-/* Download Button */
+/* Preview Button */
+
 .exportBtn {
   width: 180px;
+  max-width: 100%;
   height: 42px;
   min-height: 42px;
 
   padding: 0 16px;
-  white-space: nowrap;
   box-sizing: border-box;
+
+  white-space: nowrap;
 }
 
 /* Error */
+
 .error {
   margin: 15px 0 0;
 
   font-family: "Libre Baskerville", serif;
   font-size: 11px;
+  line-height: 1.6;
+
   color: #b32639;
 }
 
-/* Responsive */
+/* Tablet */
+
 @media (max-width: 1100px) {
   .form {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
   }
 
   .emptyDates {
     display: none;
   }
-
-  .exportBtn {
-    width: 180px;
-  }
 }
+
+/* Mobile */
 
 @media (max-width: 600px) {
   .exportReports {
     padding: 18px;
+    margin-top: 24px;
+  }
+
+  .header {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
   }
 
   .form {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 18px;
   }
 
@@ -117,5 +155,22 @@
 
   .exportBtn {
     width: 100%;
+    height: 44px;
+  }
+}
+
+/* Small Mobile */
+
+@media (max-width: 380px) {
+  .exportReports {
+    padding: 14px;
+  }
+
+  .form {
+    gap: 16px;
+  }
+
+  .header p {
+    font-size: 10px;
   }
 }

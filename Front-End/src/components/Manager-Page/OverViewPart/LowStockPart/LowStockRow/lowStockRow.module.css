@@ -5,46 +5,74 @@
 }
 
 .row td {
-  padding: 0 12px;
+  padding: 8px clamp(8px, 1.2vw, 12px);
 
-  font-size: 14px;
+  font-size: clamp(12px, 1.2vw, 14px);
+  line-height: 1.5;
 
   color: #786c64;
+  vertical-align: middle;
 }
 
-.product {
-  color: #2d211a !important;
+/* Product name */
+
+.row .product {
+  color: #2d211a;
+  overflow-wrap: anywhere;
 }
+
+/* Stock status */
 
 .status {
   display: inline-block;
 
-  padding: 5px 10px;
+  padding: 5px clamp(6px, 1vw, 10px);
 
   font-size: 10px;
-  letter-spacing: 1px;
+  letter-spacing: clamp(0.5px, 0.1vw, 1px);
+  white-space: nowrap;
 }
+
+/* Out of stock */
 
 .outOfStock {
   color: #c43b32;
-
   background-color: #fff3f2;
 
   border: 1px solid #e8aaa5;
 }
 
+/* Low stock */
+
 .lowStock {
   color: #c47a17;
-
   background-color: #fff8ed;
 
   border: 1px solid #e8c28e;
 }
 
-.stock {
-  color: #9a8375 !important;
+/* Product quantity */
+
+.row .stock {
+  color: #9a8375;
+  white-space: nowrap;
 }
+
+/* Edit action */
 
 .edit {
   text-align: center;
+  white-space: nowrap;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .row td {
+    padding: 8px;
+  }
+
+  .status {
+    padding: 4px 6px;
+  }
 }

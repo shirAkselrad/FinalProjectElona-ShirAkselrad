@@ -1,3 +1,8 @@
+
+/* generalPromotionsRow.module.css */
+/* Defines the styles for a single promotion row. */
+/* Handles row appearance, promotion statuses, and action buttons. */
+
 .row {
   transition: background-color 0.2s ease;
 }

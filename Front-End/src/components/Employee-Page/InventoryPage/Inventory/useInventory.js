@@ -8,7 +8,7 @@ import {
   getInventory,
   getCategories,
   saveProductImgs,
-} from "./inventoryReqs.js";
+} from "./inventoryReqs";
 import { buildInventoryFilters } from "./inventory.js";
 
 const initialFilters = {

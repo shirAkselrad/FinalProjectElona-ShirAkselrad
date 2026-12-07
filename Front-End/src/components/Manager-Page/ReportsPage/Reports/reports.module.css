@@ -1,3 +1,4 @@
+
 .reports {
   width: 100%;
   min-width: 0;
@@ -5,19 +6,22 @@
 }
 
 /* Sales & Order Analytics */
+
 .analyticsSection {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
   margin-top: 24px;
-  padding: 24px;
+  padding: clamp(16px, 2.5vw, 24px);
 
   background-color: #f6f0e9;
   border: 1px solid #e8d7d2;
   box-shadow: 0 4px 16px rgba(25, 5, 13, 0.06);
-
-  box-sizing: border-box;
-  min-width: 0;
 }
 
 /* Analytics Header */
+
 .analyticsHeader {
   padding-bottom: 18px;
   border-bottom: 1px solid #e8d7d2;
@@ -27,46 +31,64 @@
   margin: 0 0 8px;
 
   color: #4b1426;
-  font-size: 24px;
+
+  font-size: clamp(20px, 2.2vw, 24px);
   font-weight: 500;
   letter-spacing: 0.5px;
+  line-height: 1.4;
 }
 
 .analyticsHeader p {
   margin: 0;
 
   color: #a17d6a;
+
   font-size: 13px;
+  line-height: 1.6;
 }
 
 /* Charts Grid */
+
 .chartsGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  width: 100%;
+  min-width: 0;
+
   gap: 24px;
   margin-top: 20px;
 }
 
 /* Individual Charts */
+
 .chartCard {
-  min-width: 0;
   display: flex;
   flex-direction: column;
+
+  min-width: 0;
+  width: 100%;
 
   box-sizing: border-box;
 }
 
 .chartCard > div {
   flex: 1;
+
+  width: 100%;
   min-width: 0;
+
   box-sizing: border-box;
 }
 
 /* Independent Product Sales Performance */
+
 .performanceSection {
+  width: 100%;
   min-width: 0;
+
   margin-top: 24px;
-  padding: 24px;
+  padding: clamp(16px, 2.5vw, 24px);
 
   background-color: #f6f0e9;
   border: 1px solid #e8d7d2;
@@ -75,25 +97,64 @@
   box-sizing: border-box;
 }
 
-/* Responsive */
+/* Tablet */
+
 @media (max-width: 900px) {
   .chartsGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
   }
+
+  .analyticsSection,
+  .performanceSection {
+    padding: 20px;
+  }
 }
+
+/* Mobile */
 
 @media (max-width: 600px) {
   .analyticsSection,
   .performanceSection {
     padding: 16px;
+    margin-top: 20px;
+  }
+
+  .analyticsHeader {
+    padding-bottom: 14px;
   }
 
   .analyticsHeader h2 {
     font-size: 20px;
   }
 
+  .analyticsHeader p {
+    font-size: 12px;
+  }
+
   .chartsGrid {
     gap: 16px;
+    margin-top: 16px;
+  }
+}
+
+/* Small Mobile */
+
+@media (max-width: 380px) {
+  .analyticsSection,
+  .performanceSection {
+    padding: 12px;
+  }
+
+  .analyticsHeader h2 {
+    font-size: 18px;
+  }
+
+  .analyticsHeader p {
+    font-size: 11px;
+  }
+
+  .chartsGrid {
+    gap: 14px;
   }
 }

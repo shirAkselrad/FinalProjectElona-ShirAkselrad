@@ -1,5 +1,9 @@
+//ReviewsList.jsx
+//responsible for displaying the customer reviews list.
+
 import styles from "./reviewsList.module.css";
 import ReviewCard from "../ReviewCard/ReviewCard";
+
 function ReviewsList({ reviews }) {
   return (
     <div className={styles.reviewsList}>
@@ -13,4 +17,5 @@ function ReviewsList({ reviews }) {
     </div>
   );
 }
+
 export default ReviewsList;

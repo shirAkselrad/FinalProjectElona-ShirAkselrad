@@ -1,26 +1,23 @@
+//PromotionBanner.jsx
+//responsible for displaying the active general promotion in the shop.
+//displays the promotion name, discount and purchase conditions.
+
 import { useEffect, useState } from "react";
 import styles from "./promotionBanner.module.css";
+import { getActivePromotionReq } from "./promotionBannerReqs.js";
+
+//displaying the active general promotion
 function PromotionBanner() {
   const [promotion, setPromotion] = useState(null);
 
-  //getting the active promotion from BE 
+  //loading the active promotion from the server
   useEffect(() => {
-    const getActivePromotion = async () => {
-      try {
-        const response = await fetch("/api/shop/getActivePromotion", {
-          method: "GET",
-        });
-        if (!response.ok) throw new Error("Couldn;'t get active promotion");
-        const data = await response.json();
-        if (data.success) setPromotion(data.promotion);
-      } catch (error) {
-        console.error("Error getting active promotion: ", error);
-      }
-    };
-    getActivePromotion();
+    getActivePromotionReq(setPromotion);
   }, []);
 
+  //hiding the banner when there is no active promotion
   if (!promotion) return null;
+
   return (
     <div className={styles.banner}>
       <div className={styles.promotionBox}>
@@ -34,11 +31,12 @@ function PromotionBanner() {
 
         {Number(promotion.min_order_price) > 0 && (
           <span className={styles.condition}>
-            ON ORDERS OVER  {Number(promotion.min_order_price)}₪
+            ON ORDERS OVER {Number(promotion.min_order_price)}₪
           </span>
         )}
       </div>
     </div>
   );
 }
-export default PromotionBanner; 
+
+export default PromotionBanner;

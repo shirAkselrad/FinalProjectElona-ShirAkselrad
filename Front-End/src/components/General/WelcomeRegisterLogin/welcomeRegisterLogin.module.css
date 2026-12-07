@@ -1,31 +1,42 @@
-
 .wrapper {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+
   width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
+
+/* Small welcome title */
 
 .smallTitle {
   margin: 0 0 12px;
+  max-width: 100%;
 
   font-family: "Libre Baskerville", serif;
   font-size: 10px;
   font-weight: 400;
-  letter-spacing: 3px;
+  letter-spacing: clamp(2.5px, 0.3vw, 3px);
+  line-height: 1.5;
 
   color: #9d6578;
+  overflow-wrap: anywhere;
 }
+
+/* Main welcome title */
 
 .title {
   margin: 0;
+  max-width: 100%;
 
   font-family: "Playfair Display", serif;
-  font-size: 32px;
+  font-size: clamp(28px, 3.5vw, 32px);
   font-weight: 400;
   line-height: 1.25;
 
   color: #4b1426;
+  overflow-wrap: anywhere;
 }
 
 .title span {
@@ -33,16 +44,18 @@
   color: #9d6578;
 }
 
+/* Title decoration */
+
 .decoration {
   display: flex;
   align-items: center;
-  gap: 10px;
 
-  margin-top: 18px;
+  gap: clamp(7px, 1vw, 10px);
+  margin-top: clamp(14px, 2vw, 18px);
 }
 
 .line {
-  width: 30px;
+  width: clamp(24px, 3vw, 30px);
   height: 1px;
 
   background-color: #d8afa6;
@@ -51,18 +64,8 @@
 .diamond {
   width: 5px;
   height: 5px;
+  flex-shrink: 0;
 
   background-color: #d8afa6;
   transform: rotate(45deg);
-}
-
-@media (max-width: 480px) {
-  .title {
-    font-size: 28px;
-  }
-
-  .smallTitle {
-    font-size: 9px;
-    letter-spacing: 2.5px;
-  }
 }

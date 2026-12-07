@@ -1,7 +1,11 @@
+/* customerReviewsPage.module.css */
+/* responsible for styling the customer reviews page. */
+/* defines the background, reviews grid, messages and responsive design. */
+
 .customerReviews {
   width: 100%;
   min-width: 0;
-  min-height: 100vh;
+  flex: 1;
   box-sizing: border-box;
 
   position: relative;
@@ -19,9 +23,11 @@
 }
 
 /* Main Frame */
+
 .reviewsContainer {
   width: 100%;
   max-width: 1050px;
+  min-width: 0;
   margin: 0 auto;
   padding: 35px;
 
@@ -33,6 +39,7 @@
 }
 
 /* Header */
+
 .header {
   text-align: center;
   margin-bottom: 25px;
@@ -54,15 +61,18 @@
   color: #e8c4a3;
   font-size: 13px;
   letter-spacing: 0.5px;
+  line-height: 1.6;
 }
 
 /* Content */
+
 .content {
   width: 100%;
   min-width: 0;
 }
 
 /* Reviews Grid */
+
 .reviewsGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -72,16 +82,24 @@
   margin-top: 28px;
 }
 
+.reviewsGrid > * {
+  min-width: 0;
+}
+
 /* Messages */
+
 .message {
   margin: 30px 0;
 
   text-align: center;
   color: #e8c4a3;
   font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 /* Responsive */
+
 @media (max-width: 950px) {
   .reviewsContainer {
     padding: 25px;
@@ -108,7 +126,35 @@
   }
 
   .reviewsGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .customerReviews {
+    padding: 25px 12px 40px;
+  }
+
+  .reviewsContainer {
+    padding: 18px 12px;
+  }
+
+  .header {
+    margin-bottom: 20px;
+  }
+
+  .header h1 {
+    font-size: 23px;
+    letter-spacing: 1px;
+  }
+
+  .reviewsGrid {
+    margin-top: 20px;
+    gap: 12px;
+  }
+
+  .message {
+    margin: 24px 0;
   }
 }

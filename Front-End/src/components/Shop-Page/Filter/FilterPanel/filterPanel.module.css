@@ -1,6 +1,11 @@
+/* filterPanel.module.css */
+/* responsible for styling the shop filters panel. */
+/* defines the filter sections, clear button and responsive layout. */
 
 .panel {
   width: 250px;
+  max-width: 100%;
+  min-width: 0;
   flex-shrink: 0;
   align-self: flex-start;
   padding: 22px;
@@ -16,6 +21,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
+
   margin-bottom: 22px;
 }
 
@@ -26,10 +33,17 @@
   letter-spacing: 2px;
 }
 
+.header > :last-child {
+  flex-shrink: 0;
+}
+
 .section {
+  min-width: 0;
+
   display: flex;
   flex-direction: column;
   gap: 13px;
+
   padding: 20px 0;
   border-top: 1px solid #e5d8cd;
 }
@@ -41,43 +55,17 @@
   color: #4b1426;
 }
 
-.priceInputs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.priceInputs > * {
-  min-width: 0;
-}
-
 .actions {
   display: flex;
   flex-direction: column;
-  gap: 10px;
   margin-top: 15px;
 }
 
-.applyBtn {
-  padding: 12px;
-  border: 1px solid #632638;
-  border-radius: 4px;
-  background-color: #632638;
-  color: #f6f0e9;
-
-  font-family: "Libre Baskerville", serif;
-  font-size: 11px;
-  letter-spacing: 1px;
-  cursor: pointer;
-  transition: background-color 0.25s ease;
-}
-
-.applyBtn:hover {
-  background-color: #4b1426;
-}
-
 .clearBtn {
+  width: 100%;
+  box-sizing: border-box;
   padding: 10px;
+
   border: 1px solid #632638;
   border-radius: 4px;
   background: transparent;
@@ -87,15 +75,58 @@
   font-size: 11px;
   letter-spacing: 1px;
   cursor: pointer;
+
   transition: background-color 0.25s ease;
 }
 
-.clearBtn:hover {
-  background-color: #eadbd9;
+/* Hover */
+
+@media (hover: hover) and (pointer: fine) {
+  .clearBtn:hover {
+    background-color: #eadbd9;
+  }
 }
+
+/* Responsive */
 
 @media (max-width: 768px) {
   .panel {
     width: 100%;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .panel {
+    padding: 16px;
+  }
+
+  .header {
+    margin-bottom: 18px;
+  }
+
+  .section {
+    gap: 10px;
+    padding: 16px 0;
+  }
+
+  .actions {
+    margin-top: 12px;
+  }
+}
+
+/* Touch devices */
+
+@media (pointer: coarse) {
+  .clearBtn {
+    min-height: 44px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .clearBtn {
+    transition: none;
   }
 }
