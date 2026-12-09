@@ -1,8 +1,13 @@
+//updatePointsSettings.js
+//responsible for updating the loyalty points settings.
+//updates the minimum order price, earning percentage and maximum redemption percentage.
+
 const express = require("express");
 const router = express.Router();
 const dbSingleton = require("../../../dbSingleton");
 const db = dbSingleton.getConnection();
 
+//update the loyalty points settings in the database
 const updatePointsSettings = (req, res, next) => {
   const { min_order_price, earning_percentage, max_redemption_percentage } =
     req.body;
@@ -22,6 +27,7 @@ const updatePointsSettings = (req, res, next) => {
   );
 };
 
+//update the points settings and return a success response
 router.put("/updatePointsSettings", updatePointsSettings, (req, res) => {
   return res.status(200).json({
     success: true,

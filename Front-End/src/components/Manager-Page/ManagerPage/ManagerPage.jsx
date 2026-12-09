@@ -52,7 +52,7 @@ function ManagerPage() {
       icon: <FaRegStar />,
     },
     {
-      text: "Issuing Reports",
+      text: "Reports & Analytics",
       value: "reports",
       path: "/managerPage/reports",
       icon: <FiClipboard />,

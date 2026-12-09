@@ -1,5 +1,6 @@
 //SalesPerformanceChart.jsx
 //responsible for displaying sales performance chart and filters.
+//compares sold units to sales targets and supports horizontal scrolling.
 
 import styles from "./salesPerformanceChart.module.css";
 
@@ -19,6 +20,7 @@ import {
 
 import useSalesPerformanceChart from "./useSalesPerformanceChart.js";
 
+//displaying the sales performance chart and filters
 function SalesPerformanceChart() {
   const {
     filters,
@@ -46,10 +48,12 @@ function SalesPerformanceChart() {
         <h3 className={styles.chartTitle}>PRODUCT SALES PERFORMANCE</h3>
 
         <p className={styles.chartSubtitle}>
-          Units sold compared to sales targets
+          Units sold during the last configured sales period compared to sales
+          targets
         </p>
       </div>
 
+      {/*sales performance filters*/}
       <div className={styles.filters}>
         <div className={styles.selectionGroup}>
           <label>Category</label>
@@ -99,6 +103,7 @@ function SalesPerformanceChart() {
         </div>
       </div>
 
+      {/*matching products and reset filters*/}
       <div className={styles.filterFooter}>
         <span>{performance.length} products</span>
 
@@ -111,61 +116,69 @@ function SalesPerformanceChart() {
         </button>
       </div>
 
+      {/*sales performance chart*/}
       <div className={styles.chartContainer}>
         {loading ? (
           <p className={styles.noResults}>Loading performance data...</p>
         ) : error ? (
           <p className={styles.noResults}>{error}</p>
         ) : chartData.length > 0 ? (
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart
-              data={chartData}
-              margin={{ top: 20, right: 20, left: 0, bottom: 50 }}
-            >
-              <CartesianGrid stroke="#e8d7d2" strokeDasharray="3 3" />
+          <div
+            className={styles.chartContent}
+            style={{ minWidth: chartData.length * 100 }}
+          >
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart
+                data={chartData}
+                margin={{ top: 20, right: 20, left: 0, bottom: 50 }}
+              >
+                <CartesianGrid stroke="#e8d7d2" strokeDasharray="3 3" />
 
-              <XAxis
-                dataKey="name"
-                axisLine={false}
-                tickLine={false}
-                interval={0}
-                angle={-25}
-                textAnchor="end"
-                height={80}
-                tick={{ fill: "#765563", fontSize: 10 }}
-              />
+                <XAxis
+                  dataKey="name"
+                  axisLine={false}
+                  tickLine={false}
+                  interval={0}
+                  angle={-25}
+                  textAnchor="end"
+                  height={80}
+                  tick={{ fill: "#765563", fontSize: 10 }}
+                />
 
-              <YAxis
-                allowDecimals={false}
-                axisLine={false}
-                tickLine={false}
-                tick={{ fill: "#765563", fontSize: 11 }}
-              />
+                <YAxis
+                  allowDecimals={false}
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fill: "#765563", fontSize: 11 }}
+                />
 
-              <Tooltip
-                formatter={(value, name) => [
-                  `${Number(value).toLocaleString("en-US")} units`,
-                  name,
-                ]}
-              />
+                <Tooltip
+                  formatter={(value, name) => [
+                    `${Number(value).toLocaleString("en-US")} units`,
+                    name,
+                  ]}
+                />
 
-              <Legend verticalAlign="top" height={36} />
+                <Legend verticalAlign="top" height={36} />
 
-              <Bar
-                dataKey="sold"
-                name="Units Sold"
-                fill="#4b1426"
-                radius={[3, 3, 0, 0]}
-              />
+                {/*units sold during the monitoring period*/}
+                <Bar
+                  dataKey="sold"
+                  name="Units Sold"
+                  fill="#4b1426"
+                  radius={[3, 3, 0, 0]}
+                />
 
-              <Bar
-                dataKey="target"
-                name="Sales Target"
-                fill="#d8afa6"
-                radius={[3, 3, 0, 0]}
-              />
-            </BarChart>
-          </ResponsiveContainer>
+                {/*product sales target*/}
+                <Bar
+                  dataKey="target"
+                  name="Sales Target"
+                  fill="#d8afa6"
+                  radius={[3, 3, 0, 0]}
+                />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
         ) : (
           <p className={styles.noResults}>No matching products found.</p>
         )}

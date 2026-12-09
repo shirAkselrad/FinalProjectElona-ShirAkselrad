@@ -1,3 +1,7 @@
+/* refunds.module.css */
+/* responsible for styling the refunds management page. */
+/* defines the refund sections, titles and empty states. */
+
 .refunds {
   display: flex;
   flex-direction: column;
@@ -10,7 +14,7 @@
 
 /* Main title */
 
-.refunds h2 {
+.refunds > h2 {
   margin: 0;
 
   font-family: "Playfair Display", serif;
@@ -23,7 +27,7 @@
 
 /* Refund sections */
 
-.refunds section {
+.refunds > section {
   display: flex;
   flex-direction: column;
 
@@ -35,7 +39,7 @@
 
 /* Section titles */
 
-.refunds h3 {
+.refunds > section > h3 {
   margin: 0;
 
   font-family: "Playfair Display", serif;
@@ -48,7 +52,8 @@
 
 /* Empty states */
 
-.refunds p {
+.refunds > p,
+.refunds > section > p {
   margin: 0;
   padding: clamp(22px, 3vw, 35px) 20px;
 
@@ -75,11 +80,12 @@
     gap: 22px;
   }
 
-  .refunds section {
+  .refunds > section {
     gap: 12px;
   }
 
-  .refunds p {
+  .refunds > p,
+  .refunds > section > p {
     padding: 25px 14px;
     font-size: 13px;
   }

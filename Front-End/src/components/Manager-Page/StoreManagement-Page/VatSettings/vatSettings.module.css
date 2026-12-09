@@ -37,7 +37,11 @@
 }
 
 .vatNote {
+  width: fit-content;
+  max-width: 100%;
+  align-self: flex-start;
   box-sizing: border-box;
+
   padding: 14px 18px;
 
   background-color: #f6f0e9;

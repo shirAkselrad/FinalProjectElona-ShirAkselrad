@@ -1,6 +1,5 @@
 //useAddCategoryPopup.js
-//responsible for managing the category form and saving a new category.
-//also handles validation and popup messages.
+//responsible for managing, validating and saving the category form.
 
 import { useState } from "react";
 import {
@@ -10,27 +9,17 @@ import {
 import { onlyFirstLetterCapital } from "../../../../utils/inputValidation";
 
 //check the category form validation
-function getCategoryValidation(
-  name,
-  types,
-  categories,
-  nameError,
-  nameTouched,
-) {
+function getCategoryValidation(name, types, categories, nameTouched) {
   const categoryNames = categories.map((category) => category.name);
-  const isDuplicateCategory = checkDuplicateCategory(name, categoryNames);
+  const isDuplicate = checkDuplicateCategory(name, categoryNames);
 
-  const isFormValid =
-    checkCategoryValidation(name, types) &&
-    !isDuplicateCategory &&
-    nameError === "";
+  let categoryError = "";
 
-  const categoryError =
-    nameTouched && name.trim() === ""
-      ? "Category name is required"
-      : isDuplicateCategory
-        ? "Category already exists"
-        : nameError;
+  if (nameTouched && name.trim() === "")
+    categoryError = "Category name is required";
+  else if (isDuplicate) categoryError = "Category already exists";
+
+  const isFormValid = checkCategoryValidation(name, types) && !isDuplicate;
 
   return { isFormValid, categoryError };
 }
@@ -47,39 +36,25 @@ function prepareCategoryData(name, types) {
   };
 }
 
-//handle the server response
-function handleCategoryResponse(response, data, setNameError, setMessagePopup) {
-  if (!response.ok) {
-    setMessagePopup({
-      show: true,
-      message: data.message,
-      type: "error",
-    });
-    return;
-  }
-  if (response.status === 409) {
-    setNameError(data.message);
-    return;
-  }
-  setMessagePopup({
-    show: true,
-    message: data.message || "Category added successfully",
-    type: "success",
-  });
-}
-
-//save the new category and its types
-async function saveCategory(categoryData, setNameError, setMessagePopup) {
+//send the new category to the server
+async function saveCategory(categoryData, setMessagePopup) {
   try {
     const response = await fetch("/api/manager/addCategory", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(categoryData),
     });
+
     const data = await response.json();
-    handleCategoryResponse(response, data, setNameError, setMessagePopup);
+
+    setMessagePopup({
+      show: true,
+      message: response.ok
+        ? data.message || "Category added successfully"
+        : data.message,
+      type: response.ok ? "success" : "error",
+    });
   } catch (error) {
-    console.error("Couldn't add category: ", error);
     setMessagePopup({
       show: true,
       message: "Couldn't add category",
@@ -90,74 +65,54 @@ async function saveCategory(categoryData, setNameError, setMessagePopup) {
 
 //manage the category form fields
 function useCategoryFields(categories) {
-  const [nameError, setNameError] = useState("");
   const [name, setName] = useState("");
   const [types, setTypes] = useState([
     { name: "", min_sales: "", sales_check_days: "" },
   ]);
   const [nameTouched, setNameTouched] = useState(false);
+
   const validation = getCategoryValidation(
     name,
     types,
     categories,
-    nameError,
     nameTouched,
   );
 
-  function handleNameChange(e) {
-    setName(e.target.value);
-    setNameError("");
-  }
   return {
     name,
     types,
     setTypes,
-    setNameError,
     ...validation,
-    handleNameChange,
+    handleNameChange: (e) => setName(e.target.value),
     handleNameBlur: () => setNameTouched(true),
   };
 }
 
-//manage the category message popup
-function useCategoryMessage(onClose, onRefreshCategories) {
+//manage the category form and actions
+function useAddCategoryPopup(categories, onClose, onRefreshCategories) {
+  const fields = useCategoryFields(categories);
   const [messagePopup, setMessagePopup] = useState({
     show: false,
     message: "",
     type: "",
   });
 
-  function handleCloseMessage() {
-    const isSuccess = messagePopup.type === "success";
-    setMessagePopup((prev) => ({ ...prev, show: false }));
+  //save the category if the form is valid
+  async function handleSave() {
+    if (!fields.isFormValid) return;
+    const categoryData = prepareCategoryData(fields.name, fields.types);
+    await saveCategory(categoryData, setMessagePopup);
+  }
 
-    if (isSuccess) {
+  //close the message and refresh categories after success
+  function handleCloseMessage() {
+    setMessagePopup((prev) => ({ ...prev, show: false }));
+    if (messagePopup.type === "success") {
       onRefreshCategories?.();
       onClose();
     }
   }
-
-  return { messagePopup, setMessagePopup, handleCloseMessage };
-}
-
-//manage the category form and actions
-function useAddCategoryPopup(categories, onClose, onRefreshCategories) {
-  const fields = useCategoryFields(categories);
-  const popup = useCategoryMessage(onClose, onRefreshCategories);
-
-  async function handleSave() {
-    if (!fields.isFormValid) return;
-
-    const categoryData = prepareCategoryData(fields.name, fields.types);
-
-    await saveCategory(
-      categoryData,
-      fields.setNameError,
-      popup.setMessagePopup,
-    );
-  }
-
-  return { ...fields, ...popup, handleSave };
+  return { ...fields, messagePopup, handleSave, handleCloseMessage };
 }
 
 export default useAddCategoryPopup;

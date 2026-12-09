@@ -1,3 +1,6 @@
+/* addProduct.module.css */
+/* Styles the add and edit product popups. */
+
 .overlay {
   position: fixed;
   inset: 0;
@@ -7,7 +10,7 @@
   justify-content: center;
   align-items: center;
 
-  padding: clamp(10px, 2vw, 16px);
+  padding: 10px;
   box-sizing: border-box;
 
   background-color: rgba(35, 24, 19, 0.5);
@@ -19,15 +22,13 @@
   position: relative;
 
   width: 100%;
-  max-width: 1100px;
+  max-width: 1200px;
   min-width: 0;
 
-  max-height: calc(100vh - 32px);
-  max-height: calc(100dvh - 32px);
+  max-height: calc(100vh - 20px);
+  max-height: calc(100dvh - 20px);
 
-  padding: clamp(20px, 3vw, 28px)
-    clamp(18px, 4vw, 36px);
-
+  padding: 20px 28px;
   box-sizing: border-box;
 
   background-color: #fbf8f5;
@@ -50,8 +51,8 @@
 
 .closeBtn {
   position: absolute;
-  top: 18px;
-  right: 22px;
+  top: 16px;
+  right: 20px;
   z-index: 10;
 
   width: fit-content;
@@ -62,7 +63,7 @@
 
 @media (max-width: 900px) {
   .popup {
-    padding: 28px 24px;
+    padding: 20px;
   }
 
   .closeBtn {
@@ -79,10 +80,7 @@
   }
 
   .popup {
-    max-height: calc(100vh - 20px);
-    max-height: calc(100dvh - 20px);
-
-    padding: 36px 16px 22px;
+    padding: 36px 16px 18px;
 
     border-radius: 10px;
     outline-offset: -5px;

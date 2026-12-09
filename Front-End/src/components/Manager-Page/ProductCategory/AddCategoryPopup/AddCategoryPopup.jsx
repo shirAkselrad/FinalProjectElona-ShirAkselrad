@@ -1,6 +1,6 @@
 //AddCategoryPopup.jsx
 //responsible for displaying the add category form.
-//also displays category types and validation messages.
+//displays validation messages and allows adding category types.
 
 import styles from "./addCategoryPopup.module.css";
 import Remove from "../../../General/Remove/Remove";
@@ -10,6 +10,7 @@ import CategoryTypesList from "../CategoryTypesList/CategoryTypesList";
 import MessagePopup from "../../../General/MessagePopup/MessagePopup";
 import useAddCategoryPopup from "./useAddCategoryPopup.js";
 
+//display the add category popup
 function AddCategoryPopup({ categories, onClose, onRefreshCategories }) {
   const {
     name,
@@ -34,7 +35,6 @@ function AddCategoryPopup({ categories, onClose, onRefreshCategories }) {
         <h2 className={styles.title}>Add Category</h2>
 
         <div className={styles.content}>
-          {/*category name*/}
           <InputField
             label="Category Name"
             placeholder="Enter category name"
@@ -44,11 +44,9 @@ function AddCategoryPopup({ categories, onClose, onRefreshCategories }) {
             error={categoryError}
           />
 
-          {/*category types*/}
           <CategoryTypesList types={types} onChange={setTypes} maxTypes={15} />
         </div>
 
-        {/*save category*/}
         <div className={styles.footer}>
           <GeneralBtn
             text="SAVE"
@@ -60,7 +58,6 @@ function AddCategoryPopup({ categories, onClose, onRefreshCategories }) {
         </div>
       </div>
 
-      {/*category result message*/}
       {messagePopup.show && (
         <MessagePopup
           message={messagePopup.message}

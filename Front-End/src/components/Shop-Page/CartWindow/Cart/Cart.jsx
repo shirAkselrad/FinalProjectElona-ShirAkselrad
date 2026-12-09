@@ -8,7 +8,7 @@ import Amount from "../Amount/Amount.jsx";
 import Line from "../CartLine/Line/Line.jsx";
 import CartTotal from "../CartTotal/CartTotal.jsx";
 import { useCart } from "../../../../context/CartContext.jsx";
-import { getCartReq, updateQuantityReq, removeProductReq } from "./cartReqs.js";
+import { getCartReq, updateQuantityReq, removeProductReq } from "./cartReq.js";
 
 //managing and displaying the shopping cart
 function Cart({ onClose }) {

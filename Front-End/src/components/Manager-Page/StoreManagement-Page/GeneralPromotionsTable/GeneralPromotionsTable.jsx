@@ -25,8 +25,8 @@ function GeneralPromotionsTable({
             <th>PROMOTION NAME</th>
             <th>DISCOUNT</th>
             <th>MINIMUM ORDER</th>
-            <th>START DATE</th>
-            <th>END DATE</th>
+            <th>START DATE & TIME</th>
+            <th>END DATE & TIME</th>
             <th>STATUS</th>
             {!readOnly && <th>ACTIONS</th>}
           </tr>

@@ -33,7 +33,7 @@ function OrdersTable({
   } = useOrdersTable(onSave, onApprove, onReject);
 
   return (
-    <>
+    <div>
       <div className={styles.tableWrapper}>
         <table className={styles.table}>
           {/*table headings*/}
@@ -93,7 +93,7 @@ function OrdersTable({
           isManager={isManager}
         />
       )}
-    </>
+    </div>
   );
 }
 

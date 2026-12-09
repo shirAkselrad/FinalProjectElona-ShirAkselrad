@@ -10,22 +10,16 @@
   padding: 45px max(5%, calc((100% - 1100px) / 2)) 80px;
   box-sizing: border-box;
 
-  position: relative;
-  isolation: isolate;
-}
-
-.orderSummaryPage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-
   background-color: #4b1426;
-  background-image: url("../../../assets/elonaBackground.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background-image:
+    linear-gradient(rgba(75, 20, 38, 0.35), rgba(75, 20, 38, 0.35)),
+    url("/src/assets/backgrounds/background.png");
+  background-size: 100% auto;
+  background-position: center top;
+  background-repeat: repeat-y;
 }
+
+/* Page title */
 
 .orderSummaryPage h1 {
   margin: 0 0 30px;
@@ -39,17 +33,28 @@
   color: #e8d7d2;
 }
 
+/* Order total and client details layout */
+
 .bottomSection {
   display: grid;
   grid-template-columns: 380px minmax(0, 1fr);
   gap: 24px;
-  align-items: start;
+  align-items: stretch;
 
   margin-top: 24px;
 }
 
+/* Client details container */
+
 .clientSection {
   min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.clientSection > * {
+  flex: 1;
 }
 
 /* Responsive */

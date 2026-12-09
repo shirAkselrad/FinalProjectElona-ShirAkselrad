@@ -1,7 +1,11 @@
+/* dateTimePicker.module.css */
+/* Styles the date and time input, calendar and responsive layout. */
+
 /* Input field */
 
 .field {
   width: 100%;
+  max-width: 240px;
   min-width: 0;
   box-sizing: border-box;
 }
@@ -19,6 +23,8 @@
 }
 
 .inputWrapper {
+  position: relative;
+
   width: 100%;
   min-width: 0;
 }
@@ -51,10 +57,10 @@
   outline: none;
   background-color: transparent;
 
-  font-family: Arial, sans-serif;
-  font-size: 14px;
+  font-family: "Libre Baskerville", serif;
+  font-size: 13px;
 
-  color: #6f625b;
+  color: #382116;
   cursor: pointer;
 }
 
@@ -206,16 +212,24 @@
 
 /* Selected day */
 
-.calendar :global(.react-datepicker__day--selected),
 .calendar :global(.react-datepicker__day--keyboard-selected) {
+  background-color: transparent;
+  color: #382116;
+}
+
+.calendar :global(.react-datepicker__day--selected) {
   background-color: #76503a;
   color: white;
 }
 
-.calendar :global(.react-datepicker__day--selected:hover),
-.calendar :global(.react-datepicker__day--keyboard-selected:hover) {
+.calendar :global(.react-datepicker__day--selected:hover) {
   background-color: #382116;
   color: white;
+}
+
+.calendar :global(.react-datepicker__day:focus-visible) {
+  outline: 1px solid #ad7949;
+  outline-offset: -2px;
 }
 
 /* Disabled days */
@@ -282,15 +296,27 @@
   width: 100%;
 }
 
+/* Scrollable time list */
+
 .calendar :global(.react-datepicker__time-list) {
+  max-height: 240px;
+
+  overflow-y: auto;
+
   scrollbar-width: thin;
+  scrollbar-color: #a47783 #f6f0e9;
 }
 
+/* Time options */
+
 .calendar :global(.react-datepicker__time-list-item) {
+  height: 28px;
+  box-sizing: border-box;
+
   color: #382116;
 
-  font-family: Arial, sans-serif;
-  font-size: 12px;
+  font-family: "Libre Baskerville", serif;
+  font-size: 11px;
 }
 
 .calendar :global(.react-datepicker__time-list-item:hover) {

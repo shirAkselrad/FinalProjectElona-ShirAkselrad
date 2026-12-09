@@ -40,8 +40,9 @@ const getOrderItems = (orderId, callback) => {
 const getOrderDetails = (orderId, callback) => {
   const query = `
     select order_id, client_email, shipping, final_price,
-           points_used, points_earned, min_delivery_date,
-           max_delivery_date
+           points_used, points_earned,
+           date_format(min_delivery_date, '%Y-%m-%d') as min_delivery_date,
+           date_format(max_delivery_date, '%Y-%m-%d') as max_delivery_date
     from orders
     where order_id=? and status='PAID'
   `;

@@ -1,6 +1,6 @@
 //orderSummaryPage.js
 //responsible for defining the initial order summary values.
-//calculates estimated delivery dates according to shipping settings.
+//formats the estimated delivery dates received from the server.
 
 //initial order details
 export const initialOrder = {
@@ -16,11 +16,13 @@ export const initialOrder = {
   final_total: 0,
   min_delivery_days: 0,
   max_delivery_days: 0,
+  min_delivery_date: null,
+  max_delivery_date: null,
 };
 
-//calculating the estimated delivery date according to shipping settings
-export function calculateDeliveryDate(days) {
-  const date = new Date();
-  date.setDate(date.getDate() + Number(days));
-  return date.toLocaleDateString("en-GB");
+//formatting the estimated delivery date
+export function formatDeliveryDate(value) {
+  if (!value) return "-";
+
+  return value.split("-").reverse().join("/");
 }

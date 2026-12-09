@@ -11,7 +11,7 @@ function pad(num) {
 
 //convert a date into a local date string
 function formatLocalDateTime(date, dateOnly) {
-  if (!date) return "";
+  if (!date || Number.isNaN(date.getTime())) return "";
 
   const datePart = `${date.getFullYear()}-${pad(
     date.getMonth() + 1,
@@ -22,23 +22,24 @@ function formatLocalDateTime(date, dateOnly) {
   return `${datePart}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 
-//convert a value into a Date object
+//convert a value into a valid Date object
+//convert a value into a valid Date object
 function parseDate(dateValue, dateOnly) {
   if (!dateValue) return null;
 
-  if (dateValue instanceof Date) return dateValue;
+  let date = new Date(dateValue);
 
-  if (dateOnly) {
+  if (dateOnly && typeof dateValue === "string") {
     const [year, month, day] = dateValue.split("-").map(Number);
-    return new Date(year, month - 1, day);
+    date = new Date(year, month - 1, day);
   }
 
-  return new Date(dateValue);
+  return isNaN(date.getTime()) ? null : date;
 }
-
 //check if the selected date is within the allowed range
 function isDateInRange(date, min, max) {
   if (!date) return true;
+  if (Number.isNaN(date.getTime())) return false;
   if (min && date < min) return false;
   if (max && date > max) return false;
 

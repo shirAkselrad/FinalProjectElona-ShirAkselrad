@@ -14,6 +14,16 @@ function formatDate(date) {
   return date ? new Date(date).toLocaleDateString("en-GB") : "-";
 }
 
+//format the demo email address for display only
+function formatEmail(email) {
+  const prefix = "shir556202+";
+
+  if (email.startsWith(prefix) && email.endsWith("@gmail.com"))
+    return email.replace(prefix, "");
+
+  return email;
+}
+
 function ClientRow({ client, onEdit, onRemove, isManager = false }) {
   const { displayMessagePopup, changeStatus, closePopup } = useClientRow(
     client,
@@ -33,7 +43,7 @@ function ClientRow({ client, onEdit, onRemove, isManager = false }) {
       <td>{client.city}</td>
       <td>{client.street}</td>
       <td>{client.house_num}</td>
-      <td>{client.email}</td>
+      <td>{formatEmail(client.email)}</td>
 
       {/*display the user role in the manager interface*/}
       {isManager && (

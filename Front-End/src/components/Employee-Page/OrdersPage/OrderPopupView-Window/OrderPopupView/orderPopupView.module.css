@@ -1,3 +1,6 @@
+/* orderPopupView.module.css */
+/* Styles the order details popup and management actions. */
+
 .overlay {
   position: fixed;
   inset: 0;
@@ -16,12 +19,15 @@
 /* Popup */
 
 .orderPopup {
+  display: flex;
+  flex-direction: column;
+
   width: max-content;
   min-width: min(950px, 100%);
   max-width: 100%;
 
-  max-height: 90vh;
-  max-height: 90dvh;
+  max-height: 85vh;
+  max-height: 85dvh;
 
   padding: clamp(20px, 3vw, 30px)
     clamp(16px, 4vw, 40px);
@@ -29,8 +35,12 @@
   background-color: white;
   box-sizing: border-box;
 
-  overflow-y: auto;
-  scrollbar-width: thin;
+  border: 1px solid #d9c8b8;
+  border-radius: 12px;
+
+  box-shadow: 0 12px 35px rgba(40, 35, 31, 0.15);
+
+  overflow: hidden;
 }
 
 /* Header */
@@ -39,6 +49,8 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+
+  flex-shrink: 0;
 
   gap: clamp(12px, 2vw, 20px);
   margin-bottom: 18px;
@@ -92,32 +104,66 @@
 /* Refund actions */
 
 .refundActions {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
-  flex-wrap: wrap;
 
+  width: 300px;
+  max-width: 100%;
   min-width: 0;
+
   gap: 10px;
 }
 
 .refundActions button {
-  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  height: 38px;
+  min-height: 38px;
+
+  margin: 0;
+  padding: 0 10px;
+  box-sizing: border-box;
+
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  line-height: 1.2;
+
+  white-space: normal;
+  text-align: center;
 }
 
-/* Order summary */
+/* Scrollable order summary */
 
 .summary {
   display: flex;
   flex-direction: column;
   align-items: stretch;
 
+  flex: 1 1 auto;
+
   width: 100%;
   min-width: 0;
+  min-height: 0;
+
   gap: 8px;
+  padding-right: 8px;
+  box-sizing: border-box;
+
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 .summary > * {
   min-width: 0;
+  flex-shrink: 0;
 }
 
 .summary > :last-child {
@@ -239,8 +285,10 @@
   .orderPopup {
     padding: 22px 14px;
 
-    max-height: calc(100vh - 20px);
-    max-height: calc(100dvh - 20px);
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+
+    border-radius: 10px;
   }
 
   .top {
@@ -256,10 +304,12 @@
   }
 
   .refundActions {
+    flex: 1;
     gap: 8px;
   }
 
   .refundActions button {
+    height: 40px;
     min-height: 40px;
   }
 
@@ -274,18 +324,17 @@
 
   .summary {
     gap: 12px;
+    padding-right: 4px;
   }
 }
 
 /* Small mobile */
 
 @media (max-width: 400px) {
-  .refundActions {
-    flex: 1 1 100%;
-  }
-
   .refundActions button {
-    flex: 1 1 auto;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    padding: 0 6px;
   }
 
   .refund > div {

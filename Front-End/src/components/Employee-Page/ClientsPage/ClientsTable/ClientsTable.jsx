@@ -12,7 +12,7 @@ function ClientsTable({ clients, onSave, isManager = false }) {
   const [selectedClient, setSelectedClient] = useState(null);
 
   return (
-    <>
+    <div>
       <div className={styles.tableWrapper}>
         <table className={styles.table}>
           {/*table headings*/}
@@ -56,7 +56,7 @@ function ClientsTable({ clients, onSave, isManager = false }) {
           isManager={isManager}
         />
       )}
-    </>
+    </div>
   );
 }
 

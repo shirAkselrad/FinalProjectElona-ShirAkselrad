@@ -10,9 +10,9 @@
   border: none;
 
   font-family: "Libre Baskerville", serif;
-  font-size: clamp(11px, 1.3vw, 14px);
+  font-size: inherit;
   font-weight: 400;
-  letter-spacing: clamp(1px, 0.2vw, 2px);
+  letter-spacing: 0.5px;
 
   color: #f6f0e9;
   text-decoration: none;

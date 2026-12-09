@@ -1,30 +1,29 @@
 //calculateSalesPerformance.js
 //responsible for calculating the sales performance of each product.
-//checks the sales targets and counts sold units during the sales period.
+//counts sold units during the configured sales monitoring period.
 
-//check if the product has valid sales targets
+//check if the product has a valid sales target
 const validateSalesTarget = (product) => {
   const target = Number(product.min_sales);
-  const days = Number(product.sales_check_days);
 
   return (
-    product.sales_check_date &&
+    product.min_sales != null &&
+    product.min_sales !== "" &&
     Number.isFinite(target) &&
-    target > 0 &&
-    Number.isFinite(days) &&
-    days > 0
+    target >= 0
   );
 };
 
-//calculate the sales monitoring period
+//calculate the rolling sales monitoring period
 const calculateSalesPeriod = (product) => {
-  const checkDate = new Date(product.sales_check_date);
-  if (isNaN(checkDate.getTime())) return null;
+  const days = Number(product.sales_check_days);
 
-  checkDate.setHours(0, 0, 0, 0);
+  if (!Number.isFinite(days) || days <= 0) return null;
 
+  const checkDate = new Date();
   const startDate = new Date(checkDate);
-  startDate.setDate(startDate.getDate() - Number(product.sales_check_days));
+
+  startDate.setDate(startDate.getDate() - days);
 
   return { startDate, checkDate };
 };
@@ -47,29 +46,24 @@ const calculateSoldUnits = (product, orderItems, period) => {
 
 //calculate sales performance for a product
 const calculateProductPerformance = (product, orderItems) => {
-  if (!validateSalesTarget(product)) return null;
-
   const period = calculateSalesPeriod(product);
-  if (!period) return null;
-
-  const sold = calculateSoldUnits(product, orderItems, period);
 
   return {
     product_id: product.product_id,
     name: product.name,
     category: product.category,
     type: product.type,
-    min_sales: Number(product.min_sales),
-    sales_check_days: Number(product.sales_check_days),
-    units_sold: sold,
+    min_sales: validateSalesTarget(product) ? Number(product.min_sales) : null,
+    sales_check_days: Number(product.sales_check_days) || null,
+    units_sold: period ? calculateSoldUnits(product, orderItems, period) : null,
   };
 };
 
 //calculate sales performance for all products
 const calculateAllProductsPerformance = (products, orderItems) => {
-  return products
-    .map((product) => calculateProductPerformance(product, orderItems))
-    .filter((product) => product !== null);
+  return products.map((product) =>
+    calculateProductPerformance(product, orderItems),
+  );
 };
 
 module.exports = calculateAllProductsPerformance;

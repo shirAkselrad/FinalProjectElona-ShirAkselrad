@@ -16,15 +16,24 @@ const sendError = (res, status, message) => {
   });
 };
 
-//check if the order can be reviewed
+//check if the order belongs to the connected client and can be reviewed
 const checkOrderStatus = (req, res, next) => {
   const { order_id } = req.body;
-  const query = "select status from orders where order_id=?";
+  const user = req.session?.user;
 
-  db.query(query, [order_id], (err, results) => {
+  if (!user || !user.email)
+    return sendError(res, 401, "Login required");
+
+  if (user.role !== "Client")
+    return sendError(res, 403, "Access denied");
+
+  const query = "select status from orders where order_id=? and client_email=?";
+
+  db.query(query, [order_id, user.email], (err, results) => {
     if (err) return sendError(res, 500, "Data base error");
 
-    if (results.length === 0) return sendError(res, 404, "Order not found");
+    if (results.length === 0)
+      return sendError(res, 404, "Order not found");
 
     if (results[0].status !== "COMPLETED")
       return sendError(res, 400, "Only completed orders can be reviewed");

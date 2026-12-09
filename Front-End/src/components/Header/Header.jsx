@@ -85,7 +85,7 @@ function Header() {
               <SignIn />
             </div>
           )}
-
+          <span className={styles.diamond} />
           {user && <Logout out={logout} />}
         </div>
       </header>

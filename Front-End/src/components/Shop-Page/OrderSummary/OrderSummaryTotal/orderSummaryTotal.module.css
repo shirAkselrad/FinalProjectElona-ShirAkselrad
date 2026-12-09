@@ -113,43 +113,119 @@
   max-width: none;
 
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  column-gap: 12px;
-  row-gap: 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 40px;
+  row-gap: 10px;
 
   padding: 20px 28px;
 
   box-shadow: none;
   border-radius: 8px;
+
+  container-type: inline-size;
 }
 
 .management h2 {
   grid-column: 1 / -1;
+  grid-row: 1;
 
-  margin: 0 0 4px;
+  margin: 0 0 10px;
   font-size: 17px;
 }
 
+/* Management totals */
+
 .management .totalRow {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  justify-content: center;
-  gap: 7px;
+  justify-content: space-between;
 
+  gap: 12px;
   margin: 0;
-  text-align: center;
+
+  text-align: left;
 }
 
 .management .totalRow span:first-child {
   font-size: 12px;
-  color: #987b76;
+  color: #765563;
 }
 
 .management .totalRow span:last-child {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
+
+/* Products, discounts and loyalty points */
+
+.management .totalRow:nth-of-type(1) {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.management .totalRow:nth-of-type(2) {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+.management .totalRow:nth-of-type(3) {
+  grid-column: 1;
+  grid-row: 4;
+}
+
+.management .totalRow:nth-of-type(4) {
+  grid-column: 1;
+  grid-row: 5;
+}
+
+/* Shipping and VAT */
+
+.management .totalRow:nth-of-type(5) {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.management .totalRow:nth-of-type(6) {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.management .totalRow:nth-of-type(7) {
+  grid-column: 2;
+  grid-row: 4;
+}
+
+/* Vertical divider between the management columns */
+
+.management .totalRow:nth-of-type(-n + 4) {
+  position: relative;
+}
+
+.management .totalRow:nth-of-type(-n + 4)::after {
+  content: "";
+  position: absolute;
+
+  top: -5px;
+  bottom: -5px;
+  right: -20px;
+
+  width: 1px;
+
+  background-color: #d8b8b5;
+  pointer-events: none;
+}
+
+.management .totalRow:nth-of-type(1)::after {
+  top: 0;
+}
+
+.management .totalRow:nth-of-type(4)::after {
+  bottom: 0;
+}
+
+/* Management final total and delivery */
 
 .management .finalTotal,
 .management .deliveryRow {
@@ -164,8 +240,11 @@
 }
 
 .management .finalTotal {
-  padding: 10px 0 0;
-  gap: 5px;
+  grid-row: 6;
+
+  padding: 14px 0 0;
+  margin-top: 6px;
+  gap: 6px;
 }
 
 .management .finalTotal span:first-child {
@@ -174,14 +253,33 @@
 }
 
 .management .finalTotal span:last-child {
+  font-size: 24px;
   font-weight: 600;
 }
 
 .management .deliveryRow {
+  grid-row: 7;
+
   padding: 0;
   gap: 4px;
 
   border-top: none;
+}
+
+/* Narrow management summaries */
+
+@container (max-width: 560px) {
+  .management h2,
+  .management .totalRow:nth-of-type(n),
+  .management .finalTotal,
+  .management .deliveryRow {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .management .totalRow:nth-of-type(-n + 4)::after {
+    display: none;
+  }
 }
 
 /* Responsive */
@@ -192,21 +290,18 @@
   }
 
   .management {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    row-gap: 12px;
     padding: 20px;
+    column-gap: 24px;
+  }
+
+  .management .totalRow:nth-of-type(-n + 4)::after {
+    right: -12px;
   }
 }
 
 @media (max-width: 900px) {
   .orderSummaryTotal {
     max-width: 100%;
-  }
-}
-
-@media (max-width: 768px) {
-  .management {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -228,8 +323,7 @@
   }
 
   .management {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px 12px;
+    row-gap: 10px;
   }
 }
 

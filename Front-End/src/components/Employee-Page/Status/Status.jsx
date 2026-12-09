@@ -1,6 +1,5 @@
 //Status.jsx
-//responsible for displaying the current order status.
-//displays the available options for changing the status.
+//responsible for displaying and changing the order status.
 
 import { createPortal } from "react-dom";
 import { FiChevronDown } from "react-icons/fi";
@@ -9,6 +8,7 @@ import styles from "./status.module.css";
 import useStatus from "./useStatus.js";
 import useStatusDropdown from "./useStatusDropdown.js";
 
+//display the order status and its available options
 function Status({
   status,
   order_id,
@@ -42,31 +42,34 @@ function Status({
     setOpenStatusOrderId,
   );
 
+  const hasOptions = availableOptions.length > 0;
+  const statusClass = styles[status?.toLowerCase()] || "";
+
   return (
     <div className={styles.statusContainer}>
       {/*current order status*/}
       <button
         ref={buttonRef}
         type="button"
-        className={`${styles.status} ${styles[status?.toLowerCase()] || ""}`}
+        className={`${styles.status} ${statusClass}`}
         disabled={isUpdating}
         onClick={toggleOptions}
-        aria-expanded={availableOptions.length > 0 ? isOpen : undefined}
+        aria-expanded={hasOptions ? isOpen : undefined}
       >
         {status}
-        {availableOptions.length > 0 && <FiChevronDown />}
+        {hasOptions && <FiChevronDown />}
       </button>
 
-      {/*display the status options outside the table*/}
+      {/*available status options*/}
       {isOpen &&
-        availableOptions.length > 0 &&
+        hasOptions &&
         createPortal(
           <div ref={dropdownRef} className={styles.options}>
             {availableOptions.map((option) => (
               <button
                 key={option}
                 type="button"
-                className={styles[`${option.toLowerCase()}Option`]}
+                className={styles[option.toLowerCase() + "Option"]}
                 disabled={isUpdating}
                 onClick={() => changeStatus(option)}
               >

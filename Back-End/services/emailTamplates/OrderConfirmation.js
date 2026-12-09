@@ -34,20 +34,13 @@ const formatPoints = (value) => {
   return Number(value).toFixed(2);
 };
 
-//format the date
+//format the delivery date without timezone conversion
 const formatDate = (value) => {
   if (!value) return null;
 
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return null;
-
-  return date.toLocaleDateString("en-GB", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    timeZone: "UTC",
-  });
+  return value.split("-").reverse().join("/");
 };
+
 
 //replace template fields with their values
 const fillTemplate = (template, values) => {

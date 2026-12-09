@@ -1,29 +1,17 @@
 //completePayment.js
 //responsible for completing the order after a successful payment.
-//updates the order status, delivery dates and client's points.
+//updates the order status and client's points.
 
 //prepare the values for updating the order
 const getOrderStatusParams = (req) => {
-  return [
-    req.vatPercentage,
-    req.shippingSettings.min_delivery_days,
-    req.shippingSettings.min_delivery_days,
-    req.shippingSettings.max_delivery_days,
-    req.orderId,
-    req.session.user.email,
-  ];
+  return [req.vatPercentage, req.orderId, req.session.user.email];
 };
 
 //change the order status to PAID
 const updateOrderStatus = (req, res, next) => {
   const query = `
     update orders
-    set status='PAID', vat_percentage=?,
-        min_delivery_date=date_add(date(created_at), interval ? day),
-        max_delivery_date=date_add(
-          date_add(date(created_at), interval ? day),
-          interval ? day
-        )
+    set status='PAID', vat_percentage=?
     where order_id=? and client_email=? and status='PROCESSING'
   `;
 

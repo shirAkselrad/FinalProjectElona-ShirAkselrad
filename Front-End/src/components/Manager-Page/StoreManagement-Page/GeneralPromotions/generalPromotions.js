@@ -23,6 +23,7 @@ export const formatPromotionName = (name) => {
 function validateName(name) {
   if (!name.trim()) return "Promotion name is required.";
   if (name.trim().length > 100) return "Maximum 100 characters.";
+
   return "";
 }
 
@@ -56,7 +57,7 @@ function validateMinOrderPrice(value) {
   return "";
 }
 
-// Validate promotion start date
+// Validate promotion start date and time
 function validateStartDate(value, startDate, now) {
   if (!value || Number.isNaN(startDate.getTime()))
     return "Enter a valid start date.";
@@ -66,7 +67,7 @@ function validateStartDate(value, startDate, now) {
   return "";
 }
 
-// Validate promotion end date
+// Validate promotion end date and time
 function validateEndDate(value, endDate, now, startDate, startError) {
   if (!value || Number.isNaN(endDate.getTime()))
     return "Enter a valid end date.";
@@ -79,7 +80,7 @@ function validateEndDate(value, endDate, now, startDate, startError) {
   return "";
 }
 
-// Check if promotion dates overlap
+// Check if promotion dates and times overlap
 function hasOverlappingPromotion(promotions, startDate, endDate) {
   return promotions.some(
     (item) =>

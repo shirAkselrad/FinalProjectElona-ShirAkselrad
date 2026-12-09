@@ -26,7 +26,7 @@ export function prepareChartData(performanceData) {
   return performanceData.map((product) => ({
     product_id: product.product_id,
     name: product.name,
-    sold: Number(product.units_sold),
-    target: Number(product.min_sales),
+    sold: product.units_sold == null ? null : Number(product.units_sold),
+    target: product.min_sales == null ? null : Number(product.min_sales),
   }));
 }

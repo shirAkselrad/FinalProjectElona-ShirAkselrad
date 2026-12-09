@@ -1,5 +1,6 @@
 //useGeneralPromotions.js
-
+//responsible for managing general promotions.
+//handles promotion creation, editing, validation and deactivation.
 
 import { useState, useEffect, useCallback } from "react";
 
@@ -16,6 +17,7 @@ import {
   deactivatePromotionReq,
 } from "./generalPromotionsReqs.js";
 
+//manage general promotions
 function useGeneralPromotions() {
   const [promotion, setPromotion] = useState({ ...emptyPromotion });
   const [promotions, setPromotions] = useState([]);
@@ -67,7 +69,7 @@ function useGeneralPromotions() {
     }));
   };
 
-  //converting dates for the date picker
+  //converting dates and times for the date picker
   const formatDate = (value) => {
     const date = new Date(value);
 

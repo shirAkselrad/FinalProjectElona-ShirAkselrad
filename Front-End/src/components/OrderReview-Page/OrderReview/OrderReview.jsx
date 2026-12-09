@@ -11,7 +11,7 @@ import Title from "../../General/Title/Title.jsx";
 import MessagePopup from "../../General/MessagePopup/MessagePopup.jsx";
 import { checkReviewReq, submitReviewReq } from "./orderReviewReqs.js";
 
-//checking the existing review status of the order
+//checking whether the order is available for review
 async function checkReview(
   order_id,
   setAlreadyReviewed,
@@ -20,18 +20,26 @@ async function checkReview(
   try {
     const response = await checkReviewReq(order_id);
     const data = await response.json();
-    if (response.ok) {
-      setAlreadyReviewed(data.alreadyReviewed);
-      if (data.alreadyReviewed)
-        setDisplayMessagePopup({
-          show: true,
-          message:
-            "You already reviewed this order. Thank you for your feedback!",
-          type: "success",
-        });
-    }
+
+    if (response.ok) setAlreadyReviewed(data.alreadyReviewed);
+    else setAlreadyReviewed(null);
+
+    if (response.ok && !data.alreadyReviewed) return;
+
+    setDisplayMessagePopup({
+      show: true,
+      message: response.ok
+        ? "You already reviewed this order. Thank you for your feedback!"
+        : data.message || "This order is unavailable for review.",
+      type: response.ok ? "success" : "error",
+    });
   } catch (error) {
-    console.error("Error checking review: ", error);
+    setAlreadyReviewed(null);
+    setDisplayMessagePopup({
+      show: true,
+      message: "Something went wrong. Please try again.",
+      type: "error",
+    });
   }
 }
 
@@ -130,12 +138,17 @@ function OrderReview() {
       {displayMessagePopup.show && (
         <MessagePopup
           buttonText={
-            displayMessagePopup.type === "success" ? "GO TO WEBSITE" : "OK"
+            displayMessagePopup.type === "success" || alreadyReviewed === null
+              ? "GO TO WEBSITE"
+              : "OK"
           }
           message={displayMessagePopup.message}
           type={displayMessagePopup.type}
           onClose={() => {
-            if (displayMessagePopup.type === "success")
+            if (
+              displayMessagePopup.type === "success" ||
+              alreadyReviewed === null
+            )
               window.location.href = "/";
             else
               setDisplayMessagePopup({

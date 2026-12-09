@@ -1,3 +1,6 @@
+/* managerPage.module.css */
+/* Styles the manager page layout and responsive navigation. */
+
 .managerPage {
   width: 100%;
   min-width: 0;
@@ -28,6 +31,23 @@
   flex: 1;
   min-width: 0;
   min-height: calc(100vh - 72px);
+}
+
+/* Desktop navigation */
+
+@media (min-width: 901px) {
+  .content > :not(.pageContent) {
+    flex: 0 0 260px;
+
+    width: 260px;
+    min-width: 260px;
+    max-width: 260px;
+  }
+
+  .content > :not(.pageContent) a,
+  .content > :not(.pageContent) button {
+    white-space: nowrap;
+  }
 }
 
 /* Tablet and mobile */

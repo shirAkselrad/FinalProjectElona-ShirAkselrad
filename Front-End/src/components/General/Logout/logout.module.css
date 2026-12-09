@@ -14,7 +14,7 @@
   text-decoration: none;
 
   font-family: "Libre Baskerville", serif;
-  font-size: clamp(13px, 1.6vw, 19px);
+  font-size: inherit;
   font-weight: 400;
   letter-spacing: 0.5px;
 
@@ -27,7 +27,7 @@
 /* Logout icon */
 
 .icon {
-  font-size: clamp(20px, 2.5vw, 26px);
+  font-size: 18px;
   flex-shrink: 0;
 }
 

@@ -1,3 +1,6 @@
+/* orderPopupTitleView.module.css */
+/* Styles the order title, customer details and decorative element. */
+
 .orderPopupTitle {
   min-width: 0;
   max-width: 100%;
@@ -20,10 +23,23 @@
 /* Customer name and order date */
 
 .orderPopupTitle p {
+  display: block;
+
+  width: auto;
+  height: auto;
+  min-height: 0;
+
   margin: 10px 0 0;
+  padding: 0;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 
   font-family: Arial, sans-serif;
   font-size: clamp(12px, 1.5vw, 14px);
+  font-weight: 400;
   line-height: 1.5;
 
   color: #a58e80;

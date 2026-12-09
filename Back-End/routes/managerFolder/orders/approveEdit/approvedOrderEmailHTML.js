@@ -1,263 +1,549 @@
 //approvedOrderEmailHTML.js
-//contains the HTML design of the order update email and its items.
+//contains the responsive HTML design of the order update email and its items.
 
-const refundedLabel = `<p style="margin:5px 0 0; color:#B88C91;
-                    font-size:10px; letter-spacing:1px;">
-                    REFUNDED
-                  </p>`;
+const refundedLabel = `
+  <p class="refundedLabel" style="
+    margin:5px 0 0;
+    color:#B88C91;
+    font-size:10px;
+    letter-spacing:1px;
+  ">
+    REFUNDED
+  </p>
+`;
 
 const itemHTML = `
-        <tr>
-          <td style="padding:13px 8px; border-bottom:1px solid #E8D8D2;">
-            <span style="{{style}}">
-              {{productName}}
-            </span>
+  <tr>
+    <td class="productCell" style="
+      padding:13px 8px;
+      border-bottom:1px solid #E8D8D2;
+      overflow-wrap:anywhere;
+      word-wrap:break-word;
+    ">
+      <span style="{{style}}">
+        {{productName}}
+      </span>
 
-            {{refundedLabel}}
-          </td>
+      {{refundedLabel}}
+    </td>
 
-          <td align="center"
-            style="padding:13px 8px; border-bottom:1px solid #E8D8D2;">
-            <span style="{{style}}">
-              {{quantity}}
-            </span>
-          </td>
+    <td align="center" class="productCell" style="
+      padding:13px 8px;
+      border-bottom:1px solid #E8D8D2;
+    ">
+      <span style="{{style}}">
+        {{quantity}}
+      </span>
+    </td>
 
-          <td align="right"
-            style="padding:13px 8px; border-bottom:1px solid #E8D8D2;">
-            <span style="{{style}}">
-              {{totalPrice}}₪
-            </span>
-          </td>
-        </tr>
-      `;
+    <td align="right" class="productCell" style="
+      padding:13px 8px;
+      border-bottom:1px solid #E8D8D2;
+      white-space:nowrap;
+    ">
+      <span style="{{style}}">
+        {{totalPrice}}₪
+      </span>
+    </td>
+  </tr>
+`;
 
 const emailHTML = `
-    <!DOCTYPE html>
-    <html lang="en">
-      <head>
-        <meta charset="UTF-8">
-        <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-        <title>ELONA | Order Update</title>
-      </head>
+  <!DOCTYPE html>
+  <html lang="en">
 
-      <body style="margin:0; padding:0; background:#F6F0E9;">
-        <table role="presentation" width="100%"
-          cellpadding="0" cellspacing="0"
-          style="background:#F6F0E9; font-family:Arial,sans-serif;">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
-          <tr>
-            <td align="center" style="padding:35px 12px;">
+      <title>ELONA | Order Update</title>
 
-              <table role="presentation" width="100%"
-                cellpadding="0" cellspacing="0"
-                style="max-width:560px; background:#FFFFFF;">
+      <style>
+        @media only screen and (max-width:600px) {
+          .emailWrapper {
+            padding:20px 10px !important;
+          }
 
-                <!-- Header -->
-                <tr>
-                  <td align="center"
-                    style="background:#4B1426; padding:38px 20px;">
+          .emailCard {
+            width:100% !important;
+          }
 
-                    <h1 style="color:#F6F0E9;
-                      font-family:Georgia,serif;
-                      font-size:36px; font-weight:400;
-                      letter-spacing:7px; margin:0;">
-                      ELONA
-                    </h1>
+          .emailHeader {
+            padding:30px 15px !important;
+          }
 
-                    <p style="color:#E8C4A3; font-size:10px;
-                      letter-spacing:2px; line-height:1.8;
-                      margin:12px 0 0;">
-                      EXCLUSIVE FASHION FOR STRONG WOMEN
-                    </p>
+          .brandTitle {
+            font-size:30px !important;
+            letter-spacing:5px !important;
+          }
 
-                  </td>
-                </tr>
+          .brandSubtitle {
+            font-size:9px !important;
+            letter-spacing:1px !important;
+          }
 
-                <!-- Content -->
-                <tr>
-                  <td style="padding:35px 28px;">
+          .emailContent {
+            padding:28px 18px !important;
+          }
 
-                    <p align="center"
-                      style="color:#B88C91; font-size:10px;
-                      letter-spacing:3px; margin:0 0 16px;">
-                      ORDER UPDATE
-                    </p>
+          .mainTitle {
+            font-size:22px !important;
+          }
 
-                    <h2 align="center"
-                      style="color:#4B1426;
-                      font-family:Georgia,serif;
-                      font-size:24px; font-weight:400;
-                      line-height:1.4; margin:0 0 12px;">
-                      {{title}}
-                    </h2>
+          .orderNumber {
+            letter-spacing:1px !important;
+          }
 
-                    <p align="center"
-                      style="color:#9C8581; font-size:11px;
-                      letter-spacing:2px; margin:0 0 28px;">
-                      ORDER #{{orderId}}
-                    </p>
+          .emailMessage {
+            font-size:13px !important;
+          }
 
-                    <p style="color:#51453E; font-size:14px;
-                      line-height:1.8; margin:0 0 28px;">
-                      {{message}}
-                    </p>
+          .sectionTitle {
+            font-size:18px !important;
+          }
 
-                    <!-- Products -->
-                    <h3 style="color:#4B1426;
-                      font-family:Georgia,serif;
-                      font-size:19px; font-weight:400;
-                      margin:0 0 15px;">
-                      Order Items
-                    </h3>
+          .productsTable {
+            font-size:11px !important;
+          }
 
-                    <table width="100%" cellpadding="0"
-                      cellspacing="0"
-                      style="font-size:12px; border-collapse:collapse;">
+          .productCell,
+          .productHeading {
+            padding:10px 4px !important;
+          }
 
-                      <tr style="background:#F6F0E9;">
-                        <th align="left"
-                          style="padding:12px 8px; color:#76503A;">
-                          PRODUCT
-                        </th>
+          .refundedLabel {
+            font-size:9px !important;
+            letter-spacing:0.5px !important;
+          }
 
-                        <th align="center"
-                          style="padding:12px 8px; color:#76503A;">
-                          QTY
-                        </th>
+          .totalBox {
+            padding:18px 8px !important;
+          }
 
-                        <th align="right"
-                          style="padding:12px 8px; color:#76503A;">
-                          TOTAL
-                        </th>
-                      </tr>
+          .totalLabel {
+            font-size:9px !important;
+            letter-spacing:0.5px !important;
+          }
 
-                      {{items}}
-                    </table>
+          .totalValue {
+            font-size:19px !important;
+          }
 
-                    <!-- Totals -->
-                    <table width="100%" cellpadding="0"
-                      cellspacing="0"
-                      style="margin-top:30px; background:#F6F0E9;">
+          .pointsTable {
+            font-size:11px !important;
+          }
 
-                      <tr>
-                        <td align="center"
-                          style="width:50%; padding:22px 10px;
-                          border-right:1px solid #E8D8D2;">
+          .pointsTotalLabel {
+            font-size:11px !important;
+          }
 
-                          <p style="color:#76503A;
-                            font-size:10px; letter-spacing:1px;
-                            margin:0 0 10px;">
-                            ORIGINAL ORDER
-                          </p>
+          .footerText {
+            font-size:12px !important;
+          }
 
-                          <p style="color:#4B1426;
-                            font-family:Georgia,serif;
-                            font-size:22px; margin:0;">
-                            {{originalTotal}}₪
-                          </p>
+          .footerSignature {
+            font-size:9px !important;
+            letter-spacing:1px !important;
+          }
+        }
 
-                        </td>
+        @media only screen and (max-width:360px) {
+          .emailWrapper {
+            padding:15px 5px !important;
+          }
 
-                        <td align="center"
-                          style="width:50%; padding:22px 10px;">
+          .emailHeader {
+            padding:25px 10px !important;
+          }
 
-                          <p style="color:#76503A;
-                            font-size:10px; letter-spacing:1px;
-                            margin:0 0 10px;">
-                            {{updatedLabel}}
-                          </p>
+          .brandTitle {
+            font-size:27px !important;
+            letter-spacing:4px !important;
+          }
 
-                          <p style="color:#4B1426;
-                            font-family:Georgia,serif;
-                            font-size:22px; margin:0;">
-                            {{updatedTotal}}₪
-                          </p>
+          .emailContent {
+            padding:22px 10px !important;
+          }
 
-                        </td>
-                      </tr>
-                    </table>
+          .mainTitle {
+            font-size:20px !important;
+          }
 
-                    <!-- Loyalty points -->
-                    <h3 style="color:#4B1426;
-                      font-family:Georgia,serif;
-                      font-size:19px; font-weight:400;
-                      margin:30px 0 15px;">
-                      Loyalty Points Summary
-                    </h3>
+          .sectionTitle {
+            font-size:17px !important;
+          }
 
-                    <table width="100%" cellpadding="0"
-                      cellspacing="0"
-                      style="font-size:12px; color:#76503A;">
+          .productCell,
+          .productHeading {
+            padding:8px 3px !important;
+          }
 
-                      <tr>
-                        <td style="padding:9px 0;">
-                          Refund Points
-                        </td>
-                        <td align="right" style="padding:9px 0;">
-                          +{{refundPoints}}
-                        </td>
-                      </tr>
+          .totalBox {
+            padding:15px 5px !important;
+          }
 
-                      <tr>
-                        <td style="padding:9px 0;">
-                          Returned Points
-                        </td>
-                        <td align="right" style="padding:9px 0;">
-                          +{{returnedPoints}}
-                        </td>
-                      </tr>
+          .totalValue {
+            font-size:17px !important;
+          }
 
-                      <tr>
-                        <td style="padding:9px 0;">
-                          Reversed Earned Points
-                        </td>
-                        <td align="right" style="padding:9px 0;">
-                          -{{reversedEarnedPoints}}
-                        </td>
-                      </tr>
+          .pointsTotalLabel {
+            font-size:10px !important;
+          }
+        }
+      </style>
+    </head>
 
-                      <tr>
-                        <td style="padding:16px 0;
-                          border-top:1px solid #D8B8B5;
-                          font-weight:bold; color:#4B1426;">
-                          TOTAL POINTS CHANGE
-                        </td>
+    <body style="
+      margin:0;
+      padding:0;
+      background-color:#F6F0E9;
+    ">
 
-                        <td align="right"
-                          style="padding:16px 0;
-                          border-top:1px solid #D8B8B5;
-                          font-weight:bold; color:#4B1426;">
-                          {{totalPointsChange}}
-                        </td>
-                      </tr>
-                    </table>
+      <table role="presentation" width="100%"
+        cellpadding="0" cellspacing="0" border="0"
+        style="
+          background-color:#F6F0E9;
+          font-family:Arial,sans-serif;
+        ">
 
-                    <!-- Footer -->
-                    <div style="border-top:1px solid #E8D8D2;
-                      margin-top:25px;"></div>
+        <tr>
+          <td align="center" class="emailWrapper"
+            style="padding:35px 12px;">
 
-                    <p align="center"
-                      style="color:#51453E; font-size:13px;
-                      margin:28px 0 12px;">
-                      Thank you for choosing ELONA.
-                    </p>
+            <table role="presentation" width="100%"
+              cellpadding="0" cellspacing="0" border="0"
+              class="emailCard"
+              style="
+                max-width:560px;
+                background-color:#FFFFFF;
+              ">
 
-                    <p align="center"
-                      style="color:#9A737A; font-size:10px;
-                      letter-spacing:2px; line-height:1.8; margin:0;">
-                      WITH LOVE, THE ELONA TEAM
-                    </p>
+              <!-- Header -->
 
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-        </table>
-      </body>
-    </html>
-  `;
+              <tr>
+                <td align="center" class="emailHeader"
+                  bgcolor="#4B1426"
+                  style="
+                    background-color:#4B1426;
+                    padding:38px 20px;
+                  ">
+
+                  <h1 class="brandTitle" style="
+                    color:#F6F0E9;
+                    font-family:Georgia,serif;
+                    font-size:36px;
+                    font-weight:400;
+                    letter-spacing:7px;
+                    margin:0;
+                  ">
+                    ELONA
+                  </h1>
+
+                  <p class="brandSubtitle" style="
+                    color:#E8C4A3;
+                    font-size:10px;
+                    letter-spacing:2px;
+                    line-height:1.8;
+                    margin:12px 0 0;
+                  ">
+                    EXCLUSIVE FASHION FOR STRONG WOMEN
+                  </p>
+
+                </td>
+              </tr>
+
+              <!-- Content -->
+
+              <tr>
+                <td class="emailContent"
+                  style="padding:35px 28px;">
+
+                  <p align="center" style="
+                    color:#B88C91;
+                    font-size:10px;
+                    letter-spacing:3px;
+                    margin:0 0 16px;
+                  ">
+                    ORDER UPDATE
+                  </p>
+
+                  <h2 align="center" class="mainTitle" style="
+                    color:#4B1426;
+                    font-family:Georgia,serif;
+                    font-size:24px;
+                    font-weight:400;
+                    line-height:1.4;
+                    margin:0 0 12px;
+                    overflow-wrap:anywhere;
+                  ">
+                    {{title}}
+                  </h2>
+
+                  <p align="center" class="orderNumber" style="
+                    color:#9C8581;
+                    font-size:11px;
+                    letter-spacing:2px;
+                    margin:0 0 28px;
+                    overflow-wrap:anywhere;
+                  ">
+                    ORDER #{{orderId}}
+                  </p>
+
+                  <p class="emailMessage" style="
+                    color:#51453E;
+                    font-size:14px;
+                    line-height:1.8;
+                    margin:0 0 28px;
+                    overflow-wrap:anywhere;
+                  ">
+                    {{message}}
+                  </p>
+
+                  <!-- Products -->
+
+                  <h3 class="sectionTitle" style="
+                    color:#4B1426;
+                    font-family:Georgia,serif;
+                    font-size:19px;
+                    font-weight:400;
+                    margin:0 0 15px;
+                  ">
+                    Order Items
+                  </h3>
+
+                  <table width="100%" cellpadding="0"
+                    cellspacing="0"
+                    class="productsTable"
+                    style="
+                      font-size:12px;
+                      border-collapse:collapse;
+                      table-layout:fixed;
+                    ">
+
+                    <tr style="background-color:#F6F0E9;">
+
+                      <th align="left" width="50%"
+                        scope="col"
+                        class="productHeading"
+                        style="
+                          padding:12px 8px;
+                          color:#76503A;
+                        ">
+                        PRODUCT
+                      </th>
+
+                      <th align="center" width="15%"
+                        scope="col"
+                        class="productHeading"
+                        style="
+                          padding:12px 8px;
+                          color:#76503A;
+                        ">
+                        QTY
+                      </th>
+
+                      <th align="right" width="35%"
+                        scope="col"
+                        class="productHeading"
+                        style="
+                          padding:12px 8px;
+                          color:#76503A;
+                        ">
+                        TOTAL
+                      </th>
+
+                    </tr>
+
+                    {{items}}
+
+                  </table>
+
+                  <!-- Totals -->
+
+                  <table width="100%" cellpadding="0"
+                    cellspacing="0"
+                    style="
+                      margin-top:30px;
+                      background-color:#F6F0E9;
+                      table-layout:fixed;
+                    ">
+
+                    <tr>
+                      <td align="center" width="50%"
+                        class="totalBox"
+                        style="
+                          padding:22px 10px;
+                          border-right:1px solid #E8D8D2;
+                        ">
+
+                        <p class="totalLabel" style="
+                          color:#76503A;
+                          font-size:10px;
+                          letter-spacing:1px;
+                          line-height:1.6;
+                          margin:0 0 10px;
+                        ">
+                          ORIGINAL ORDER
+                        </p>
+
+                        <p class="totalValue" style="
+                          color:#4B1426;
+                          font-family:Georgia,serif;
+                          font-size:22px;
+                          margin:0;
+                          overflow-wrap:anywhere;
+                        ">
+                          {{originalTotal}}₪
+                        </p>
+
+                      </td>
+
+                      <td align="center" width="50%"
+                        class="totalBox"
+                        style="padding:22px 10px;">
+
+                        <p class="totalLabel" style="
+                          color:#76503A;
+                          font-size:10px;
+                          letter-spacing:1px;
+                          line-height:1.6;
+                          margin:0 0 10px;
+                        ">
+                          {{updatedLabel}}
+                        </p>
+
+                        <p class="totalValue" style="
+                          color:#4B1426;
+                          font-family:Georgia,serif;
+                          font-size:22px;
+                          margin:0;
+                          overflow-wrap:anywhere;
+                        ">
+                          {{updatedTotal}}₪
+                        </p>
+
+                      </td>
+                    </tr>
+                  </table>
+
+                  <!-- Loyalty points -->
+
+                  <h3 class="sectionTitle" style="
+                    color:#4B1426;
+                    font-family:Georgia,serif;
+                    font-size:19px;
+                    font-weight:400;
+                    margin:30px 0 15px;
+                  ">
+                    Loyalty Points Summary
+                  </h3>
+
+                  <table width="100%" cellpadding="0"
+                    cellspacing="0"
+                    class="pointsTable"
+                    style="
+                      font-size:12px;
+                      color:#76503A;
+                    ">
+
+                    <tr>
+                      <td style="padding:9px 10px 9px 0;">
+                        Refund Points
+                      </td>
+
+                      <td align="right" style="
+                        padding:9px 0;
+                        white-space:nowrap;
+                      ">
+                        +{{refundPoints}}
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td style="padding:9px 10px 9px 0;">
+                        Returned Points
+                      </td>
+
+                      <td align="right" style="
+                        padding:9px 0;
+                        white-space:nowrap;
+                      ">
+                        +{{returnedPoints}}
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td style="padding:9px 10px 9px 0;">
+                        Reversed Earned Points
+                      </td>
+
+                      <td align="right" style="
+                        padding:9px 0;
+                        white-space:nowrap;
+                      ">
+                        -{{reversedEarnedPoints}}
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td class="pointsTotalLabel" style="
+                        padding:16px 10px 16px 0;
+                        border-top:1px solid #D8B8B5;
+                        font-weight:bold;
+                        color:#4B1426;
+                      ">
+                        TOTAL POINTS CHANGE
+                      </td>
+
+                      <td align="right" style="
+                        padding:16px 0;
+                        border-top:1px solid #D8B8B5;
+                        font-weight:bold;
+                        color:#4B1426;
+                        white-space:nowrap;
+                      ">
+                        {{totalPointsChange}}
+                      </td>
+                    </tr>
+
+                  </table>
+
+                  <!-- Footer -->
+
+                  <div style="
+                    border-top:1px solid #E8D8D2;
+                    margin-top:25px;
+                  "></div>
+
+                  <p align="center" class="footerText" style="
+                    color:#51453E;
+                    font-size:13px;
+                    line-height:1.7;
+                    margin:28px 0 12px;
+                  ">
+                    Thank you for choosing ELONA.
+                  </p>
+
+                  <p align="center" class="footerSignature" style="
+                    color:#9A737A;
+                    font-size:10px;
+                    letter-spacing:2px;
+                    line-height:1.8;
+                    margin:0;
+                  ">
+                    WITH LOVE, THE ELONA TEAM
+                  </p>
+
+                </td>
+              </tr>
+            </table>
+
+          </td>
+        </tr>
+      </table>
+    </body>
+  </html>
+`;
 
 module.exports = { refundedLabel, itemHTML, emailHTML };

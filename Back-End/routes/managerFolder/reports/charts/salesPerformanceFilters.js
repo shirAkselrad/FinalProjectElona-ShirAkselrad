@@ -16,9 +16,16 @@ const checkCategoryFilters = (product, filters) => {
 
 //check if the value is within the selected range
 const checkRange = (value, min, max) => {
-  if (min != null && min !== "" && value < Number(min)) return false;
+  const hasMin = min != null && min !== "";
+  const hasMax = max != null && max !== "";
 
-  if (max != null && max !== "" && value > Number(max)) return false;
+  if (!hasMin && !hasMax) return true;
+
+  if (value == null) return false;
+
+  if (hasMin && value < Number(min)) return false;
+
+  if (hasMax && value > Number(max)) return false;
 
   return true;
 };

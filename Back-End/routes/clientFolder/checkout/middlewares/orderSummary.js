@@ -1,6 +1,6 @@
 //orderSummary.js
 //responsible for calculating and saving the order summary.
-//includes discounts, points, shipping and the final order price.
+//includes discounts, points, shipping, delivery dates and the final order price.
 
 const dbSingleton = require("../../../../dbSingleton");
 const db = dbSingleton.getConnection();
@@ -90,12 +90,26 @@ const buildOrderSummary = (req, prices) => {
   };
 };
 
-//calculate and save the order summary in the request
+//calculate the order summary and estimated delivery dates
 const calculateOrderSummary = (req, res, next) => {
   const prices = calculateOrderPrices(req);
+  const query = `
+    select
+      date_format(date_add(curdate(), interval ? day), '%Y-%m-%d')
+        as min_delivery_date,
+      date_format(date_add(curdate(), interval ? day), '%Y-%m-%d')
+        as max_delivery_date
+  `;
+  const params = [
+    req.shippingSettings.min_delivery_days,
+    req.shippingSettings.max_delivery_days,
+  ];
 
-  req.orderSummary = buildOrderSummary(req, prices);
-  next();
+  db.query(query, params, (err, results) => {
+    if (err) return sendError(res, 500, "Couldn't calculate delivery dates");
+    req.orderSummary = { ...buildOrderSummary(req, prices), ...results[0] };
+    next();
+  });
 };
 
 //prepare the order summary parameters
@@ -106,6 +120,8 @@ const getOrderSummaryParams = (req) => {
     summary.final_total,
     summary.points_used,
     summary.promotion_id,
+    summary.min_delivery_date,
+    summary.max_delivery_date,
     req.cartOrderId,
     req.session.user.email,
   ];
@@ -119,11 +135,12 @@ const sendError = (res, status, message) => {
   });
 };
 
-//save the order summary in the DB
+//save the order summary and delivery dates in the DB
 const saveOrderSummary = (req, res, next) => {
   const query = `
     update orders
-    set shipping=?, final_price=?, points_used=?, promotion_id=?
+    set shipping=?, final_price=?, points_used=?, promotion_id=?,
+        min_delivery_date=?, max_delivery_date=?
     where order_id=? and client_email=? and status='PROCESSING'
   `;
 

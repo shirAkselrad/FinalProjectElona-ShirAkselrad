@@ -17,7 +17,6 @@ const reportOptions = [
   { value: "users", label: "Users Report" },
   { value: "inventory", label: "Inventory Report" },
   { value: "orders", label: "Orders Report" },
-  { value: "performance", label: "Sales Performance Report" },
 ];
 
 function ExportReports() {

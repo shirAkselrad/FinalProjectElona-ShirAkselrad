@@ -44,6 +44,7 @@
   min-width: 0;
   row-gap: 8px;
 
+  font-size: clamp(13px, 1.4vw, 17px);
   white-space: nowrap;
 }
 
@@ -81,7 +82,17 @@
   min-width: 0;
   gap: clamp(4px, 0.6vw, 8px);
 
+  font-size: clamp(13px, 1.4vw, 17px);
   white-space: nowrap;
+}
+
+/* Navigation links and buttons */
+
+.left a,
+.right a,
+.left button,
+.right button {
+  font-size: inherit;
 }
 
 /* Decorative diamonds */
@@ -111,7 +122,7 @@
   border: none;
 
   font-family: "Libre Baskerville", serif;
-  font-size: clamp(13px, 1.6vw, 19px);
+  font-size: inherit;
   font-weight: 400;
   letter-spacing: 0.5px;
 
@@ -164,6 +175,11 @@
     grid-column: 2;
     grid-row: 2;
   }
+
+  .left,
+  .right {
+    font-size: 15px;
+  }
 }
 
 /* Mobile */
@@ -198,6 +214,11 @@
     justify-content: center;
     row-gap: 10px;
   }
+
+  .left,
+  .right {
+    font-size: 15px;
+  }
 }
 
 /* Small mobile */
@@ -220,6 +241,11 @@
   .right > div {
     flex-wrap: wrap;
     justify-content: center;
+  }
+
+  .left,
+  .right {
+    font-size: 13px;
   }
 }
 

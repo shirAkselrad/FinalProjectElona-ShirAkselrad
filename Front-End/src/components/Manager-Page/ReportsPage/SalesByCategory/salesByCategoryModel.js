@@ -9,19 +9,35 @@ export function prepareCategories(salesData) {
   }));
 }
 
-//prepare category types for the outer ring
+//prepare category types
 export function prepareTypes(salesData) {
-  return salesData.flatMap((category, categoryIndex) =>
-    category.types.map((type, typeIndex) => ({
-      name: type.type,
-      value: Number(type.sales),
-      categoryIndex,
-      typeIndex,
-    })),
-  );
+  const types = [];
+
+  for (let i = 0; i < salesData.length; i++) {
+    const category = salesData[i];
+
+    for (let j = 0; j < category.types.length; j++) {
+      const type = category.types[j];
+
+      types.push({
+        name: type.type,
+        value: Number(type.sales),
+        categoryIndex: i,
+        typeIndex: j,
+      });
+    }
+  }
+
+  return types;
 }
 
 //calculate total sales
 export function calculateTotalSales(categories) {
-  return categories.reduce((sum, category) => sum + category.value, 0);
+  let total = 0;
+
+  for (const category of categories) {
+    total += category.value;
+  }
+
+  return total;
 }

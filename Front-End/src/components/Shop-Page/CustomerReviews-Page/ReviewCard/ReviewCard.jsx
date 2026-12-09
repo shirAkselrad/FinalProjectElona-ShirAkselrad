@@ -30,7 +30,6 @@ function ReviewCard({ review }) {
       <p className={styles.comment}>{review.comment}</p>
 
       <div className={styles.footer}>
-        <span className={styles.customer}>ELONA Customer</span>
       </div>
     </div>
   );

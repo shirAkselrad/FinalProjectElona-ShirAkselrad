@@ -20,16 +20,18 @@ async function getImageHash(image) {
 
   if (!response.ok) throw new Error("Couldn't get product image");
 
-  const file = await response.blob();
-
-  return calculateFileHash(file);
+  return calculateFileHash(response);
 }
 
 //filter duplicate images
 async function getUniqueFiles(files, existingImages) {
-  const hashes = await Promise.all(existingImages.map(getImageHash));
-
+  const hashes = [];
   const uniqueFiles = [];
+
+  for (const image of existingImages) {
+    const hash = await getImageHash(image);
+    hashes.push(hash);
+  }
 
   for (const file of files) {
     const hash = await calculateFileHash(file);

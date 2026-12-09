@@ -18,7 +18,6 @@ function Footer() {
       <nav className={styles.links}>
         <Link to="/shop">SHOP</Link>
         <Link to="/aboutUs">ABOUT US</Link>
-        <Link to="/contact">CONTACT</Link>
       </nav>
 
       {/*copyright information*/}

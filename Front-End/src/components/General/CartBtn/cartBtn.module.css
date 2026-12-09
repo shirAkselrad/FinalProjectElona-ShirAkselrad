@@ -18,9 +18,11 @@
 
 /* Cart icon */
 
+
+
 .cart svg {
-  width: clamp(22px, 2.5vw, 26px);
-  height: clamp(22px, 2.5vw, 26px);
+  width: 22px;
+  height: 22px;
 
   flex-shrink: 0;
 }

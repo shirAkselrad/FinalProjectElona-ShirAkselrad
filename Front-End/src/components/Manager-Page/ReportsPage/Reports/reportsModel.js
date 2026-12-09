@@ -1,7 +1,7 @@
 //reportsModel.js
 //responsible for preparing the default reports date range.
 
-//format date as YYYY-MM-DD
+//format date 
 function formatDate(date) {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");

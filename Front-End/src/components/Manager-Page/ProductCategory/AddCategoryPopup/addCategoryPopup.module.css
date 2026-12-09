@@ -1,3 +1,6 @@
+/* addCategoryPopup.module.css */
+/* Styles the add category popup and its form. */
+
 .overlay {
   position: fixed;
   inset: 0;
@@ -112,10 +115,10 @@
   font-weight: 500;
   letter-spacing: 2px;
 
-  background-color: #241710;
+  background-color: #4b1426;
   color: #fbf8f5;
 
-  border: 1px solid #241710;
+  border: 1px solid #4b1426;
 
   transition:
     background-color 0.2s ease,
@@ -123,13 +126,21 @@
 }
 
 .saveBtn:hover:not(:disabled) {
-  background-color: #493328;
-  border-color: #493328;
+  background-color: #6b2039;
+  border-color: #6b2039;
   color: #fbf8f5;
 }
 
+.saveBtn:disabled {
+  background-color: #d8c5cb;
+  border-color: #d8c5cb;
+  color: #fbf8f5;
+
+  cursor: not-allowed;
+}
+
 .saveBtn:focus-visible {
-  outline: 2px solid #241710;
+  outline: 2px solid #4b1426;
   outline-offset: 3px;
 }
 

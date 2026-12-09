@@ -9,7 +9,7 @@ import OrderSummaryTotal from "../OrderSummaryTotal/OrderSummaryTotal.jsx";
 import OrderSummaryClientDetails from "../OrderSummaryClientDetails/OrderSummaryClientDetails.jsx";
 import { useNavigate } from "react-router-dom";
 
-import { initialOrder, calculateDeliveryDate } from "./orderSummaryPage.js";
+import { initialOrder, formatDeliveryDate } from "./orderSummaryPage.js";
 
 import {
   getOrderReq,
@@ -52,8 +52,8 @@ function OrderSummaryPage() {
         <OrderSummaryTotal
           order={order}
           vatPercentage={vatPercentage}
-          minDeliveryDate={calculateDeliveryDate(order.min_delivery_days)}
-          maxDeliveryDate={calculateDeliveryDate(order.max_delivery_days)}
+          minDeliveryDate={formatDeliveryDate(order.min_delivery_date)}
+          maxDeliveryDate={formatDeliveryDate(order.max_delivery_date)}
         />
 
         <div className={styles.clientSection}>

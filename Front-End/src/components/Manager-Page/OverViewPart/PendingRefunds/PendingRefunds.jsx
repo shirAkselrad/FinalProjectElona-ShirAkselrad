@@ -15,7 +15,7 @@ function PendingRefunds({ refundRefresh }) {
     <div className={styles.pendingRefunds}>
       {/*pending refunds table*/}
       {refunds.length > 0 && (
-        <>
+        <div>
           <AlertsTitle text="PENDING REFUNDS – APPROVAL REQUIRED" />
 
           <div className={styles.tableContainer}>
@@ -25,7 +25,7 @@ function PendingRefunds({ refundRefresh }) {
               onApprove={approveRefund}
             />
           </div>
-        </>
+        </div>
       )}
 
       {/*refund approval message*/}

@@ -1,22 +1,27 @@
 // GeneralPromotionsRow.jsx
 // displays a single promotion in the promotions table.
-// formats promotion dates and displays status and available actions.
+// formats promotion dates and times, status and available actions.
+
 import GeneralBtn from "../../../General/GeneralBtn/GeneralBtn";
 import styles from "./generalPromotionsRow.module.css";
 
-//formatting promotion dates
+//formatting promotion dates and times
 function formatDate(value) {
   const date = new Date(value);
 
   if (!value || Number.isNaN(date.getTime())) return "-";
 
-  return date.toLocaleDateString("he-IL", {
+  return date.toLocaleString("he-IL", {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
   });
 }
 
+//displaying a single promotion row
 function GeneralPromotionsRow({
   promotion,
   onEdit,
